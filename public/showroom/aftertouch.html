@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Aftertouch · Ávila studies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07152c;color:#f2eddf;font-family:"Avenir Next",sans-serif}
+main{position:relative;height:100svh;min-height:440px;isolation:isolate;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+header,footer{position:absolute;left:5.5%;right:5.5%;pointer-events:none}
+header{top:6%} small{font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+h1{font:400 clamp(68px,10vw,150px)/.96 "Bodoni 72",Didot,serif;letter-spacing:-.07em;margin:.12em 0}
+footer{bottom:4%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+p{font:italic clamp(17px,1.75vw,26px)/1.2 Georgia,serif;margin:0}
+button{background:transparent;color:inherit;font:inherit;border:0;border-bottom:1px solid #788088;min-height:44px;padding:0 3px;pointer-events:auto;cursor:pointer}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:2px solid #ffd33d;outline-offset:2px}
+canvas:focus-visible{outline-offset:-4px}
+@media(max-width:640px){footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body><main>
+<canvas tabindex="0" role="group" aria-label="Playable fabric shaped by Mount Ávila. Drag to pull and release. With the keyboard, use the left and right arrows to choose a thread, then press Space to pluck."></canvas>
+<header><small>Ávila studies / Caracas</small><h1>Aftertouch</h1></header>
+<footer><p id="cue">Pull the threads. Let go.</p><button disabled id="replay">Replay gesture</button></footer>
+</main><script src="avila-relieve.js"></script><script>
+// Elevation samples come from Mapzen Terrain Tiles, courtesy of the USGS.
+// Each column is the highest apparent angle along one bearing from Parque del Este.
+const skyline=relief[0].map((_,i)=>Math.max(...relief.map(row=>row[i]))/2000);
+const canvas=document.querySelector('canvas'), pen=canvas.getContext('2d');
+const replay=document.querySelector('#replay'),cue=document.querySelector('#cue');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const nodes=180, displacement=new Float64Array(nodes), velocity=new Float64Array(nodes);
+const step=1/120;
+let width,height,pointer=null,pull=null,frame=0,last=0,lag=0;
+let score=[],tick=0,playing=false,cursor=0,selected=.5,keyboard=false;
+function profile(u){
+  const at=Math.max(0,Math.min(360,u*360)),i=Math.min(359,Math.floor(at));
+  return skyline[i]+(skyline[i+1]-skyline[i])*(at-i);
+}
+function topEdge(u){return height*.65-profile(u)*Math.min(height*.32,width*.27)}
+function clearField(){displacement.fill(0);velocity.fill(0);pull=null}
+function integrate(){
+  // Fixed ends, nearest-neighbour tension and a weaker return to the resting weave.
+  const damping=reduced.matches?12:2.2;
+  for(let i=1;i<nodes-1;i++){
+    let force=2900*(displacement[i-1]+displacement[i+1]-2*displacement[i])-8*displacement[i]-damping*velocity[i];
+    if(pull){
+      const d=(i/(nodes-1)-pull.x)/.034;
+      if(Math.abs(d)<3)force+=210*Math.exp(-d*d)*(pull.y-displacement[i]);
+    }
+    velocity[i]+=force*step;
+  }
+  for(let i=1;i<nodes-1;i++)displacement[i]+=velocity[i]*step;
+}
+function draw(){
+  pen.fillStyle='#07152c';pen.fillRect(0,0,width,height);
+  const strands=Math.max(230,Math.ceil(width*.59));
+  const border=.09;
+  for(let i=0;i<=strands;i++){
+    const u=i/strands*(1+2*border)-border,x=u*width,crest=profile(u),y=topEdge(u);
+    const at=Math.min(nodes-1,Math.max(0,u*(nodes-1))),j=Math.min(nodes-2,Math.floor(at));
+    const bend=(displacement[j]+(displacement[j+1]-displacement[j])*(at-j))*Math.min(height,width*.95);
+    const drift=width*(.024+.057*crest+.026*Math.sin(14*u));
+    const depth=Math.min(height*.19,width*.21)*(.21+.78*crest+.17*Math.sin(13*u));
+    const endX=x+drift,endY=y+depth+bend*.62;
+    const ink=pen.createLinearGradient(x,y,x+drift,y+Math.max(3,depth+bend*.62));
+    ink.addColorStop(0,'#ffda64');ink.addColorStop(.48,'#e6a13d');ink.addColorStop(1,'#ed5035');
+    pen.strokeStyle=ink;pen.lineWidth=.9;pen.beginPath();pen.moveTo(x,y);
+    pen.bezierCurveTo(x+drift*.12,y+depth*.48+bend,x+drift*.62,endY+depth*.38+bend*.32,endX,endY);pen.stroke();
+  }
+  if(keyboard){pen.fillStyle='#fff2c9';pen.beginPath();pen.arc(selected*width,topEdge(selected)-8,3,0,2*Math.PI);pen.fill()}
+}
+function resize(){
+ width=canvas.clientWidth;height=canvas.clientHeight;const dpr=Math.min(devicePixelRatio,2);
+ canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);pen.setTransform(dpr,0,0,dpr,0,0);draw();
+}
+function run(now){
+ lag+=Math.min((now-last)/1000,.05);last=now;
+ while(lag>=step){
+   if(playing){
+     while(cursor<score.length&&score[cursor].tick<=tick)pull=score[cursor++].pull;
+     if(cursor===score.length)playing=false;
+   }
+   integrate();tick++;lag-=step;
+ }
+ draw();
+ if(pointer!==null||playing||pull||velocity.some(v=>Math.abs(v)>.001)||displacement.some(v=>Math.abs(v)>.0002))frame=requestAnimationFrame(run);
+ else{frame=0;replay.disabled=!score.length}
+}
+function wake(){if(!frame){last=performance.now();lag=0;frame=requestAnimationFrame(run)}}
+function record(value){
+ pull=value;
+ if(score.length&&score[score.length-1].tick===tick)score.pop();
+ score.push({tick,pull:value});
+}
+function begin(){playing=false;clearField();score=[];tick=0;lag=0;replay.disabled=true}
+let originY;
+function drag(e){
+ const box=canvas.getBoundingClientRect();
+ const x=Math.max(.015,Math.min(.985,(e.clientX-box.left)/width));
+ const y=Math.max(-.45,Math.min(.45,(e.clientY-originY)/Math.min(height,width*.95)+.045));
+ record({x,y:reduced.matches?y*.35:y});wake();
+}
+canvas.onpointerdown=e=>{
+ if(pointer!==null)return;
+ begin();keyboard=false;pointer=e.pointerId;originY=e.clientY;canvas.setPointerCapture(pointer);drag(e);
+};
+canvas.onpointermove=e=>{if(e.pointerId===pointer)drag(e)};
+function release(e){if(e.pointerId!==pointer)return;pointer=null;if(tick===0)tick=1;record(null);replay.disabled=false;wake()}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=release;
+canvas.onkeydown=e=>{
+ if(pointer!==null)return;
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();keyboard=true;selected=Math.max(.03,Math.min(.97,selected+(e.key==='ArrowLeft'?-.04:.04)));draw();
+ }else if(e.code==='Space'&&!e.repeat){
+  e.preventDefault();keyboard=true;begin();score=[{tick:0,pull:{x:selected,y:reduced.matches?.05:.16}},{tick:16,pull:null}];play();
+ }
+};
+canvas.onfocus=()=>{if(canvas.matches(':focus-visible')){keyboard=true;cue.textContent='Choose a thread with ← →. Pluck with Space.';draw()}};
+canvas.onblur=()=>{keyboard=false;cue.textContent='Pull the threads. Let go.';draw()};
+function play(){if(!score.length||pointer!==null)return;clearField();tick=0;lag=0;cursor=0;playing=true;wake()}
+replay.onclick=play;
+new ResizeObserver(resize).observe(canvas);resize();
+</script></body></html>

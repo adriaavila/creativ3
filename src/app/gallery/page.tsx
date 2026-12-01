@@ -9,7 +9,8 @@ import styles from "@/components/showroom/showroom.module.css";
 
 const title = "Gallery · Adrián Ávila";
 const description = "Interactive landscapes, drawings and typography made with code by Adrián Ávila.";
-const images = [{ url: "/showroom/distancia.webp", alt: works[0].alt }];
+const featured = works[0];
+const images = [{ url: `/showroom/${featured.image}.webp`, alt: featured.alt }];
 
 export const metadata: Metadata = {
   title: { absolute: title }, description, alternates: { canonical: "/gallery" },
@@ -23,7 +24,7 @@ export default function Gallery() {
       <main>
         <div className={styles.intro}>
           <h1>Gallery</h1>
-          <p>Interactive work in code, light and motion.<br />By Adrián Ávila.</p>
+          <p>Landscapes, light and type you can play.<br />By Adrián Ávila.</p>
         </div>
         <Viewer />
         <section id="works" className={styles.collection} aria-labelledby="index-title" tabIndex={-1}>

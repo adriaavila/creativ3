@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Distancia · Ensayo 002</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#07152c;color:#f2eddf;font-family:"Avenir Next",sans-serif}
+main {position:relative;height:100svh;min-height:460px;overflow:hidden}
+canvas {width:100%;height:100%;position:absolute;inset:0}
+header,footer {position:absolute;left:6%;right:6%}
+header {top:max(12px,3%)} small,label {font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.gallery {display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:15px;text-underline-offset:4px}
+.gallery:hover {color:#ffdb62}
+:focus-visible {outline:2px solid #ffdb62;outline-offset:4px}
+header small {display:block;margin-top:clamp(6px,1.6vh,18px)}
+h1 {font:normal clamp(72px,10vw,160px)/1 "Bodoni 72",Didot,serif;letter-spacing:-.065em;margin:8px 0}
+footer {bottom:5%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+p {font:italic clamp(18px,2vw,30px)/1.2 Georgia,serif;margin:0}
+label {display:flex;align-items:center;gap:14px}
+input {width:clamp(100px,13vw,190px);height:44px;accent-color:#ffd33d}
+@media(max-width:600px){footer {align-items:start;flex-direction:column;gap:5px}}
+</style>
+<main>
+<canvas role="img" aria-label="Una montaña de hilos dorados se desdobla en una segunda cresta roja sobre fondo azul."></canvas>
+<header><a class="gallery" href="/#obras">← Galería</a><small>Venezuela / Ensayo 002</small><h1>Distancia</h1></header>
+<footer><p>¿A qué distancia se vuelve otra montaña?</p><label>Distancia <input type="range" min="0" max="100" value="62"></label></footer>
+</main>
+<script>
+const canvas = document.querySelector('canvas');
+const pen = canvas.getContext('2d');
+const distance = document.querySelector('input');
+
+// A single profile supplies both ends of every thread.
+function ridge(x) {
+  const envelope = Math.exp(-((x - .5) ** 2) / .065);
+  return envelope * (.69 + .14*Math.sin(18*x) + .08*Math.cos(39*x)
+    + .035*Math.sin(91*x) + .016*Math.cos(217*x));
+}
+function draw() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const scale = Math.min(devicePixelRatio, 2);
+  canvas.width = Math.round(w*scale);
+  canvas.height = Math.round(h*scale);
+  pen.setTransform(scale,0,0,scale,0,0);
+  const gap = distance.valueAsNumber / 100;
+  const count = Math.max(220, Math.round(w*.56));
+  for (let i=0; i<=count; i++) {
+    const u = i/count;
+    const peak = ridge(u);
+    const x = (u*1.15-.075)*w;
+    const y = (.69-.39*peak)*h;
+    const endX = x + gap*w*(.17-.08*u);
+    const endY = y + gap*h*(.035+.22*peak);
+    const ink = pen.createLinearGradient(x,y,endX,endY+1);
+    ink.addColorStop(0,'#ffdb62');
+    ink.addColorStop(.38,'#e79939');
+    ink.addColorStop(1,'#f04b38');
+    pen.strokeStyle = ink;
+    pen.lineWidth = .85;
+    pen.beginPath();
+    pen.moveTo(x,y);
+    pen.quadraticCurveTo(x+.25*(endX-x),endY+gap*h*.045,endX,endY+1);
+    pen.stroke();
+  }
+}
+distance.addEventListener('input',draw);
+new ResizeObserver(draw).observe(canvas);
+draw();
+</script>
+</html>

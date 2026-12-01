@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152c">
+  <link rel="icon" href="data:,">
+  <title>Todavía — Ensayo 001</title>
+  <style>
+    :root { color-scheme: dark; --ink: #07152c; --paper: #f2eddf; --sun: #ffd33d; --heat: #f04b38; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--ink); }
+    body { color: var(--paper); font-family: "Avenir Next Condensed", "DIN Condensed", sans-serif; }
+    canvas { touch-action:none; position: fixed; inset: 0; width: 100%; height: 100%; }
+    main { position: relative; z-index: 1; height: 100%; pointer-events: none; }
+    .index, .instructions, .note { position: absolute; text-transform: uppercase; letter-spacing: .13em; }
+    .index { position: static; display: block; margin-top: clamp(6px, 1.6vh, 18px); font-size: clamp(.7rem, 1vw, .9rem); }
+    header { position: absolute; top: max(12px, 3%); left: 5vw; }
+    .gallery { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font: 15px/1.3 "Avenir Next", sans-serif; text-underline-offset: 4px; pointer-events: auto; }
+    .gallery:hover { color: var(--sun); }
+    .gallery:focus-visible, .save:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
+    canvas:focus-visible { outline: 2px solid var(--sun); outline-offset: -4px; }
+    .save {
+      position: absolute; top: max(12px, 3%); right: 5vw; min-height: 44px; min-width: 44px; padding: .55rem 0; border: 0;
+      border-bottom: 1px solid currentColor; background: transparent; color: var(--paper);
+      font: .68rem/1 ui-monospace, monospace; letter-spacing: .13em; text-transform: uppercase;
+      pointer-events: auto; cursor: pointer;
+    }
+    .touch-tip {display:none;} .reseed {position:absolute;left:5vw;bottom:max(18px,3vh);min-height:44px;background:var(--ink);color:var(--paper);border:1px solid currentColor;padding:0 14px;pointer-events:auto;cursor:pointer;}
+    .reseed:focus-visible {outline:2px solid var(--sun);outline-offset:3px;}
+    .save:hover, .save:focus-visible { color: var(--sun); }
+    h1 {
+      position: absolute; right: 4vw; top: 44%; margin: 0; transform: translateY(-50%);
+      font-family: "Bodoni 72", Didot, serif; font-size: clamp(4.2rem, 15vw, 14rem);
+      font-weight: 400; line-height: .72; letter-spacing: -.075em; writing-mode: vertical-rl;
+      mix-blend-mode: exclusion;
+    }
+    .note { left: 5vw; bottom: max(80px,11vh); max-width: 22rem; font-size: clamp(.72rem, 1.1vw, 1rem); line-height: 1.45; }
+    .note strong { display: block; color: var(--sun); font-weight: 600; }
+    .instructions { right: 5vw; bottom: 5vw; font: .68rem/1.6 ui-monospace, monospace; text-align: right; opacity: .68; }
+    .pulse { display: inline-block; width: .55em; height: .55em; margin-right: .65em; border-radius: 50%; background: var(--heat); animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 50% { transform: scale(.35); opacity: .35; } }
+    @media (max-width: 620px) {
+      h1 { right: 2vw; font-size: 23vw; }
+      .note { max-width: 13rem; }
+      .instructions { display: none; }
+      .touch-tip {display:block;position:absolute;left:5vw;bottom:max(66px,9vh);margin:0;font-size:14px;} .note {bottom:max(106px,15vh);}
+      body:has(canvas:focus-visible) .instructions { display: block; left: 5vw; right: auto; top: 18%; bottom: auto; text-align: left; }
+    }
+    @media (max-height: 490px) { h1 { font-size: min(19vh, 12vw); } }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header><a class="gallery" href="/#obras">← Galería</a><div class="index"><span class="pulse"></span>Venezuela / ensayo 001</div></header>
+    <p class="touch-tip">Arrastra la luz con el dedo.</p>
+    <button type="button" class="reseed">Cambiar trama</button>
+    <button class="save" type="button">↓ PNG</button>
+    <h1>Todavía</h1>
+    <div class="note"><strong>Empezar antes de estar listos.</strong>Una trama inestable busca dirección sin perder su calor.</div>
+    <div class="instructions" id="controls">Puntero o flechas · cambiar impulso<br>Clic o Intro · otra posibilidad<br>S · guardar imagen</div>
+  </main>
+  <canvas tabindex="0" role="group" aria-label="Trama interactiva azul, amarilla y roja" aria-describedby="controls"></canvas>
+  <script>
+    const canvas = document.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    let animationFrame;
+    const pointer = { x: .38, y: .55, active: false };
+    let seed = Math.floor(Math.random() * 2 ** 31);
+    let strands = [];
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    function randomSource(value) {
+      return function () {
+        value |= 0;
+        value = value + 0x6D2B79F5 | 0;
+        let t = Math.imul(value ^ value >>> 15, 1 | value);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    function rebuild() {
+      dpr = Math.min(devicePixelRatio, 2);
+      width = innerWidth;
+      height = innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const random = randomSource(seed);
+      const count = Math.max(32, Math.floor(width / 18));
+      strands = Array.from({ length: count }, (_, index) => ({
+        x: (index + .5) * width / count,
+        offset: random() * Math.PI * 2,
+        bend: .55 + random() * 1.5,
+        weight: .55 + random() * 1.4,
+        heat: random() > .91
+      }));
+    }
+
+    function draw(time = 0) {
+      const t = motionPreference.matches ? 0 : time * .00018;
+      ctx.fillStyle = '#07152c';
+      ctx.fillRect(0, 0, width, height);
+
+      const gx = width * pointer.x;
+      const gy = height * pointer.y;
+      const radius = Math.min(width, height) * (.19 + pointer.x * .08);
+      const glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, radius * 2.2);
+      glow.addColorStop(0, 'rgba(255,211,61,.95)');
+      glow.addColorStop(.28, 'rgba(255,211,61,.22)');
+      glow.addColorStop(1, 'rgba(7,21,44,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(gx, gy, radius * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.globalCompositeOperation = 'screen';
+      for (const strand of strands) {
+        ctx.beginPath();
+        const steps = 42;
+        for (let i = 0; i <= steps; i++) {
+          const y = height * (i / steps + .04);
+          const distance = Math.hypot(strand.x - gx, y - gy);
+          const influence = Math.max(0, 1 - distance / (radius * 2.4));
+          const wave = Math.sin(i * .31 * strand.bend + strand.offset + t * 4) * (9 + 20 * influence);
+          const pull = Math.sin((y / height + t) * Math.PI * 2 + strand.offset) * 12;
+          const x = strand.x + wave + pull + (gx - width / 2) * influence * .12;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = strand.heat ? 'rgba(240,75,56,.8)' : 'rgba(47,104,255,.68)';
+        ctx.lineWidth = strand.weight;
+        ctx.stroke();
+      }
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = 'rgba(242,237,223,.22)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(gx, gy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      if (!motionPreference.matches) animationFrame = requestAnimationFrame(draw);
+    }
+
+    function saveArtwork() {
+      const poster = document.createElement('canvas');
+      poster.width = canvas.width;
+      poster.height = canvas.height;
+      const posterCtx = poster.getContext('2d');
+      posterCtx.drawImage(canvas, 0, 0);
+      posterCtx.scale(dpr, dpr);
+      posterCtx.textBaseline = 'top';
+
+      const small = Math.max(11, Math.min(16, width * .012));
+      posterCtx.fillStyle = '#f2eddf';
+      posterCtx.font = `${small}px "Avenir Next Condensed", sans-serif`;
+      posterCtx.fillText('•  VENEZUELA / ENSAYO 001', width * .05, height * .055);
+
+      posterCtx.save();
+      posterCtx.translate(width * .90, height * .14);
+      posterCtx.rotate(Math.PI / 2);
+      posterCtx.font = `400 ${Math.max(76, Math.min(210, width * .16))}px "Bodoni 72", Didot, serif`;
+      posterCtx.fillText('Todavía', 0, 0);
+      posterCtx.restore();
+
+      const noteX = width * .05;
+      const noteY = height * .82;
+      posterCtx.font = `600 ${small}px "Avenir Next Condensed", sans-serif`;
+      posterCtx.fillStyle = '#ffd33d';
+      posterCtx.fillText('EMPEZAR ANTES DE ESTAR LISTOS.', noteX, noteY);
+      posterCtx.font = `${small}px "Avenir Next Condensed", sans-serif`;
+      posterCtx.fillStyle = '#f2eddf';
+      posterCtx.fillText('UNA TRAMA INESTABLE BUSCA DIRECCIÓN', noteX, noteY + small * 1.55);
+      posterCtx.fillText('SIN PERDER SU CALOR.', noteX, noteY + small * 3.05);
+
+      const link = document.createElement('a');
+      link.download = `todavia-${seed}.png`;
+      link.href = poster.toDataURL('image/png');
+      link.click();
+    }
+
+    function newSeed() {
+      seed++;
+      rebuild();
+      if (motionPreference.matches) draw();
+    }
+    canvas.addEventListener('pointermove', event => {
+      pointer.x = event.clientX / width;
+      pointer.y = event.clientY / height;
+      pointer.active = true;
+      if (motionPreference.matches) draw();
+    });
+    canvas.addEventListener('pointerdown', newSeed);
+    document.querySelector('.reseed').addEventListener('click', newSeed);
+    canvas.addEventListener('keydown', event => {
+      const step = .04;
+      switch (event.key) {
+        case 'Enter':
+        case ' ': newSeed(); break;
+        case 'ArrowLeft': pointer.x = Math.max(0, pointer.x - step); break;
+        case 'ArrowRight': pointer.x = Math.min(1, pointer.x + step); break;
+        case 'ArrowUp': pointer.y = Math.max(0, pointer.y - step); break;
+        case 'ArrowDown': pointer.y = Math.min(1, pointer.y + step); break;
+        default: return;
+      }
+      event.preventDefault();
+      if (motionPreference.matches && event.key.startsWith('Arrow')) draw();
+    });
+    addEventListener('keydown', event => {
+      if (event.key.toLowerCase() !== 's' || event.altKey || event.ctrlKey || event.metaKey) return;
+      saveArtwork();
+    });
+    document.querySelector('.save').addEventListener('click', saveArtwork);
+    addEventListener('resize', () => { rebuild(); if (motionPreference.matches) draw(); });
+    motionPreference.addEventListener('change', () => { cancelAnimationFrame(animationFrame); draw(); });
+
+    const checkA = randomSource(1)();
+    console.assert(checkA === randomSource(1)(), 'La semilla debe producir la misma variación');
+    rebuild();
+    draw();
+  </script>
+</body>
+</html>

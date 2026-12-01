@@ -83,7 +83,7 @@ const ESPERA = 2400;
  * The sketch (ManosTrazo, about 12 KB of SVG) comes as `children` from the
  * server: it is already in the HTML, so it never travels again as JavaScript.
  */
-export default function Manos({ children }: { children: ReactNode }) {
+export default function Manos({ children, autoClose = true }: { children: ReactNode; autoClose?: boolean }) {
   const caja = useRef<HTMLButtonElement>(null);
   const pista = useId();
 
@@ -182,6 +182,7 @@ export default function Manos({ children }: { children: ReactNode }) {
       );
     };
     const armar = () => {
+      if (!autoClose || disposed) return;
       armado = true;
       contar();
     };
@@ -380,7 +381,7 @@ export default function Manos({ children }: { children: ReactNode }) {
       for (const k of ["capa", "sinWebgl", "perdido"]) delete el.dataset[k];
       trazo.fijar("abierto");
     };
-  }, []);
+  }, [autoClose]);
 
   return (
     <button ref={caja} type="button" className="manos" data-estado="espera" aria-labelledby={pista}>

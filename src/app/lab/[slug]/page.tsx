@@ -46,7 +46,7 @@ export default async function ExperimentPage({ params }: { params: Promise<Param
             <Link href="/lab" className="text-[var(--carbon)] hover:text-[var(--hazard)]">
               ← Lab
             </Link>
-            <span>Unit / {experiment.unit}</span>
+            {slug === "type-weather" ? <Link href="/#obras" className="inline-flex min-h-11 items-center">← Gallery</Link> : <span>Unit / {experiment.unit}</span>}
           </div>
           <h1 className="macro mt-6 !text-[clamp(2.4rem,8vw,7rem)]">{experiment.title}</h1>
           <p className="mt-5 max-w-3xl text-[clamp(1.15rem,2.6vw,1.75rem)] leading-[1.25] tracking-[-0.02em]">

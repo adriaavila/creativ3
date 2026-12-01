@@ -149,7 +149,7 @@ export default function TypeWeather({ compact = false }: { compact?: boolean }) 
             max={90}
             value={turbulence}
             onChange={(e) => setTurbulence(Number(e.target.value))}
-            className="h-1 w-full appearance-none bg-[var(--rule)] accent-[var(--hazard)]"
+            className="h-11 w-full accent-[var(--hazard)]"
           />
         </label>
       </div>

@@ -99,7 +99,7 @@ export const metadata: Metadata = {
 
 // Lo principal habla inglés (la portada, /trabajo, el portafolio y `/en`, Adrián 2026-11-19); las páginas de
 // producto y de búsqueda siguen en español.
-const ENGLISH_SECTIONS = ["", "trabajo", "en", "portfolio", "work", "lab", "writing", "projects"];
+const ENGLISH_SECTIONS = ["", "gallery", "trabajo", "en", "portfolio", "work", "lab", "writing", "projects"];
 
 export default function RootLayout({
   children,

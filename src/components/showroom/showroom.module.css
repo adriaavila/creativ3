@@ -1,0 +1,67 @@
+.room {
+  --gutter: clamp(18px, 3.3vw, 72px);
+  padding-inline: var(--gutter);
+  min-height: 100svh;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-grotesk), var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.room a {color: inherit; text-decoration: none;}
+.room :is(a,button):focus-visible {outline: 2px solid var(--focus); outline-offset: 4px;}
+.skip {position:absolute; top:8px; left:var(--gutter); z-index:5; background:var(--ground); padding:12px; transform:translateY(-160%);}
+.skip:focus {transform:none;}
+.bar,.footer,.intro,.caption,.identity,.pager,.bar nav,.footer nav,.bar a,.footer a,.enter,.card h3 {display:flex; align-items:center;}
+.bar,.footer,.intro,.caption,.card h3 {justify-content:space-between;}
+.bar {min-height:72px; border-bottom:1px solid var(--line);}
+.logo {width:96px;}
+.logo svg {width:100%; height:auto;}
+.bar nav,.footer nav {gap:clamp(18px,3vw,50px);}
+.bar a,.footer a {min-height:44px; gap:6px; font-weight:500; font-size:15px;}
+.bar nav a:hover,.footer a:hover {text-decoration:underline; text-underline-offset:4px;}
+.intro {align-items:flex-end; gap:18px; padding:clamp(24px,3.2vw,60px) 0 clamp(24px,2.6vw,44px);}
+.intro h1 {font-size:clamp(68px,10.8vw,184px); line-height:.88; font-weight:500; letter-spacing:-.078em; margin:0 0 0 -.055em;}
+.intro p {font-size:clamp(16px,1.55vw,25px); line-height:1.22; letter-spacing:-.035em; margin:0 0 .12em;}
+.frame,.card div {display:block; position:relative; overflow:hidden; background:var(--ink);}
+.frame {height:clamp(340px,35vw,680px);}
+.frame img,.card img {width:100%; height:100%; object-fit:cover;}
+.enter {position:absolute; right:18px; bottom:18px; background:var(--cloud); color:var(--ink); min-height:44px; padding:0 16px; gap:20px; font-size:14px; font-weight:500;}
+.frame:hover .enter {background:var(--ink);color:var(--cloud);}
+.caption {gap:12px; padding:18px 0; border-bottom:1px solid var(--line);}
+.identity {align-items:center; gap:clamp(18px,3vw,52px);}
+.identity h2 {font-size:clamp(32px,3.6vw,68px); font-weight:500; line-height:1; letter-spacing:-.065em;}
+.identity p,.card p {font-size:15px; line-height:1.4; color:var(--text-muted-2);}
+.identity p span {display:block;}
+.pager {gap:4px;}
+.pager span {margin-right:12px; font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap;}
+.pager i {color:var(--steel); font-style:normal; padding:0 3px;}
+.pager button {width:44px; height:44px; border:1px solid var(--line); display:grid; place-items:center; color:inherit; cursor:pointer;}
+.pager button:hover {background:var(--ink); color:var(--cloud);}
+.pager svg {width:19px;}
+.collection {padding:clamp(44px,6vw,94px) 0; scroll-margin-top:16px;}
+.collection h2 {font-size:clamp(33px,4.2vw,72px); line-height:1.05; font-weight:500; letter-spacing:-.06em; margin-bottom:24px;}
+.collection sup {font-size:.36em; vertical-align:top; top:.3em; letter-spacing:-.025em;}
+.grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,1.5vw,28px);}
+.card div {aspect-ratio:1.6;}
+.card h3 {font-size:clamp(19px,1.7vw,30px); font-weight:500; letter-spacing:-.045em; gap:4px; margin:10px 0 2px;}
+.card:hover h3 {text-decoration:underline; text-underline-offset:4px;}
+.footer {border-top:1px solid var(--line); padding:14px 0 22px; gap:12px; flex-wrap:wrap;}
+@media(max-width:700px){
+  .bar {min-height:60px;} .logo {width:83px;}
+  .intro {align-items:start; flex-direction:column; gap:15px; padding:26px 0 20px;}
+  .intro h1 {font-size:clamp(58px,15.8vw,96px);}
+  .intro p br {display:none;} .intro p br::after {content:' ';}
+  .frame {height:clamp(280px,80vw,430px);}
+  .enter {right:12px; bottom:12px;}
+  .caption {align-items:flex-start; padding:14px 0 18px;}
+  .identity {flex-direction:column; align-items:start; gap:7px;}
+  .identity p {font-size:14px;} .pager {gap:0; flex-wrap:wrap; justify-content:flex-end; width:90px; flex-shrink:0;}
+  .pager span {width:100%; text-align:right; margin:0 0 4px;}
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 12px;}
+  .card p {font-size:14px;} .footer a {font-size:14px;}
+}
+
+@media(max-width:700px){
+  .frame[data-work="te-toca"] img {object-fit:contain;}
+  .frame[data-work="type-weather"] {height:auto; aspect-ratio:1.6;}
+}

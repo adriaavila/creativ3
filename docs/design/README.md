@@ -2,6 +2,10 @@
 
 Actualizado 2026-10-22.
 
+## Showroom
+
+The home exhibits interactive work. Use the allok wordmark, Geist, Cloud and Ink around stills captured from the actual pieces. Preserve each work’s own palette, typography and language inside it. Changing the featured work is manual. Every exhibit links back to the work index at `/#obras`. Studio projects live at `/trabajo`.
+
 ## Un solo archivo de valores
 
 Desde el 2026-10-22 los valores de la marca viven en

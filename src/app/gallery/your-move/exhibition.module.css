@@ -2,7 +2,7 @@
   --gallery-gutter: clamp(20px, 4.5vw, 72px);
   display: grid;
   grid-template-rows: auto minmax(280px, 1fr) auto;
-  min-block-size: 100svh;
+  min-block-size: calc(100svh - 64px);
 }
 
 .bar,

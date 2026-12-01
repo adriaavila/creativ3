@@ -6,9 +6,9 @@ import { WordmarkSvg } from "@/components/ak/Brand";
 import Escribeme from "./Escribeme";
 
 // Desde /trabajo y las demás páginas. Sobre mí y Cómo empezamos salieron de la portada y viven en /trabajo; el trabajo
-// de la portada ahora es #obras.
+// de la portada ahora es #work.
 const NAV = [
-  { href: "/#obras", label: "Work" },
+  { href: "/#work", label: "Work" },
   { href: "/trabajo#sobre-mi", label: "About" },
   { href: "/trabajo#empezar", label: "How we start" },
 ];

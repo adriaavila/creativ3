@@ -8,7 +8,8 @@ import Obra from "./Obra";
  */
 export default function Obras() {
   return (
-    <section id="obras" className="obras" data-theme="cloud" aria-label="Work">
+    <section id="work" className="obras" data-theme="cloud" aria-label="Work">
+      <span id="obras" className="sr-only" aria-hidden="true" />
       {HISTORIAS.map((h) => (
         <Obra key={h.id} historia={h} />
       ))}

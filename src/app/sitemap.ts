@@ -1,3 +1,4 @@
+import { works } from "@/components/showroom/works";
 import { WRITING } from "@/lib/writing";
 import type { MetadataRoute } from "next";
 import { EXPERIMENTS } from "@/components/lab/registry";
@@ -18,7 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const core: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    ...["/gallery/te-toca", "/showroom/distancia.html", "/showroom/todavia.html"].map(path => ({ url: SITE_URL + path })),
+    { url: `${SITE_URL}/gallery` },
+    ...works.map(({ slug }) => ({ url: `${SITE_URL}/gallery/${slug}` })),
     { url: `${SITE_URL}/trabajo`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/casos`, lastModified: now, changeFrequency: "monthly", priority: 0.95 },
     { url: `${SITE_URL}/agente-whatsapp`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },

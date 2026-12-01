@@ -2,9 +2,9 @@
 
 Actualizado 2026-10-22.
 
-## Showroom
+## Gallery
 
-The home exhibits interactive work. Use the allok wordmark, Geist, Cloud and Ink around stills captured from the actual pieces. Preserve each work’s own palette, typography and language inside it. Changing the featured work is manual. Every exhibit links back to the work index at `/#obras`. Studio projects live at `/trabajo`.
+The Gallery link in the home header opens `/gallery`, an index of interactive work. Use the allok wordmark, Geist, Cloud and Ink around stills captured from the actual pieces. Preserve each work’s own palette, typography inside it. Changing the featured work is manual. Each exhibit links back to its card in the gallery index. The English soundtrack control stays in the section header. Between Works is an original synthesized loop, played only on request. Studio projects live at `/trabajo`.
 
 ## Un solo archivo de valores
 

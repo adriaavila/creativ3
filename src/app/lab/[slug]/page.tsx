@@ -43,10 +43,15 @@ export default async function ExperimentPage({ params }: { params: Promise<Param
       <main>
         <section className="px-5 pb-8 pt-10 sm:px-10 sm:pt-14">
           <div className="mono flex items-center justify-between text-[var(--carbon-3)]">
-            <Link href="/lab" className="text-[var(--carbon)] hover:text-[var(--hazard)]">
-              ← Lab
-            </Link>
-            {slug === "type-weather" ? <Link href="/#obras" className="inline-flex min-h-11 items-center">← Gallery</Link> : <span>Unit / {experiment.unit}</span>}
+            <div className="flex items-center gap-4">
+              <Link href="/lab" className="text-[var(--carbon)] hover:text-[var(--hazard)]">
+                ← Lab
+              </Link>
+              {slug === "type-weather" && (
+                <Link href="/gallery/type-weather" className="inline-flex min-h-11 items-center">In the gallery</Link>
+              )}
+            </div>
+            <span>Unit / {experiment.unit}</span>
           </div>
           <h1 className="macro mt-6 !text-[clamp(2.4rem,8vw,7rem)]">{experiment.title}</h1>
           <p className="mt-5 max-w-3xl text-[clamp(1.15rem,2.6vw,1.75rem)] leading-[1.25] tracking-[-0.02em]">

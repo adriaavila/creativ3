@@ -1,13 +1,6 @@
 import { WordmarkSvg } from "@/components/ak/Brand";
 
-/**
- * La cabecera de la portada: la marca (con su alto de 44 px para el dedo) y
- * un solo enlace, al agente de WhatsApp: el producto que se vende hoy, y quien
- * llega a la portada tiene que poder encontrarlo (Adrián, 2026-11-11). Sin
- * botón, porque la salida es la barra de WhatsApp, y sin apartarse al bajar,
- * porque no se queda pegada. Es HTML del servidor: no hay nada que hidratar,
- * así que no suma JavaScript. Los dos son <a> simples, sin next/link.
- */
+/** Cabecera estática con acceso a la galería y al agente de WhatsApp. */
 export default function CabeceraPortada() {
   return (
     <header className="header header-portada" data-theme="ink">
@@ -19,10 +12,12 @@ export default function CabeceraPortada() {
       <a className="wordmark" href="/" aria-label="allok, home">
         <WordmarkSvg />
       </a>
-      {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a propósito: la portada no carga next/link (JS) */}
-      <a className="btn btn-link agente-enlace" href="/agente-whatsapp">
-        WhatsApp agent
-      </a>
+      <nav className="portada-nav" aria-label="Main">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- la portada usa navegación HTML */}
+        <a className="btn btn-link" href="/gallery">Gallery</a>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- la portada usa navegación HTML */}
+        <a className="btn btn-link" href="/agente-whatsapp">WhatsApp agent</a>
+      </nav>
     </header>
   );
 }

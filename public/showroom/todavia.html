@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07152c">
   <link rel="icon" href="data:,">
-  <title>Todavía — Ensayo 001</title>
+  <title>Still · Study 001</title>
+  <link rel="canonical" href="https://allok.fun/gallery/still">
   <style>
     :root { color-scheme: dark; --ink: #07152c; --paper: #f2eddf; --sun: #ffd33d; --heat: #f04b38; }
     * { box-sizing: border-box; }
@@ -49,19 +50,21 @@
     }
     @media (max-height: 490px) { h1 { font-size: min(19vh, 12vw); } }
     @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+    .embedded .gallery {display:none;}
   </style>
+  <script>if (self !== top) document.documentElement.classList.add("embedded");</script>
 </head>
 <body>
   <main>
-    <header><a class="gallery" href="/#obras">← Galería</a><div class="index"><span class="pulse"></span>Venezuela / ensayo 001</div></header>
-    <p class="touch-tip">Arrastra la luz con el dedo.</p>
-    <button type="button" class="reseed">Cambiar trama</button>
-    <button class="save" type="button">↓ PNG</button>
-    <h1>Todavía</h1>
-    <div class="note"><strong>Empezar antes de estar listos.</strong>Una trama inestable busca dirección sin perder su calor.</div>
-    <div class="instructions" id="controls">Puntero o flechas · cambiar impulso<br>Clic o Intro · otra posibilidad<br>S · guardar imagen</div>
+    <header><a class="gallery" href="/gallery#still">← Gallery</a><div class="index"><span class="pulse"></span>Venezuela / Study 001</div></header>
+    <p class="touch-tip">Drag to move the light.</p>
+    <button type="button" class="reseed">Change pattern</button>
+    <button class="save" type="button">Save PNG</button>
+    <h1>Still</h1>
+    <div class="note"><strong>Start before we’re ready.</strong>Shifting threads look for direction without losing their warmth.</div>
+    <div class="instructions" id="controls">Pointer or arrow keys · move the light<br>Click or Enter · change pattern<br>S · save image</div>
   </main>
-  <canvas tabindex="0" role="group" aria-label="Trama interactiva azul, amarilla y roja" aria-describedby="controls"></canvas>
+  <canvas tabindex="0" role="group" aria-label="Interactive blue, yellow and red threads" aria-describedby="controls"></canvas>
   <script>
     const canvas = document.querySelector('canvas');
     const ctx = canvas.getContext('2d');
@@ -159,27 +162,27 @@
       const small = Math.max(11, Math.min(16, width * .012));
       posterCtx.fillStyle = '#f2eddf';
       posterCtx.font = `${small}px "Avenir Next Condensed", sans-serif`;
-      posterCtx.fillText('•  VENEZUELA / ENSAYO 001', width * .05, height * .055);
+      posterCtx.fillText('•  VENEZUELA / STUDY 001', width * .05, height * .055);
 
       posterCtx.save();
       posterCtx.translate(width * .90, height * .14);
       posterCtx.rotate(Math.PI / 2);
       posterCtx.font = `400 ${Math.max(76, Math.min(210, width * .16))}px "Bodoni 72", Didot, serif`;
-      posterCtx.fillText('Todavía', 0, 0);
+      posterCtx.fillText('Still', 0, 0);
       posterCtx.restore();
 
       const noteX = width * .05;
       const noteY = height * .82;
       posterCtx.font = `600 ${small}px "Avenir Next Condensed", sans-serif`;
       posterCtx.fillStyle = '#ffd33d';
-      posterCtx.fillText('EMPEZAR ANTES DE ESTAR LISTOS.', noteX, noteY);
+      posterCtx.fillText('START BEFORE WE’RE READY.', noteX, noteY);
       posterCtx.font = `${small}px "Avenir Next Condensed", sans-serif`;
       posterCtx.fillStyle = '#f2eddf';
-      posterCtx.fillText('UNA TRAMA INESTABLE BUSCA DIRECCIÓN', noteX, noteY + small * 1.55);
-      posterCtx.fillText('SIN PERDER SU CALOR.', noteX, noteY + small * 3.05);
+      posterCtx.fillText('SHIFTING THREADS LOOK FOR DIRECTION', noteX, noteY + small * 1.55);
+      posterCtx.fillText('WITHOUT LOSING THEIR WARMTH.', noteX, noteY + small * 3.05);
 
       const link = document.createElement('a');
-      link.download = `todavia-${seed}.png`;
+      link.download = `still-${seed}.png`;
       link.href = poster.toDataURL('image/png');
       link.click();
     }
@@ -220,7 +223,7 @@
     motionPreference.addEventListener('change', () => { cancelAnimationFrame(animationFrame); draw(); });
 
     const checkA = randomSource(1)();
-    console.assert(checkA === randomSource(1)(), 'La semilla debe producir la misma variación');
+    console.assert(checkA === randomSource(1)(), 'The same seed should produce the same variation');
     rebuild();
     draw();
   </script>

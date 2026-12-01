@@ -5,11 +5,10 @@ import { ArrowUpRight } from "lucide-react";
 import Viewer from "@/components/showroom/Viewer";
 import { works } from "@/components/showroom/works";
 import { CONTACT_EMAIL } from "@/lib/contact";
-import "@/styles/allok/tokens.css";
-import s from "@/components/showroom/showroom.module.css";
+import styles from "@/components/showroom/showroom.module.css";
 
-const title = "Gallery · Adrián Avila";
-const description = "Interactive works by Adrián Avila. Explore landscapes, drawings, sculpture and type made with code.";
+const title = "Gallery · Adrián Ávila";
+const description = "Interactive landscapes, drawings and typography made with code by Adrián Ávila.";
 const images = [{ url: "/showroom/distancia.webp", alt: works[0].alt }];
 
 export const metadata: Metadata = {
@@ -20,29 +19,37 @@ export const metadata: Metadata = {
 
 export default function Gallery() {
   return (
-    <div className={`ak ${s.room}`} lang="en" id="top">
+    <div className={styles.room}>
       <main>
-        <div className={s.intro}>
+        <div className={styles.intro}>
           <h1>Gallery</h1>
-          <p>Art made with code. <br />By Adrián Avila.</p>
+          <p>Interactive work in code, light and motion.<br />By Adrián Ávila.</p>
         </div>
         <Viewer />
-        <section id="works" className={s.collection} aria-labelledby="index-title" tabIndex={-1}>
-          <h2 id="index-title">Work index <sup>({works.length})</sup></h2>
-          <div className={s.grid}>
+        <section id="works" className={styles.collection} aria-labelledby="index-title" tabIndex={-1}>
+          <h2 id="index-title">Work index</h2>
+          <div className={styles.grid}>
             {works.map(work => (
-              <Link id={work.slug} key={work.slug} href={`/gallery/${work.slug}`} className={s.card}>
-                <div><Image src={`/showroom/${work.image}.webp`} alt="" width={420} height={270} sizes="(max-width: 650px) 47vw, 24vw" /></div>
-                <h3>{work.title}<ArrowUpRight size={19} /></h3>
-                <p>{work.medium}</p>
+              <Link id={work.slug} key={work.slug} href={`/gallery/${work.slug}`} className={styles.card}>
+                <div className={styles.cardImage}>
+                  <Image src={`/showroom/${work.image}.webp`} alt="" width={620} height={400}
+                    sizes="(max-width: 760px) 46vw, 560px" />
+                </div>
+                <div className={styles.cardLabel}>
+                  <div>
+                    <h3>{work.title}</h3>
+                    <p>{work.medium}</p>
+                  </div>
+                  <ArrowUpRight size={19} aria-hidden="true" />
+                </div>
               </Link>
             ))}
           </div>
         </section>
       </main>
-      <footer id="contact" className={s.footer}>
+      <footer className={styles.footer}>
+        <Link href="/work">Client work</Link>
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-        <nav aria-label="Studio links"><Link href="/trabajo">Studio projects</Link><Link href="/agente-whatsapp">WhatsApp agent</Link></nav>
       </footer>
     </div>
   );

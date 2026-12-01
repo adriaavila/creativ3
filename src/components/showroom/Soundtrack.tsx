@@ -42,7 +42,7 @@ export default function Soundtrack() {
       <audio ref={audio} src="/showroom/between-works.mp3" preload="none" loop
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
         onError={() => { setPlaying(false); setFailed(true); }} />
-      <button type="button" className={styles.soundControl} onClick={toggle}
+      <button type="button" className={styles.soundControl} data-playing={playing} onClick={toggle}
         aria-label={`${playing ? "Pause" : "Play"} ${title}`}>
         <span className={styles.soundIcon} aria-hidden="true">
           {playing ? <Pause size={15} /> : <Play size={15} />}

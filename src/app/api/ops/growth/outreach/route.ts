@@ -19,7 +19,7 @@ import { OutsideFreeTextWindowError, outboundActionOutcome, sendToConversation }
 
 export const runtime = "nodejs";
 
-export const growthOutreachSchema = z.object({
+const growthOutreachSchema = z.object({
   actionId: z.string().uuid(),
   leadId: z.string().uuid(),
   connectionId: z.string().trim().min(2).max(200),
@@ -35,7 +35,7 @@ export const growthOutreachSchema = z.object({
   consentConfirmed: z.literal(true),
 });
 
-export function growthTemplateComponents(message: string) {
+function growthTemplateComponents(message: string) {
   return [
     {
       type: "body",

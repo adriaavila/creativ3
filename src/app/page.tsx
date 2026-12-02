@@ -69,6 +69,7 @@ export default function Home() {
       </noscript>
 
       <header className="pen-top">
+        <a className="pen-skip" href="#main-content">Skip to content</a>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
         <a className="pen-wordmark" href="/" aria-label="allok, home">
           <WordmarkSvg />
@@ -88,7 +89,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="pen-hero" data-pen-pad aria-labelledby="pen-title">
           <p className="pen-label">Adrián Ávila · Engineer &amp; artist</p>
           <h1 id="pen-title" className="pen-display" data-pen="start">
@@ -97,16 +98,17 @@ export default function Home() {
             the <em>pen.</em>
           </h1>
           <p className="pen-lead">
-            Hi, I’m Adrián. I build websites, systems and AI agents for people who’d rather run their business than fight
-            with software. Every project here began with someone telling me what was wearing them out. Scroll, and the
-            line will show you what we did about it.
+            I’m Adrián. I build websites, systems and AI agents. Every project starts with a task someone is tired of doing.
           </p>
+          <a className="pen-hero-action" href="#work">
+            <span>See the work</span><span aria-hidden="true">↓</span>
+          </a>
           <p className="pen-hint pen-label" aria-hidden="true">
             Go on, draw something. The pen is yours until you scroll.
           </p>
         </section>
 
-        <section className="pen-section" id="work" data-pen-column aria-labelledby="pen-work-title">
+        <section className="pen-section" id="work" data-pen-column aria-labelledby="pen-work-title" tabIndex={-1}>
           <header className="pen-head">
             <p className="pen-label">Results</p>
             <h2 id="pen-work-title" className="pen-h2">
@@ -197,13 +199,12 @@ export default function Home() {
               );
             })}
           </ul>
-          <p className="pen-sub">
-            {/* La pieza que fue portada: dos manos de luz, con su propio WebGL2. */}
+          <div className="pen-sketchbook-links">
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
-            <a className="pen-link" href="/your-move">
-              Your move: two glowing hands that wait for your tap
-            </a>
-          </p>
+            <a className="pen-link" href="/your-move">Try Your Move</a>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
+            <a className="pen-link" href="/gallery">Explore the gallery</a>
+          </div>
         </section>
 
         <section className="pen-section" id="notebook" aria-labelledby="pen-notes-title">

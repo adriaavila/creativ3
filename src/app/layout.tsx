@@ -101,6 +101,8 @@ export const metadata: Metadata = {
 // búsqueda en español siguen aquí hasta mudarse a whatsapp.allok.fun; mientras, este script les
 // pone `lang="es"`.
 const SPANISH_SECTIONS = [
+  // La portada: desde el 2026-12-06 es la web del producto, en español (Adrián: «en español creo mejor»).
+  "",
   "es",
   "casos",
   "agente-whatsapp",

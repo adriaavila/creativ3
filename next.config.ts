@@ -27,7 +27,8 @@ const nextConfig: NextConfig = {
       { source: "/desk", destination: "/agente-whatsapp", permanent: true },
       { source: "/:locale(es|en)/desk", destination: "/agente-whatsapp", permanent: true },
       // «I never lift the pen» pasó de página de prueba a portada el 2026-11-27.
-      { source: "/pen", destination: "/", permanent: true },
+      // Desde el 2026-12-06 la portada es el producto y el cuaderno de Adrián vive en /adrian.
+      { source: "/pen", destination: "/adrian", permanent: false },
       // La pieza de las manos se llama en inglés desde el mismo día.
       { source: "/te-toca", destination: "/your-move", permanent: true },
     ];

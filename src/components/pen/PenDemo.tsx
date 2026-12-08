@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { REGISTER_URL, TALK_URL, nameFromWebsite, registerWithDemo } from "@/lib/pen-product";
 
 /**
- * «Tu turno» de la portada del producto: el dueño pega la web de su clínica y
+ * «Tu turno» de la portada del producto: el dueño pega la web de su negocio y
  * el motor de «Arma tu demo» (`/api/demo/crear`) le arma un agente que ya la
  * conoce. Le escribe aquí mismo (`/api/demo/<slug>/chat`) y, si le gusta, el
  * registro del CRM nace con lo que la demo aprendió.
@@ -19,7 +19,7 @@ type Learned = { name: string; services: number; priced: number; hours: boolean;
 type Phase = "idle" | "building" | "ready" | "failed";
 
 const BUILDING = ["Abriendo tu web", "Leyendo servicios y precios", "Buscando horarios y dirección", "Armando a tu agente"];
-const SUGGESTIONS = ["¿Qué servicios tienen?", "¿Qué horarios tienen?", "Quiero agendar una cita"];
+const SUGGESTIONS = ["¿Qué servicios tienen?", "¿Qué horarios tienen?", "Quiero agendar"];
 const GENERIC = "No pudimos armar tu agente ahora. Crea tu cuenta y pruébalo ahí, o escríbeme y lo armo contigo.";
 
 export default function PenDemo() {
@@ -57,7 +57,7 @@ export default function PenDemo() {
     const name = nameFromWebsite(website);
     if (!name || phase === "building") {
       if (!name) {
-        setError("Escribe la web de tu clínica, por ejemplo miclinica.com.");
+        setError("Escribe la web de tu negocio, por ejemplo minegocio.com.");
         setPhase("failed");
       }
       return;
@@ -147,7 +147,7 @@ export default function PenDemo() {
       >
         <div className="pen-field" data-pen="rule">
           <label className="pen-label" htmlFor="pen-site">
-            La web de tu clínica
+            La web de tu negocio
           </label>
           <input
             id="pen-site"
@@ -160,7 +160,7 @@ export default function PenDemo() {
             maxLength={300}
             value={site}
             onChange={(e) => setSite(e.target.value)}
-            placeholder="miclinica.com"
+            placeholder="minegocio.com"
           />
         </div>
         <div className="pen-form-row">
@@ -174,7 +174,7 @@ export default function PenDemo() {
       {phase === "idle" ? (
         <div className="pen-sheet is-empty" aria-hidden="true">
           <p className="pen-label">Todavía no hay agente</p>
-          <p className="pen-sheet-note">Aquí aparece el tuyo, ya sabiendo lo que dice tu web. Le escribes como si fueras un paciente.</p>
+          <p className="pen-sheet-note">Aquí aparece el tuyo, ya sabiendo lo que dice tu web. Le escribes como si fueras un cliente.</p>
         </div>
       ) : null}
 
@@ -236,7 +236,7 @@ export default function PenDemo() {
               }}
             >
               <label className="pen-sr" htmlFor="pen-chat-text">
-                Escríbele como si fueras un paciente
+                Escríbele como si fueras un cliente
               </label>
               <input
                 id="pen-chat-text"
@@ -244,7 +244,7 @@ export default function PenDemo() {
                 maxLength={600}
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Escríbele como si fueras un paciente"
+                placeholder="Escríbele como si fueras un cliente"
               />
               <button className="pen-btn is-small" type="submit" disabled={typing || text.trim().length === 0}>
                 Enviar

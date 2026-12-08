@@ -6,20 +6,15 @@
   padding-bottom: 20px;
 }
 
-/* ── Portada: titular a la izquierda, la conversación a la derecha ── */
-.pen-hero.is-product {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  column-gap: clamp(40px, 6vw, 96px);
-  align-items: center;
-}
+/* ── Portada: solo el titular y lo que se ofrece ── */
 .pen-hero.is-product .pen-display {
-  font-size: clamp(46px, 6.3vw, 104px);
-  line-height: 0.96;
+  max-width: 13ch;
+  font-size: clamp(48px, 8.4vw, 140px);
+  line-height: 0.95;
 }
 .pen-hero.is-product .pen-lead {
-  max-width: 38ch;
-  margin-top: clamp(76px, 7vw, 104px) !important;
+  max-width: 44ch;
+  margin-top: clamp(76px, 8vw, 116px) !important;
 }
 .pen-offer-line {
   list-style: none;
@@ -205,41 +200,79 @@
   white-space: nowrap;
 }
 
-/* ── La oferta ── */
-.pen-deal {
+/* ── Dos formas de empezar ── */
+.pen-ways {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(40px, 6vw, 104px);
-  align-items: end;
   margin-top: clamp(48px, 6vw, 88px);
 }
-
-.pen-price {
-  font-size: clamp(96px, 15vw, 232px);
-  font-weight: 300;
-  line-height: 0.86;
-  letter-spacing: -0.06em;
+.pen-way {
+  display: flex;
+  flex-direction: column;
+  padding-top: 24px;
+  border-top: 1px solid var(--pen-ink);
 }
-.pen-price small {
-  display: block;
-  margin-top: 22px;
-  font-size: clamp(18px, 1.6vw, 22px);
+.pen-way h3 {
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.pen-way-price {
+  margin-top: 18px !important;
+  font-size: clamp(56px, 7vw, 104px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.pen-way-price small {
+  font-size: 0.24em;
   letter-spacing: -0.01em;
   color: var(--pen-ink-60);
 }
+.pen-way-price.is-words {
+  font-family: var(--pen-serif);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
 .pen-included {
   list-style: none;
-  margin: 0;
+  margin: 28px 0 0;
   padding: 0;
 }
 .pen-included li {
-  padding: 15px 0;
+  padding: 13px 0;
   border-top: 1px solid var(--pen-ink-15);
-  font-size: clamp(18px, 1.6vw, 22px);
+  font-size: clamp(17px, 1.4vw, 20px);
+  letter-spacing: -0.01em;
+}
+.pen-way .pen-outs {
+  margin-top: auto;
+  padding-top: 32px;
+}
+/* ── Lo que construyo ── */
+.pen-builds {
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-builds > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 10px clamp(32px, 5vw, 88px);
+  padding: 30px 0;
+  border-bottom: 1px solid var(--pen-ink-15);
+}
+.pen-builds dt {
+  font-family: var(--pen-serif);
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.1;
   letter-spacing: -0.015em;
 }
-.pen-deal .pen-fine {
-  max-width: 48ch;
+.pen-builds dd {
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(17px, 1.4vw, 20px);
+  color: var(--pen-ink-60);
 }
 .pen-how {
   list-style: none;
@@ -355,14 +388,13 @@
 }
 
 @media (max-width: 760px) {
-  .pen-hero.is-product,
-  .pen-deal,
+  .pen-ways,
+  .pen-builds > div,
   .pen-faq > div {
     grid-template-columns: minmax(0, 1fr);
   }
-  .pen-hero.is-product {
-    row-gap: 48px;
-    min-height: 0;
+  .pen-hero.is-product .pen-lead {
+    padding-right: 28px;
   }
   .pen-how {
     grid-template-columns: minmax(0, 1fr);

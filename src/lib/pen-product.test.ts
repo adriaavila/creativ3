@@ -1,20 +1,29 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { GLYPHS } from "./pen-linea";
-import { FAQS, HERO_CHAT, MOMENTS, nameFromWebsite, registerWithDemo } from "./pen-product";
+import { BUILDS, FAQS, PROOFS, STEPS, nameFromWebsite, registerWithDemo } from "./pen-product";
 
-test("cada momento de la portada tiene un dibujo que la línea sabe hacer", () => {
-  for (const m of MOMENTS) assert.ok(GLYPHS.includes(m.glyph), m.after);
+const ALL = [
+  ...PROOFS.flatMap((p) => [p.label, p.before, p.after, p.body]),
+  ...BUILDS.flatMap((b) => [b.title, b.body]),
+  ...STEPS.flatMap((s) => [s.title, s.body]),
+  ...FAQS.flatMap((f) => [f.q, f.a]),
+].join(" ");
+
+test("cada prueba de la portada tiene un dibujo que la línea sabe hacer y una captura que existe", () => {
+  for (const p of PROOFS) {
+    assert.ok(GLYPHS.includes(p.glyph), p.id);
+    if (p.image) assert.ok(existsSync(`public${p.image.src}`), p.image.src);
+  }
 });
 
 test("la portada no promete cifras: ni porcentajes ni «x veces»", () => {
-  const all = [...MOMENTS.flatMap((m) => [m.before, m.after, m.body]), ...FAQS.flatMap((f) => [f.q, f.a])].join(" ");
-  assert.ok(!/%|\bx\d|\d+\s?veces/i.test(all));
+  assert.ok(!/%|\bx\d|\d+\s?veces/i.test(ALL));
 });
 
-test("la conversación de ejemplo empieza con el paciente y termina con el agente", () => {
-  assert.equal(HERO_CHAT[0].from, "patient");
-  assert.equal(HERO_CHAT[HERO_CHAT.length - 1]!.from, "agent");
+test("la portada habla de negocios, no de un solo sector, y no nombra lo que no está en producción", () => {
+  assert.ok(!/recepcionista|paciente|cl[ií]nica|cuadra|f[áa]brica/i.test(ALL));
 });
 
 test("el nombre de la demo sale de la web", () => {

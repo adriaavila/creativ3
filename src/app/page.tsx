@@ -1,21 +1,27 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { WordmarkSvg } from "@/components/ak/Brand";
 import PenDemo from "@/components/pen/PenDemo";
 import PenLine from "@/components/pen/PenLine";
 import { penFonts } from "@/components/pen/fonts";
-import { FAQS, HERO_CHAT, INCLUDED, MOMENTS, OFFER, REGISTER_URL, STEPS, TALK_URL } from "@/lib/pen-product";
+import { propsDeImagen } from "@/components/vitrina/imagen";
+import { ratioMedido } from "@/lib/historias";
+import { countWord } from "@/lib/pen";
+import { BUILDS, CUSTOM, FAQS, OFFER, PROOFS, READY, REGISTER_URL, STEPS, TALK_URL, type Proof } from "@/lib/pen-product";
 import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
 import "@/components/pen/pen.css";
 import "@/components/pen/product.css";
 
-// La portada es el producto desde el 6 de diciembre de 2026 (Adrián: «make allok web a product
-// website», «algo que venda», «en español»). Usa el sistema de «I never lift the pen», que es el
-// que le gusta: papel blanco y una sola línea que tacha lo que el negocio contesta hoy, dibuja
-// lo que cambia y cierra en el botón. Su cuaderno personal vive en /adrian.
+// La portada vende lo que Adrián hace: agentes y sistemas de IA a la medida de un negocio
+// (8 de diciembre de 2026: «implementaciones a medida de agentes y sistemas para tu negocio…
+// algo más deep», después de pedir el 6 una web de producto, en español y «que venda»).
+// Usa el sistema de «I never lift the pen»: una sola línea tacha lo que el dueño repite,
+// dibuja el sistema, subraya lo que cambió y cierra en el botón. La prueba son sistemas que
+// ya trabajan; el agente de WhatsApp se prueba aquí mismo. Su cuaderno vive en /adrian.
 
-const TITLE = "allok · Recepcionista con IA para el WhatsApp de tu clínica";
+const TITLE = "allok · Agentes y sistemas de IA a la medida de tu negocio";
 const DESCRIPTION =
-  "allok contesta el WhatsApp de tu clínica en segundos, agenda la cita y te dice cuánto te trajo. US$99 al mes, configuración gratis y garantía de 30 días.";
+  "Diseño e implemento agentes de IA y sistemas hechos para tu negocio: atienden a tus clientes, ordenan tu operación y te dicen qué pasó. Empieza con un diagnóstico gratis.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -25,10 +31,37 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
+const NUMBER_WORDS: Record<string, string> = { One: "Un", Two: "Dos", Three: "Tres", Four: "Cuatro", Five: "Cinco", Six: "Seis" };
+
+function Shot({ proof }: { proof: Proof }) {
+  const { image } = proof;
+  if (!image) return null;
+  const ratio = image.phone ? (ratioMedido(image.src) ?? 9 / 19) : 16 / 10;
+  const img = propsDeImagen({
+    src: image.src,
+    alt: image.alt,
+    fill: true,
+    sizes: image.phone ? "(max-width: 760px) 70vw, 300px" : "(max-width: 760px) 92vw, 56vw",
+    loading: "lazy",
+  });
+  return (
+    <figure className={image.phone ? "pen-frame is-phone" : "pen-frame"}>
+      <div className="pen-shot" data-pen="wrap" style={{ aspectRatio: String(+ratio.toFixed(4)) } as CSSProperties}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- es el <img> de next/image, sin su JS */}
+        <img {...img} alt={image.alt} />
+      </div>
+    </figure>
+  );
+}
+
 export default function Home() {
+  const count = countWord(PROOFS.length);
   return (
     <div className={`pen ${penFonts}`} lang="es">
       <PenLine />
+      <noscript>
+        <style>{`.pen [data-pen] img{filter:none!important;opacity:1!important}`}</style>
+      </noscript>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(FAQS.map((f) => ({ q: f.q, a: f.a })))) }} />
 
       <header className="pen-top is-product">
@@ -36,83 +69,87 @@ export default function Home() {
         <a className="pen-wordmark" href="/" aria-label="allok, inicio">
           <WordmarkSvg />
         </a>
-        <a className="pen-btn is-small" href={REGISTER_URL}>
-          Probar gratis
+        <a className="pen-btn is-small" href={TALK_URL} target="_blank" rel="noopener noreferrer">
+          Hablemos
         </a>
       </header>
 
       <main>
         <section className="pen-hero is-product" data-pen-pad aria-labelledby="pen-title">
-          <div>
-            <p className="pen-label">Recepcionista con IA para WhatsApp</p>
-            <h1 id="pen-title" className="pen-display" data-pen="start">
-              Nunca más dejes a un paciente en <em>visto.</em>
-            </h1>
-            <p className="pen-lead">
-              allok contesta el WhatsApp de tu clínica en segundos, agenda la cita y te dice cuánto te trajo. Yo lo dejo
-              andando en tu número de siempre.
-            </p>
-            <ul className="pen-offer-line">
-              {OFFER.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <div className="pen-cta-row">
-              <a className="pen-btn is-big" href={REGISTER_URL}>
-                Probar 7 días gratis
-              </a>
-              <a className="pen-link" href="#tuyo">
-                Ver cómo contestaría el mío
-              </a>
-            </div>
+          <p className="pen-label">Agentes y sistemas de IA a medida</p>
+          <h1 id="pen-title" className="pen-display" data-pen="start">
+            Lo que se repite no debería pasar por <em>ti.</em>
+          </h1>
+          <p className="pen-lead">
+            Diseño e implemento agentes de IA y sistemas hechos para tu negocio. Atienden a tus clientes, ordenan tu
+            operación y te dicen qué pasó. Los construyo con tu forma de trabajar y quedan funcionando.
+          </p>
+          <ul className="pen-offer-line">
+            {OFFER.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <div className="pen-cta-row">
+            <a className="pen-btn is-big" href={TALK_URL} target="_blank" rel="noopener noreferrer">
+              Cuéntame qué se repite
+            </a>
+            <a className="pen-link" href="#tuyo">
+              Ver uno funcionando
+            </a>
           </div>
-
-          <figure className="pen-frame">
-            <div className="pen-chat is-example">
-              <p className="pen-chat-head">
-                Clínica Aurora <span>11:47 p. m.</span>
-              </p>
-              <div className="pen-chat-log">
-                {HERO_CHAT.map((m) => (
-                  <p key={m.text} className={m.from === "patient" ? "pen-bubble is-patient" : "pen-bubble is-agent"}>
-                    {m.text}
-                  </p>
-                ))}
-              </div>
-            </div>
-            <figcaption className="pen-chat-note">Conversación de ejemplo. La clínica es inventada; abajo armas la tuya.</figcaption>
-          </figure>
+          <p className="pen-hint pen-label" aria-hidden="true">
+            Dibuja algo. La pluma es tuya hasta que bajes.
+          </p>
         </section>
 
-        <section className="pen-section" id="como" data-pen-column aria-labelledby="pen-moments-title">
+        <section className="pen-section" id="prueba" data-pen-column aria-labelledby="pen-proof-title">
           <header className="pen-head">
-            <p className="pen-label">Lo que cambia</p>
-            <h2 id="pen-moments-title" className="pen-h2">
-              El que contesta primero, <em>agenda.</em>
+            <p className="pen-label">Sistemas que ya trabajan</p>
+            <h2 id="pen-proof-title" className="pen-h2">
+              {NUMBER_WORDS[count] ?? count} cosas que ya nadie hace a <em>mano.</em>
             </h2>
             <p className="pen-sub">
-              Quien escribe a las once de la noche le escribió también a otras dos clínicas. Esto es lo que tu WhatsApp
-              deja de decir.
+              Cada sistema empezó con una frase que su dueño estaba cansado de decir. La línea te muestra qué quedó en su
+              lugar.
             </p>
           </header>
 
-          {MOMENTS.map((m, i) => (
-            <article className="pen-story pen-moment" key={m.after}>
+          {PROOFS.map((proof, i) => (
+            <article className={proof.image ? "pen-story" : "pen-story is-agent"} key={proof.id}>
+              <p className="pen-label">{proof.label}</p>
               <p className="pen-before">
-                {/* La primera se tacha desde la izquierda: la línea viene de la portada. */}
-                <span data-pen="strike" data-pen-from={i === 0 ? "left" : undefined}>
-                  {m.before}
-                </span>
+                <span data-pen="strike">{proof.before}</span>
               </p>
-              <div className="pen-row is-agent">
-                <span className="pen-glyph is-big" data-pen="draw" data-glyph={m.glyph} />
-                <div className="pen-after">
-                  <h3 className="pen-result">
-                    <span data-pen="underline">{m.after}</span>
-                  </h3>
-                  <p className="pen-body">{m.body}</p>
+              {proof.image ? (
+                <div className={i % 2 === 1 ? "pen-row is-flip" : "pen-row"}>
+                  <div className="pen-after">
+                    <span className="pen-glyph" data-pen="draw" data-glyph={proof.glyph} />
+                    <h3 className="pen-result">
+                      <span data-pen="underline">{proof.after}</span>
+                    </h3>
+                    <p className="pen-body">{proof.body}</p>
+                    {proof.link ? (
+                      <a className="pen-link" href={proof.link.href} target="_blank" rel="noopener noreferrer">
+                        {proof.link.text}
+                      </a>
+                    ) : null}
+                  </div>
+                  <Shot proof={proof} />
                 </div>
-              </div>
+              ) : (
+                <div className="pen-row is-agent">
+                  <span className="pen-glyph is-big" data-pen="draw" data-glyph={proof.glyph} />
+                  <div className="pen-after">
+                    <h3 className="pen-result">
+                      <span data-pen="underline">{proof.after}</span>
+                    </h3>
+                    <p className="pen-body">{proof.body}</p>
+                    <a className="pen-link" href="#tuyo">
+                      Pruébalo con tu web
+                    </a>
+                  </div>
+                </div>
+              )}
             </article>
           ))}
         </section>
@@ -121,47 +158,31 @@ export default function Home() {
           <header className="pen-head">
             <p className="pen-label">Tu turno</p>
             <h2 id="pen-turn-title" className="pen-h2">
-              Pega tu web. Conoce al <em>tuyo.</em>
+              Pega tu web. Mira uno <em>funcionando.</em>
             </h2>
             <p className="pen-sub">
-              allok lee la web de tu clínica y arma un agente que ya conoce tus servicios y horarios. Escríbele aquí mismo,
-              como si fueras un paciente.
+              El agente de WhatsApp es el sistema que ya está hecho. Lee la web de tu negocio y arma uno que ya conoce tus
+              servicios y horarios. Escríbele aquí mismo, como si fueras un cliente.
             </p>
           </header>
           <PenDemo />
         </section>
 
-        <section className="pen-section" id="precio" aria-labelledby="pen-deal-title">
+        <section className="pen-section" id="que" aria-labelledby="pen-builds-title">
           <header className="pen-head">
-            <p className="pen-label">La oferta</p>
-            <h2 id="pen-deal-title" className="pen-h2">
-              Un precio. <em>Sin letra chica.</em>
+            <p className="pen-label">Lo que construyo</p>
+            <h2 id="pen-builds-title" className="pen-h2">
+              No entrego software. Te quito trabajo de <em>encima.</em>
             </h2>
           </header>
-          <div className="pen-deal">
-            <p className="pen-price">
-              US$99
-              <small>al mes, por clínica</small>
-            </p>
-            <div>
-              <ul className="pen-included">
-                {INCLUDED.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="pen-fine">
-                La cuenta de WhatsApp queda a nombre de tu clínica y Meta te cobra los mensajes directo, a su tarifa.
-              </p>
-              <div className="pen-outs">
-                <a className="pen-btn is-big" href={REGISTER_URL}>
-                  Probar 7 días gratis
-                </a>
-                <a className="pen-link" href={TALK_URL} target="_blank" rel="noopener noreferrer">
-                  Prefiero hablar con Adrián
-                </a>
+          <dl className="pen-builds">
+            {BUILDS.map((b) => (
+              <div key={b.title}>
+                <dt>{b.title}</dt>
+                <dd>{b.body}</dd>
               </div>
-            </div>
-          </div>
+            ))}
+          </dl>
           <ol className="pen-how">
             {STEPS.map((s) => (
               <li key={s.title}>
@@ -172,17 +193,57 @@ export default function Home() {
           </ol>
         </section>
 
+        <section className="pen-section" id="empezar" aria-labelledby="pen-ways-title">
+          <header className="pen-head">
+            <p className="pen-label">Cómo se empieza</p>
+            <h2 id="pen-ways-title" className="pen-h2">
+              Dos formas de <em>empezar.</em>
+            </h2>
+          </header>
+          <div className="pen-ways">
+            <div className="pen-way">
+              <h3>El agente de WhatsApp, listo</h3>
+              <p className="pen-way-price">
+                US$99 <small>al mes</small>
+              </p>
+              <ul className="pen-included">
+                {READY.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div className="pen-outs">
+                <a className="pen-btn" href={REGISTER_URL}>
+                  Probar 7 días gratis
+                </a>
+              </div>
+            </div>
+            <div className="pen-way">
+              <h3>Un sistema a tu medida</h3>
+              <p className="pen-way-price is-words">Se conversa</p>
+              <ul className="pen-included">
+                {CUSTOM.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div className="pen-outs">
+                <a className="pen-btn" href={TALK_URL} target="_blank" rel="noopener noreferrer">
+                  Pedir mi diagnóstico
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="pen-section" aria-labelledby="pen-early-title">
           <header className="pen-head">
             <p className="pen-label">Dicho de frente</p>
             <h2 id="pen-early-title" className="pen-h2">
-              Llegas <em>temprano.</em>
+              Trabajas <em>conmigo.</em>
             </h2>
           </header>
           <p className="pen-early">
-            allok lo construyo y lo atiendo yo. Aquí no hay un muro de logos porque las primeras clínicas están entrando
-            ahora. Lo que ganas por llegar temprano: mi número directo y un producto que cambia cuando me dices qué le
-            falta.
+            allok soy yo. Diseño, construyo y cuido cada sistema, con agentes que hacen la mitad aburrida del trabajo. Aquí
+            no hay un muro de logos: hay sistemas funcionando que puedes abrir, y mi número directo.
           </p>
           <p className="pen-sign">
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
@@ -208,15 +269,15 @@ export default function Home() {
         </section>
 
         <section className="pen-end" aria-labelledby="pen-end-title">
-          <p className="pen-label">Esta noche también van a escribir</p>
+          <p className="pen-label">Empieza por una frase</p>
           <h2 id="pen-end-title" className="pen-h2 is-big">
-            ¿Quién les <em>contesta?</em>
+            ¿Qué se repite en tu <em>negocio?</em>
           </h2>
-          <a className="pen-btn is-big" data-pen="loop" href={REGISTER_URL}>
-            Probar 7 días gratis
+          <a className="pen-btn is-big" data-pen="loop" href={TALK_URL} target="_blank" rel="noopener noreferrer">
+            Cuéntamelo por WhatsApp
           </a>
-          <a className="pen-link" href={TALK_URL} target="_blank" rel="noopener noreferrer">
-            O escríbeme por WhatsApp
+          <a className="pen-link" href={REGISTER_URL}>
+            O prueba el agente 7 días gratis
           </a>
           <p className="pen-meter pen-label">
             Una sola línea, del titular a este botón · <span data-pen-meter>0.0 m</span> de tinta

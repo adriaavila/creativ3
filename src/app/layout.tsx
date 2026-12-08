@@ -103,6 +103,8 @@ export const metadata: Metadata = {
 const SPANISH_SECTIONS = [
   // La portada: desde el 2026-12-06 es la web del producto, en español (Adrián: «en español creo mejor»).
   "",
+  // Las variantes de la portada en prueba (2026-12-08), en español como la portada.
+  "prototipos",
   "es",
   "casos",
   "agente-whatsapp",

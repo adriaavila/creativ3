@@ -144,12 +144,14 @@ export function nameFromWebsite(input: string): string {
 }
 
 /** El registro del CRM con la demo puesta: la cuenta nace sabiendo lo que la demo aprendió. */
-export function registerWithDemo(slug: string, businessName: string): string {
+export function registerWithDemo(slug: string, businessName: string, campaign?: string): string {
   const url = new URL(`${CRM_APP_URL}/register`);
   url.searchParams.set("ref", `demo:${slug}`);
   url.searchParams.set("utm_source", "web");
-  url.searchParams.set("utm_medium", "demo_portada");
-  url.searchParams.set("landing", "/");
+  // Desde una variante de /prototipos, el registro dice cuál: así se sabe qué página vendió.
+  url.searchParams.set("utm_medium", campaign ? "demo_landing" : "demo_portada");
+  if (campaign) url.searchParams.set("utm_campaign", campaign);
+  url.searchParams.set("landing", campaign ? `/prototipos/${campaign}` : "/");
   url.searchParams.set("demo", slug);
   url.searchParams.set("negocio", businessName);
   return url.toString();

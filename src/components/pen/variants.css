@@ -1,0 +1,679 @@
+/* Las variantes de /prototipos (8 de diciembre de 2026), sobre el sistema de
+   «I never lift the pen». Papel, tinta y un azul; cada variante tiene una sola
+   pieza que se recuerda: la factura que la línea tacha, el campo que es la
+   portada y la frase con un número que se cambia. */
+
+/* ── Barra de arriba: «Empieza gratis» manda ── */
+.pen-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.pen-top-talk {
+  font-size: 14.5px;
+  color: var(--pen-ink-60);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.pen-top-talk:hover {
+  color: var(--pen-ink);
+}
+
+/* ── Selector de variantes ── */
+.pen-proto {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 0 0 1px var(--pen-ink-15), 0 6px 24px rgb(11 13 14 / 0.06);
+  font-family: var(--pen-mono);
+  font-size: 12px;
+}
+.pen-proto a {
+  min-width: 30px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: var(--pen-ink-60);
+  text-align: center;
+  text-decoration: none;
+}
+.pen-proto a:hover {
+  color: var(--pen-ink);
+}
+.pen-proto a[aria-current="page"] {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+
+/* ── Fuentes ── */
+.pen-sources {
+  max-width: calc(var(--pen-measure) + 2 * var(--pen-gutter));
+  margin: 0 auto;
+  padding: 0 var(--pen-gutter);
+  font-size: 13px;
+  color: var(--pen-ink-40);
+}
+.pen-sources.is-inline {
+  margin-top: 28px !important;
+  padding: 0;
+}
+.pen-sources a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── 1 · La factura ───────────────────────────────────────── */
+.pen-hero.is-split {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  grid-template-areas: "top bill" "rest bill";
+  grid-template-rows: auto auto;
+  column-gap: clamp(40px, 6vw, 104px);
+  align-content: center;
+  align-items: start;
+}
+.pen-hero.is-split .pen-hero-top {
+  grid-area: top;
+}
+.pen-hero.is-split .pen-hero-rest {
+  grid-area: rest;
+}
+.pen-hero.is-split .pen-bill {
+  grid-area: bill;
+  align-self: center;
+}
+.pen-hero.is-split .pen-display {
+  max-width: 11ch;
+  font-size: clamp(44px, 6.4vw, 108px);
+}
+.pen-hero.is-split .pen-lead {
+  max-width: 36ch;
+  margin-top: clamp(36px, 4vw, 56px) !important;
+}
+
+.pen-bill {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.pen-receipt {
+  position: relative;
+  padding: 24px 26px 26px;
+  background: var(--pen-wash);
+  font-family: var(--pen-mono);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+/* El borde de abajo, cortado como un ticket. */
+.pen-receipt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 9px;
+  background: conic-gradient(from -45deg at 50% 100%, var(--pen-wash) 90deg, transparent 0) 0 0 / 18px 9px repeat-x;
+}
+.pen-receipt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--pen-ink-15);
+}
+.pen-receipt-brand {
+  font-family: var(--pen-sans);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pen-receipt-who {
+  font-size: 12.5px;
+  color: var(--pen-ink-60);
+}
+.pen-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pen-stepper button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pen-paper);
+  box-shadow: 0 0 0 1px var(--pen-ink-15);
+  color: var(--pen-ink);
+  font: 500 16px/1 var(--pen-sans);
+  cursor: pointer;
+}
+.pen-stepper button:hover:not(:disabled) {
+  box-shadow: 0 0 0 1px var(--pen-ink);
+}
+.pen-stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.pen-stepper output {
+  min-width: 11ch;
+  text-align: center;
+}
+.pen-receipt-lines {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.pen-receipt-lines li {
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--pen-ink-09);
+}
+.pen-receipt-lines li > span,
+.pen-receipt-total > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  transition: color 0.7s ease;
+}
+.pen-receipt-lines li > span > span:last-child,
+.pen-receipt-total > span > span:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+.pen-receipt-total {
+  margin-top: 12px !important;
+  padding-top: 12px;
+  border-top: 1px solid var(--pen-ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+.pen-receipt [data-pen="strike"].is-inked {
+  color: var(--pen-ink-40);
+}
+.pen-receipt.is-allok {
+  background: var(--pen-paper);
+  box-shadow: 0 0 0 1px var(--pen-ink-15);
+  border-radius: 6px;
+}
+.pen-receipt.is-allok::after {
+  content: none;
+}
+.pen-receipt-price {
+  margin-top: 16px !important;
+  font-family: var(--pen-serif);
+  font-size: clamp(40px, 4.2vw, 62px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.pen-receipt-note {
+  margin-top: 14px !important;
+  max-width: 44ch;
+  font-family: var(--pen-sans);
+  font-size: 14.5px;
+  color: var(--pen-ink-60);
+}
+
+.pen-said {
+  list-style: none;
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-said li {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 16px clamp(32px, 5vw, 88px);
+  align-items: end;
+  padding: 34px 0 38px;
+  border-bottom: 1px solid var(--pen-ink-15);
+}
+.pen-said .pen-before {
+  margin-top: 0 !important;
+}
+.pen-said-answer {
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.4;
+}
+
+.pen-switch {
+  list-style: none;
+  margin: clamp(48px, 6vw, 80px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+}
+.pen-switch li {
+  padding-top: 18px;
+  border-top: 1px solid var(--pen-ink);
+}
+.pen-switch h3 {
+  margin-top: 12px !important;
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.pen-switch p:last-child {
+  max-width: 34ch;
+  margin-top: 10px !important;
+  color: var(--pen-ink-60);
+}
+
+.pen-stay {
+  list-style: none;
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-stay li {
+  max-width: 46ch;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--pen-ink-15);
+  font-family: var(--pen-serif);
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.22;
+}
+.pen-stay li:last-child {
+  max-width: none;
+}
+
+/* ── 2 · Empieza gratis ───────────────────────────────────── */
+.pen-hero.is-field {
+  justify-content: flex-start;
+  min-height: 0;
+  padding-top: clamp(112px, 11vw, 150px);
+}
+.pen-hero.is-field .pen-display {
+  max-width: 12ch;
+  font-size: clamp(48px, 7.4vw, 120px);
+}
+.pen-offer-line.is-top {
+  margin-top: 0;
+  font-family: var(--pen-mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pen-ink-60);
+}
+.pen-turn-work.is-hero {
+  margin-top: clamp(48px, 5vw, 72px);
+  min-height: 0;
+}
+.pen-turn-work.is-hero .pen-field input {
+  font-size: clamp(40px, 5.4vw, 84px);
+}
+
+.pen-timeline {
+  margin-top: clamp(56px, 7vw, 104px);
+}
+.pen-timeline-track {
+  height: 14px;
+}
+.pen-timeline ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+}
+.pen-timeline li {
+  position: relative;
+  padding-top: 30px;
+}
+.pen-timeline li::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--pen-paper);
+  box-shadow: 0 0 0 2px var(--pen-ink);
+}
+.pen-timeline li.is-paid::before {
+  background: var(--pen-blue);
+  box-shadow: 0 0 0 2px var(--pen-blue);
+}
+.pen-timeline-price {
+  margin-top: 14px !important;
+  font-family: var(--pen-serif);
+  font-size: clamp(38px, 4.2vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.pen-timeline h3 {
+  margin-top: 18px !important;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.pen-timeline li p:last-child {
+  max-width: 32ch;
+  margin-top: 8px !important;
+  color: var(--pen-ink-60);
+}
+
+.pen-inside {
+  list-style: none;
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 88px);
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-inside li {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--pen-ink-15);
+  font-size: clamp(18px, 1.6vw, 22px);
+}
+.pen-inside-note {
+  margin-top: 30px !important;
+  font-family: var(--pen-serif);
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.15;
+}
+
+/* ── 3 · La cuenta ────────────────────────────────────────── */
+.pen-hero.is-answer {
+  justify-content: flex-start;
+  min-height: 0;
+  padding-top: clamp(112px, 11vw, 150px);
+}
+.pen-hero.is-answer .pen-display {
+  max-width: 17ch;
+  font-size: clamp(42px, 5.6vw, 92px);
+  line-height: 0.98;
+}
+.pen-answer {
+  margin-top: clamp(40px, 4.6vw, 68px);
+}
+.pen-answer-price {
+  font-family: var(--pen-serif);
+  font-size: clamp(56px, 6.6vw, 108px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.pen-answer-note {
+  max-width: 46ch;
+  /* Aire bajo el precio: el subrayado azul vuelve por aquí hacia el margen sin pisar el texto. */
+  margin-top: clamp(44px, 4.4vw, 60px) !important;
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.45;
+  color: var(--pen-ink-60);
+}
+
+.pen-payoff-box {
+  margin-top: clamp(48px, 6vw, 80px);
+}
+.pen-payoff {
+  max-width: 22ch;
+  font-family: var(--pen-serif);
+  font-size: clamp(34px, 4.8vw, 76px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+.pen-payoff strong {
+  font-weight: inherit;
+}
+.pen-num {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 0 0.06em;
+  border-bottom: 2px dashed var(--pen-ink-40);
+  cursor: text;
+  transition: border-color 0.2s ease;
+}
+.pen-num:focus-within,
+.pen-num:hover {
+  border-bottom-color: var(--pen-blue);
+}
+.pen-num input {
+  min-width: 1ch;
+  box-sizing: content-box;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.pen-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 30px;
+}
+.pen-presets button {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pen-paper);
+  box-shadow: 0 0 0 1px var(--pen-ink-15);
+  color: var(--pen-ink);
+  font: 500 14px/1 var(--pen-sans);
+  cursor: pointer;
+}
+.pen-presets button:hover {
+  box-shadow: 0 0 0 1px var(--pen-ink);
+}
+.pen-presets button[aria-pressed="true"] {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+.pen-payoff-note {
+  max-width: 52ch;
+  margin-top: 22px !important;
+  font-size: 15px;
+  color: var(--pen-ink-60);
+}
+
+.pen-head-glyph {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(20px, 3vw, 40px);
+  max-width: none;
+}
+.pen-head-glyph .pen-glyph {
+  flex: none;
+}
+
+.pen-ledger {
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-ledger > div {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3fr);
+  gap: 8px clamp(24px, 4vw, 64px);
+  align-items: baseline;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--pen-ink-15);
+}
+.pen-ledger dt {
+  font-family: var(--pen-serif);
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.15;
+}
+.pen-ledger dd {
+  margin: 0;
+}
+.pen-ledger-note {
+  max-width: 44ch;
+  font-size: 16px;
+  color: var(--pen-ink-60);
+}
+.pen-ledger-price {
+  font-family: var(--pen-mono);
+  font-size: 15px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pen-others {
+  list-style: none;
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-others li {
+  padding: 28px 0 32px;
+  border-bottom: 1px solid var(--pen-ink-15);
+}
+
+/* ── Índice ───────────────────────────────────────────────── */
+.pen-hero.is-index {
+  min-height: auto;
+  padding-top: clamp(128px, 14vw, 190px);
+  padding-bottom: 0;
+}
+.pen-hero.is-index .pen-display {
+  max-width: 12ch;
+  font-size: clamp(48px, 8vw, 132px);
+}
+.pen-hero.is-index .pen-lead {
+  max-width: 46ch;
+  margin-top: clamp(36px, 4vw, 56px) !important;
+}
+.pen-variants {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pen-variants > li {
+  display: grid;
+  grid-template-columns: clamp(64px, 9vw, 140px) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  padding: clamp(40px, 5vw, 64px) 0;
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-variant-n {
+  font-family: var(--pen-serif);
+  font-size: clamp(64px, 8vw, 128px);
+  line-height: 0.8;
+}
+.pen-variant-name {
+  font-size: clamp(36px, 4.4vw, 68px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.pen-variant-name a {
+  color: inherit;
+  text-decoration: none;
+}
+.pen-variant-facts {
+  display: grid;
+  gap: 14px;
+  margin: 28px 0 32px;
+}
+.pen-variant-facts > div {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 6px 20px;
+  align-items: baseline;
+}
+.pen-variant-facts dd {
+  max-width: 64ch;
+  margin: 0;
+  font-size: 17px;
+}
+.pen-zernio {
+  list-style: none;
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-zernio li {
+  max-width: 64ch;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--pen-ink-15);
+  font-size: clamp(18px, 1.6vw, 22px);
+}
+.pen-zernio a {
+  font-size: 13px;
+  color: var(--pen-ink-40);
+}
+.pen-end.is-quiet {
+  padding-top: clamp(96px, 12vw, 160px);
+}
+
+/* ── Celular ──────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .pen-top-talk {
+    display: none;
+  }
+  /* En el celular la factura va justo bajo el titular: la línea baja a tacharla sin cruzar el texto. */
+  .pen-hero.is-split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "top" "bill" "rest";
+    grid-template-rows: auto;
+    row-gap: 48px;
+    padding-top: 112px;
+  }
+  .pen-hero.is-split .pen-lead {
+    margin-top: 0 !important;
+  }
+  .pen-hero.is-split .pen-lead,
+  .pen-hero.is-field .pen-lead {
+    padding-right: 28px;
+  }
+  .pen-receipt {
+    padding: 20px 18px 22px;
+    font-size: 12.5px;
+  }
+  .pen-stepper output {
+    min-width: 9ch;
+  }
+  .pen-said li,
+  .pen-switch,
+  .pen-inside,
+  .pen-ledger > div,
+  .pen-variants > li,
+  .pen-variant-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pen-ledger-price {
+    text-align: left;
+  }
+  .pen-timeline-track {
+    display: none;
+  }
+  .pen-timeline ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+    padding-left: 24px;
+    border-left: 2px solid var(--pen-ink);
+  }
+  .pen-timeline li {
+    padding-top: 0;
+  }
+  .pen-timeline li::before {
+    top: 4px;
+    left: -32px;
+  }
+  .pen-payoff {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+  .pen-proto {
+    right: 10px;
+    bottom: 10px;
+    font-size: 11px;
+  }
+  .pen-proto a {
+    min-width: 26px;
+    padding: 6px 8px;
+  }
+}

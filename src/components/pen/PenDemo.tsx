@@ -22,7 +22,16 @@ const BUILDING = ["Abriendo tu web", "Leyendo servicios y precios", "Buscando ho
 const SUGGESTIONS = ["¿Qué servicios tienen?", "¿Qué horarios tienen?", "Quiero agendar"];
 const GENERIC = "No pudimos armar tu agente ahora. Crea tu cuenta y pruébalo ahí, o escríbeme y lo armo contigo.";
 
-export default function PenDemo() {
+type Props = {
+  /** La variante de /prototipos que lo muestra: viaja al registro para saber qué página vendió. */
+  campaign?: string;
+  /** El registro sin demo (la salida cuando no se pudo armar). */
+  registerHref?: string;
+  /** «hero»: el campo es la portada (la variante «Empieza gratis»). */
+  size?: "hero";
+};
+
+export default function PenDemo({ campaign, registerHref = REGISTER_URL, size }: Props = {}) {
   const [site, setSite] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [step, setStep] = useState(0);
@@ -137,15 +146,17 @@ export default function PenDemo() {
     : [];
 
   return (
-    <div className="pen-turn-work">
+    <div className={size === "hero" ? "pen-turn-work is-hero" : "pen-turn-work"}>
       <form
         className="pen-form"
+        // Como portada, la línea rodea el formulario entero: llega por un costado y no cruza lo que escribiste.
+        data-pen={size === "hero" ? "wrap" : undefined}
         onSubmit={(e) => {
           e.preventDefault();
           void build();
         }}
       >
-        <div className="pen-field" data-pen="rule">
+        <div className="pen-field" data-pen={size === "hero" ? undefined : "rule"}>
           <label className="pen-label" htmlFor="pen-site">
             La web de tu negocio
           </label>
@@ -190,7 +201,7 @@ export default function PenDemo() {
           <p className="pen-label">No se pudo esta vez</p>
           <p className="pen-sheet-note">{error || GENERIC}</p>
           <div className="pen-outs">
-            <a className="pen-btn" href={REGISTER_URL}>
+            <a className="pen-btn" href={registerHref}>
               Crear mi cuenta gratis
             </a>
             <a className="pen-link" href={TALK_URL} target="_blank" rel="noopener noreferrer">
@@ -253,7 +264,7 @@ export default function PenDemo() {
           </div>
 
           <div className="pen-outs">
-            <a className="pen-btn" href={registerWithDemo(slug, learned.name)}>
+            <a className="pen-btn" href={registerWithDemo(slug, learned.name, campaign)}>
               Ponerlo en mi WhatsApp
             </a>
             <p className="pen-fine">7 días gratis, sin tarjeta. Tu cuenta nace con lo que este agente ya aprendió.</p>

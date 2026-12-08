@@ -416,3 +416,52 @@
     width: 140px;
   }
 }
+
+/* Frente a un CRM por usuario: la línea tacha la columna de la herramienta. */
+.pen-versus {
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-versus > div {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 5fr);
+  gap: 10px clamp(24px, 4vw, 64px);
+  align-items: baseline;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--pen-ink-15);
+}
+.pen-versus dd {
+  margin: 0;
+  max-width: 34ch;
+}
+.pen-versus-tool {
+  font-size: clamp(17px, 1.4vw, 20px);
+  color: var(--pen-ink-60);
+}
+.pen-versus-tool > span[data-pen] {
+  transition: color 0.7s ease;
+}
+.pen-versus-tool > span.is-inked {
+  color: var(--pen-ink-40);
+}
+.pen-versus-allok {
+  font-family: var(--pen-serif);
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.pen-versus-source {
+  margin-top: 20px !important;
+  font-size: 14px;
+  color: var(--pen-ink-60);
+}
+.pen-versus-source a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .pen-versus > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -7,7 +7,7 @@ import { penFonts } from "@/components/pen/fonts";
 import { propsDeImagen } from "@/components/vitrina/imagen";
 import { ratioMedido } from "@/lib/historias";
 import { countWord } from "@/lib/pen";
-import { BUILDS, CUSTOM, FAQS, OFFER, PROOFS, READY, REGISTER_URL, STEPS, TALK_URL, type Proof } from "@/lib/pen-product";
+import { BUILDS, CUSTOM, FAQS, OFFER, PROOFS, READY, REGISTER_URL, STEPS, TALK_URL, VERSUS, VERSUS_SOURCE, type Proof } from "@/lib/pen-product";
 import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
 import "@/components/pen/pen.css";
 import "@/components/pen/product.css";
@@ -191,6 +191,36 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="pen-section" id="frente" aria-labelledby="pen-versus-title">
+          <header className="pen-head">
+            <p className="pen-label">Frente a un CRM como Kommo</p>
+            <h2 id="pen-versus-title" className="pen-h2">
+              Te venden una herramienta. Yo te dejo el trabajo <span data-pen="underline"><em>hecho.</em></span>
+            </h2>
+          </header>
+          <dl className="pen-versus">
+            {VERSUS.map((v) => (
+              <div key={v.topic}>
+                <dt className="pen-label">{v.topic}</dt>
+                <dd className="pen-versus-tool">
+                  <span className="pen-sr">Un CRM por usuario: </span>
+                  <span data-pen="strike">{v.tool}</span>
+                </dd>
+                <dd className="pen-versus-allok">
+                  <span className="pen-sr">allok: </span>
+                  {v.allok}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="pen-versus-source">
+            <a href={VERSUS_SOURCE.href} target="_blank" rel="noopener noreferrer">
+              {VERSUS_SOURCE.label}
+            </a>
+            .
+          </p>
         </section>
 
         <section className="pen-section" id="empezar" aria-labelledby="pen-ways-title">

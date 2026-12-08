@@ -2,13 +2,14 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { GLYPHS } from "./pen-linea";
-import { BUILDS, FAQS, PROOFS, STEPS, nameFromWebsite, registerWithDemo } from "./pen-product";
+import { BUILDS, FAQS, PROOFS, STEPS, VERSUS, nameFromWebsite, registerWithDemo } from "./pen-product";
 
 const ALL = [
   ...PROOFS.flatMap((p) => [p.label, p.before, p.after, p.body]),
   ...BUILDS.flatMap((b) => [b.title, b.body]),
   ...STEPS.flatMap((s) => [s.title, s.body]),
   ...FAQS.flatMap((f) => [f.q, f.a]),
+  ...VERSUS.flatMap((v) => [v.topic, v.tool, v.allok]),
 ].join(" ");
 
 test("cada prueba de la portada tiene un dibujo que la línea sabe hacer y una captura que existe", () => {

@@ -145,6 +145,9 @@ export const COMPARISONS: ComparisonPage[] = [
       { label: "Con 3 personas", allok: `${PRICE} al mes`, them: "Desde US$75 al mes" },
       { label: "Con 5 personas", allok: `${PRICE} al mes`, them: "Desde US$125 al mes" },
       { label: "Cómo se paga", allok: "Mes a mes. Cancelas cuando quieras", them: "Por periodos de 6 meses como mínimo" },
+      // support.kommo.com (actualizado el 25 nov 2026): desde el 1 jun 2026 el plan Base ya no trae agente de IA para cuentas
+      // nuevas; Advanced y Pro lo traen, con un número fijo de créditos que se compran aparte al acabarse.
+      { label: "Agente de IA", allok: "Incluido, sin cobro por respuesta", them: "No en el plan Base para cuentas nuevas; en los demás, con créditos" },
     ],
     pickThem: [
       "Tienes una o dos personas vendiendo: a US$25 por usuario, Kommo sale más barato que allok, siempre que te sirva pagar seis meses por adelantado.",

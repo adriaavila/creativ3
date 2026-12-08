@@ -93,6 +93,20 @@ export const STEPS = [
   { title: "Queda andando y lo cuido", body: "Lo enciendes tú cuando te convence. Después lo opero contigo y lo ajusto cuando tu negocio cambia." },
 ] as const;
 
+/**
+ * Contra quién se elige: un CRM que se cobra por usuario, como Kommo. Cada fila
+ * tacha cómo se compra la herramienta y dice cómo se compra allok. Solo hechos
+ * que Kommo publica (kommo.com/blog/kommo-pricing y support.kommo.com,
+ * consultados el 8 de diciembre de 2026); revisarlos si Kommo cambia sus planes.
+ */
+export const VERSUS_SOURCE = { label: "Planes publicados por Kommo, diciembre de 2026", href: "https://www.kommo.com/blog/kommo-pricing/" } as const;
+export const VERSUS = [
+  { topic: "Quién lo arma", tool: "Tú, o un partner al que le pagas aparte.", allok: "Yo. La configuración es gratis." },
+  { topic: "Cómo se paga", tool: "Por cada usuario, y por periodos de seis meses.", allok: "Un solo precio para tu equipo, mes a mes." },
+  { topic: "El agente de IA", tool: "No viene en el plan de entrada, y cada respuesta gasta créditos.", allok: "Incluido. No te cobro por respuesta." },
+  { topic: "Lo que recibes", tool: "Un tablero que tienes que aprender a usar.", allok: "Un sistema hecho con tu forma de trabajar, que cuido contigo." },
+] as const;
+
 /** Dos puertas. Solo la primera tiene precio público: es el que Adrián decidió el 4 de diciembre. */
 export const READY = ["Configuración gratis, la hago yo", "7 días de prueba, sin tarjeta", "Garantía de 30 días", "Tu número de siempre"] as const;
 export const CUSTOM = ["Empieza con un diagnóstico gratis", "Sabes el precio antes de que empiece", "Hecho con tu forma de trabajar", "Operación y ajustes después de entregar"] as const;

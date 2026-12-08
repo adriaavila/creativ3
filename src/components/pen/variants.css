@@ -429,7 +429,7 @@
 .pen-num {
   display: inline-flex;
   align-items: baseline;
-  padding: 0 0.06em;
+  padding: 0;
   border-bottom: 2px dashed var(--pen-ink-40);
   cursor: text;
   transition: border-color 0.2s ease;
@@ -438,9 +438,23 @@
 .pen-num:hover {
   border-bottom-color: var(--pen-blue);
 }
+.pen-num-field {
+  position: relative;
+  display: inline-block;
+}
+.pen-num-mirror {
+  visibility: hidden;
+  white-space: pre;
+}
 .pen-num input {
-  min-width: 1ch;
-  box-sizing: content-box;
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* 2px de más a la derecha: el cursor cabe al final sin correr el número. */
+  width: calc(100% + 2px);
+  height: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 0;
   border: 0;
   outline: 0;

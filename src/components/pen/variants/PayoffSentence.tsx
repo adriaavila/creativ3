@@ -31,15 +31,21 @@ export default function PayoffSentence() {
         <label className="pen-num">
           <span className="pen-sr">Lo que te deja un cliente nuevo, en dólares</span>
           <span aria-hidden="true">US$</span>
-          <input
-            type="text"
-            inputMode="numeric"
-            autoComplete="off"
-            value={value}
-            onChange={(e) => setValue(e.target.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 6))}
-            onBlur={() => setValue((v) => (v === "" || v === "0" ? "1" : v))}
-            style={{ width: `${Math.max(1, value.length)}ch` }}
-          />
+          {/* El campo mide lo que mide su número: una copia invisible le da
+              el ancho exacto, así la coma queda pegada como en una frase. */}
+          <span className="pen-num-field">
+            <span className="pen-num-mirror" aria-hidden="true">
+              {value || "0"}
+            </span>
+            <input
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              value={value}
+              onChange={(e) => setValue(e.target.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 6))}
+              onBlur={() => setValue((v) => (v === "" || v === "0" ? "1" : v))}
+            />
+          </span>
         </label>
         , allok se paga con{" "}
         <strong>

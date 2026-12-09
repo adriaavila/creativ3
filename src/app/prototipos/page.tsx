@@ -52,6 +52,23 @@ export default function Prototipos() {
           </p>
         </section>
 
+        <section className="pen-section" aria-labelledby="pen-site-title">
+          <header className="pen-head">
+            <p className="pen-label">Nuevo · 9 de diciembre</p>
+            <h2 id="pen-site-title" className="pen-h2">
+              El sitio <em>completo.</em>
+            </h2>
+            <p className="pen-sub">
+              «La factura» como columna, sentry.io/welcome de inspiración y las manos de vuelta en la portada: menú grande,
+              modo marketing, el producto dibujado, precio, confianza y preguntas.
+            </p>
+          </header>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
+          <a className="pen-btn is-big pen-site-open" href="/prototipos/sitio">
+            Abrir el sitio
+          </a>
+        </section>
+
         <section className="pen-section" aria-labelledby="pen-variants-title">
           <h2 id="pen-variants-title" className="pen-sr">
             Las variantes

@@ -83,7 +83,7 @@ const ESPERA = 2400;
  * The sketch (ManosTrazo, about 12 KB of SVG) comes as `children` from the
  * server: it is already in the HTML, so it never travels again as JavaScript.
  */
-export default function Manos({ children }: { children: ReactNode }) {
+export default function Manos({ children, pista: texto = "Tap the hands" }: { children: ReactNode; pista?: string }) {
   const caja = useRef<HTMLButtonElement>(null);
   const pista = useId();
 
@@ -386,7 +386,7 @@ export default function Manos({ children }: { children: ReactNode }) {
     <button ref={caja} type="button" className="manos" data-estado="espera" aria-labelledby={pista}>
       {children}
       <span className="manos-pista" id={pista}>
-        Tap the hands
+        {texto}
       </span>
       <span className="manos-punto" aria-hidden="true" />
     </button>

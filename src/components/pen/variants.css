@@ -561,6 +561,9 @@
   max-width: 46ch;
   margin-top: clamp(36px, 4vw, 56px) !important;
 }
+.pen-site-open {
+  margin-top: 36px;
+}
 .pen-variants {
   list-style: none;
   margin: 0;

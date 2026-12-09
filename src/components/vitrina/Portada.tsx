@@ -28,7 +28,7 @@ export default function Portada() {
       </p>
       <div className="portada-escena">
         <Manos>
-          <ManosTrazo />
+          <ManosTrazo fotos />
         </Manos>
         <p className="respuesta">Tell me what eats your time.</p>
       </div>

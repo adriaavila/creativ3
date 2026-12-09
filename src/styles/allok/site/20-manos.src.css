@@ -109,6 +109,48 @@
 /* From the fingertip the dot lands here; from the visitor's finger their dot lands and hands over in one frame. */
 .manos-trazo[data-lazo="cerrando"][data-modo="solo"] .trazo-punto { transition: transform var(--duration-base) var(--ease-settle) var(--lazo-punto); }
 
+/* The photographs (ManosTrazo's `fotos`, moved by manos-foto.ts). Each sits in its hand's group, so the closing
+   above moves it like the drawn hand. They wait without a source, unseen, until Manos.tsx has both decoded
+   (data-foto): then they come up as the drawn hands leave. */
+.trazo-foto { opacity: 0; }
+.manos[data-foto] .trazo-foto { opacity: 1; transition: opacity var(--duration-slow) var(--ease-out); }
+.manos[data-foto] :is(.trazo-humana, .trazo-maquina) > path { opacity: 0; transition: opacity var(--duration-quick) var(--ease-out); }
+
+/* The light, added to what is under it. A hand's light is masked by its own photograph, so it falls on skin and
+   metal and never on the air: the glow of the gap (it stays over the mark while the hand under it travels, the
+   opposite of --cierre) and the signal that runs through the arm. The halo and the arcs (manos-foto.ts) are the
+   air's share. Nothing of it is painted until the answer starts. */
+.foto-luz, .trazo-magia { visibility: hidden; mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
+.manos[data-foto] .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) :is(.foto-luz, .trazo-magia) { visibility: visible; }
+.luz-toque, .luz-senal, .magia-halo { opacity: 0; }
+.manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .luz-toque { transform: translateX(calc(-1 * var(--cierre))); opacity: 0.6; }
+.manos-trazo[data-lazo="cerrando"] .luz-toque { transition: transform var(--duration-slow) var(--ease-in-out); }
+.manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .magia-halo { opacity: 0.5; }
+.manos-trazo .magia-rayo { stroke: #eef3ff; stroke-width: 1.2; }
+.manos-trazo .magia-rayo[data-tipo="halo"] { stroke: var(--accent); stroke-width: 7; stroke-opacity: 0.4; }
+.manos-trazo .magia-rayo[data-tipo="b"] { stroke: #8fa8ff; }
+/* RESPUESTA's moments (manos-trazo.ts) over its 2.1 s: the signal comes down the human arm while the hands
+   travel (0 to 0.7 s), the gap flashes as it closes (0.7 s) and again as the dot lands (1.3 s), and the signal
+   leaves up the machine's arm (1.4 to 2.1 s). The names stay the same from closing to closed, so the dot
+   landing (data-lazo turns) never cuts them. */
+@media (prefers-reduced-motion: no-preference) {
+  .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .luz-toque { animation: manos-luz 2100ms linear both; }
+  .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .magia-halo { animation: manos-halo 2100ms linear both; }
+  .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .trazo-humana .luz-senal { animation: manos-senal-baja var(--duration-slow) var(--ease-in) both; }
+  .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .trazo-maquina .luz-senal { animation: manos-senal-sube var(--duration-slow) var(--ease-out) 1400ms both; }
+}
+@keyframes manos-luz { 0%, 24% { opacity: 0; } 33.3% { opacity: 1; } 45% { opacity: 0.5; } 62% { opacity: 0.9; } 100% { opacity: 0.6; } }
+@keyframes manos-halo {
+  0%, 26% { opacity: 0; transform: scale(0.4); }
+  33.3% { opacity: 1; transform: scale(1.15); }
+  45% { opacity: 0.45; transform: scale(1); }
+  62% { opacity: 0.8; transform: scale(1.06); }
+  100% { opacity: 0.5; transform: scale(1); }
+}
+/* Both run the 900 units of arm that show, in the sketch's units: beyond them the photograph has faded out. */
+@keyframes manos-senal-baja { from { transform: translateX(-900px); opacity: 0; } 15%, 90% { opacity: 1; } to { transform: translateX(60px); opacity: 0; } }
+@keyframes manos-senal-sube { from { transform: translateX(-60px); opacity: 0; } 10%, 70% { opacity: 1; } to { transform: translateX(900px); opacity: 0; } }
+
 /* The hero's sketch while WebGL loads: 35 %, the waiting state. It rises when it
    answers a tap itself (data-capa="trazo") or stands in for WebGL (data-sin-webgl,
    700 ms), stays under the scene's first lines (data-trazando: on a phone they are

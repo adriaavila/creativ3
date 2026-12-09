@@ -105,6 +105,8 @@ const SPANISH_SECTIONS = [
   "",
   // Las variantes de la portada en prueba (2026-12-08), en español como la portada.
   "prototipos",
+  // El precio del sitio de producto (2026-12-09).
+  "precio",
   "es",
   "casos",
   "agente-whatsapp",

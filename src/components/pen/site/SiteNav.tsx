@@ -2,18 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import { WordmarkSvg } from "@/components/ak/Brand";
-import { MENUS, NAV, SITE_HUMAN, SITE_LOGIN, SITE_REGISTER, type MenuLink } from "@/lib/pen-site";
+import { MENUS, NAV, SITE_HUMAN, SITE_LOGIN, SITE_REGISTER, siteHref, type MenuLink } from "@/lib/pen-site";
 
 /**
  * La barra del sitio, como la de Sentry: tres menús grandes (Producto,
  * Soluciones, Recursos), el precio a la vista, «Entrar», hablar con una
  * persona y «Empieza gratis». Sobre la portada oscura va clara; sobre el
  * papel, en tinta. En el celular, un botón abre todo el mapa en una hoja.
+ * Fuera de la portada (`home` en falso) los enlaces a secciones van a «/#…».
  */
-export default function SiteNav() {
+export default function SiteNav({ home = true }: { home?: boolean }) {
   const [open, setOpen] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
-  const [onInk, setOnInk] = useState(true);
+  const [onInk, setOnInk] = useState(home);
+  const at = (href: string) => siteHref(href, home);
   const bar = useRef<HTMLElement>(null);
 
   // ¿Qué hay debajo de la barra: la portada oscura o el papel?
@@ -87,12 +89,8 @@ export default function SiteNav() {
       >
         <div className="site-top-row">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
-          <a className="site-wordmark" href="/prototipos/sitio" aria-label="allok, inicio" onClick={close}>
+          <a className="site-wordmark" href="/" aria-label="allok, inicio" onClick={close}>
             <WordmarkSvg />
-          </a>
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
-          <a className="site-proto" href="/prototipos" title="Volver a las variantes">
-            Prototipo
           </a>
 
           <nav className="site-menus" aria-label="Principal">
@@ -114,7 +112,7 @@ export default function SiteNav() {
                 </li>
               ))}
               <li>
-                <a href="#precio" onClick={close} onPointerEnter={() => setOpen(null)}>
+                <a href={at(NAV.priceHref)} onClick={close} onPointerEnter={() => setOpen(null)}>
                   {NAV.price}
                 </a>
               </li>
@@ -155,13 +153,13 @@ export default function SiteNav() {
                   <ul>
                     {g.links.map((l) => (
                       <li key={l.label}>
-                        <MenuItem link={l} onPick={close} />
+                        <MenuItem link={l} href={at(l.href)} onPick={close} />
                       </li>
                     ))}
                   </ul>
                 </div>
               ))}
-              <a className="site-mega-feature" href={m.feature.href} onClick={close}>
+              <a className="site-mega-feature" href={at(m.feature.href)} onClick={close}>
                 <span className="site-mega-feature-title">{m.feature.title}</span>
                 <span className="site-mega-feature-body">{m.feature.body}</span>
                 <span className="site-mega-feature-cta">{m.feature.cta}</span>
@@ -182,7 +180,7 @@ export default function SiteNav() {
                 <ul>
                   {g.links.map((l) => (
                     <li key={l.label}>
-                      <MenuItem link={l} onPick={close} />
+                      <MenuItem link={l} href={at(l.href)} onPick={close} />
                     </li>
                   ))}
                 </ul>
@@ -190,7 +188,7 @@ export default function SiteNav() {
             ))}
           </details>
         ))}
-        <a className="site-sheet-link" href="#precio" onClick={close}>
+        <a className="site-sheet-link" href={at(NAV.priceHref)} onClick={close}>
           {NAV.price}
         </a>
         <a className="site-sheet-link" href={SITE_LOGIN}>
@@ -204,23 +202,16 @@ export default function SiteNav() {
             {NAV.human}
           </a>
         </div>
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
-        <a className="site-sheet-proto" href="/prototipos">
-          Esto es un prototipo. Volver a las variantes
-        </a>
       </div>
 
     </>
   );
 }
 
-function MenuItem({ link, onPick }: { link: MenuLink; onPick: () => void }) {
+function MenuItem({ link, href, onPick }: { link: MenuLink; href: string; onPick: () => void }) {
   return (
-    <a className="site-mega-link" href={link.href} onClick={onPick}>
-      <span className="site-mega-label">
-        {link.label}
-        {link.soon ? <span className="site-soon">pronto</span> : null}
-      </span>
+    <a className="site-mega-link" href={href} onClick={onPick}>
+      <span className="site-mega-label">{link.label}</span>
       {link.note ? <span className="site-mega-note">{link.note}</span> : null}
     </a>
   );

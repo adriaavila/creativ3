@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
 import PayoffSentence from "@/components/pen/variants/PayoffSentence";
-import VariantShell from "@/components/pen/variants/VariantShell";
+import SiteShell from "@/components/pen/site/SiteShell";
 import { ALLOK_PRICE, BILL, COST_FAQS, KOMMO, OTHERS, registerFor, talkFor } from "@/lib/pen-variants";
 import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
 
-// Variante 3, «La cuenta». Copia las páginas de precio de Zernio («WhatsApp
-// Business API pricing») y su calculadora: el titular ES la búsqueda, la
-// respuesta va en la primera línea y todo lo que se paga queda a la vista. Es
-// la página para quien busca «cuánto cuesta un chatbot de WhatsApp».
+// /precio: la página del precio, con la calculadora. Nació como la variante «La
+// cuenta» de /prototipos (copia las páginas de precio de Zernio): el titular es la
+// búsqueda, la respuesta va en la primera línea y todo lo que se paga queda a la
+// vista. Desde el 9 de diciembre de 2026 es parte del sitio de producto.
 
 const V = "cuanto-cuesta" as const;
 
 export const metadata: Metadata = {
   title: { absolute: "¿Cuánto cuesta un agente de IA para WhatsApp? · allok" },
   description: `En allok, US$${ALLOK_PRICE} al mes para todo tu equipo. Configuración gratis, sin cobro por usuario ni por respuesta y sin contrato. Haz la cuenta con tu negocio.`,
-  robots: { index: false, follow: false },
+  alternates: { canonical: "/precio" },
 };
 
 export default function Page() {
   return (
-    <VariantShell variant={V}>
+    <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(COST_FAQS.map((f) => ({ q: f.q, a: f.a })))) }} />
 
       <section className="pen-hero is-product is-answer" data-pen-pad data-pen-column aria-labelledby="pen-title">
@@ -128,10 +128,7 @@ export default function Page() {
         <a className="pen-link" href={talkFor(V)} target="_blank" rel="noopener noreferrer">
           O pregúntame por WhatsApp
         </a>
-        <p className="pen-meter pen-label">
-          Una sola línea, del titular a este botón · <span data-pen-meter>0.0 m</span> de tinta
-        </p>
       </section>
-    </VariantShell>
+    </SiteShell>
   );
 }

@@ -1,27 +1,41 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
-import { WordmarkSvg } from "@/components/ak/Brand";
 import PenDemo from "@/components/pen/PenDemo";
-import PenLine from "@/components/pen/PenLine";
-import { penFonts } from "@/components/pen/fonts";
-import { propsDeImagen } from "@/components/vitrina/imagen";
-import { ratioMedido } from "@/lib/historias";
-import { countWord } from "@/lib/pen";
-import { BUILDS, CUSTOM, FAQS, OFFER, PROOFS, READY, REGISTER_URL, STEPS, TALK_URL, VERSUS, VERSUS_SOURCE, type Proof } from "@/lib/pen-product";
+import { FEATURE_FRAMES } from "@/components/pen/site/Frames";
+import HeroHands from "@/components/pen/site/HeroHands";
+import Hub, { HubTitle } from "@/components/pen/site/Hub";
+import Mk from "@/components/pen/site/Mk";
+import Moments from "@/components/pen/site/Moments";
+import SiteShell from "@/components/pen/site/SiteShell";
+import KommoReceipt from "@/components/pen/variants/KommoReceipt";
+import {
+  FACTURA,
+  FAQ_HEAD,
+  FEATURES,
+  FEATURES_HEAD,
+  FOOT,
+  HUB,
+  MOMENTS_HEAD,
+  PRICE,
+  SANDBOX,
+  SITE_CAMPAIGN,
+  SITE_FAQS,
+  SITE_HUMAN,
+  SITE_REGISTER,
+  TRUST,
+  TRUST_HEAD,
+} from "@/lib/pen-site";
+import { KOMMO } from "@/lib/pen-variants";
 import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
-import "@/components/pen/pen.css";
-import "@/components/pen/product.css";
 
-// La portada vende lo que Adrián hace: agentes y sistemas de IA a la medida de un negocio
-// (8 de diciembre de 2026: «implementaciones a medida de agentes y sistemas para tu negocio…
-// algo más deep», después de pedir el 6 una web de producto, en español y «que venda»).
-// Usa el sistema de «I never lift the pen»: una sola línea tacha lo que el dueño repite,
-// dibuja el sistema, subraya lo que cambió y cierra en el botón. La prueba son sistemas que
-// ya trabajan; el agente de WhatsApp se prueba aquí mismo. Su cuaderno vive en /adrian.
+// La portada es el sitio de producto de allok (9 de diciembre de 2026). Adrián
+// eligió «La factura» y pidió un sitio completo y AI-native con sentry.io/welcome
+// de inspiración y las manos de vuelta en la portada; vio el prototipo y dijo
+// «me gusta, constrúyelo». Su trabajo freelance se va a otra web; su cuaderno
+// sigue en /adrian.
 
-const TITLE = "allok · Agentes y sistemas de IA a la medida de tu negocio";
+const TITLE = "allok · Un agente de IA para tu WhatsApp";
 const DESCRIPTION =
-  "Diseño e implemento agentes de IA y sistemas hechos para tu negocio: atienden a tus clientes, ordenan tu operación y te dicen qué pasó. Empieza con un diagnóstico gratis.";
+  "Un agente de IA contesta tu WhatsApp, agenda y anota cada venta. US$99 al mes para todo tu equipo. Pruébalo 7 días gratis, sin tarjeta.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -31,301 +45,220 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-const NUMBER_WORDS: Record<string, string> = { One: "Un", Two: "Dos", Three: "Tres", Four: "Cuatro", Five: "Cinco", Six: "Seis" };
-
-function Shot({ proof }: { proof: Proof }) {
-  const { image } = proof;
-  if (!image) return null;
-  const ratio = image.phone ? (ratioMedido(image.src) ?? 9 / 19) : 16 / 10;
-  const img = propsDeImagen({
-    src: image.src,
-    alt: image.alt,
-    fill: true,
-    sizes: image.phone ? "(max-width: 760px) 70vw, 300px" : "(max-width: 760px) 92vw, 56vw",
-    loading: "lazy",
-  });
-  return (
-    <figure className={image.phone ? "pen-frame is-phone" : "pen-frame"}>
-      <div className="pen-shot" data-pen="wrap" style={{ aspectRatio: String(+ratio.toFixed(4)) } as CSSProperties}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- es el <img> de next/image, sin su JS */}
-        <img {...img} alt={image.alt} />
-      </div>
-    </figure>
-  );
-}
-
 export default function Home() {
-  const count = countWord(PROOFS.length);
   return (
-    <div className={`pen ${penFonts}`} lang="es">
-      <PenLine />
-      <noscript>
-        <style>{`.pen [data-pen] img{filter:none!important;opacity:1!important}`}</style>
-      </noscript>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(FAQS.map((f) => ({ q: f.q, a: f.a })))) }} />
+    <SiteShell home>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(SITE_FAQS.map((f) => ({ q: f.q, a: f.a })))) }} />
+      <HeroHands />
 
-      <header className="pen-top is-product">
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
-        <a className="pen-wordmark" href="/" aria-label="allok, inicio">
-          <WordmarkSvg />
-        </a>
-        <a className="pen-btn is-small" href={TALK_URL} target="_blank" rel="noopener noreferrer">
-          Hablemos
-        </a>
-      </header>
-
-      <main>
-        <section className="pen-hero is-product" data-pen-pad aria-labelledby="pen-title">
-          <p className="pen-label">Agentes y sistemas de IA a medida</p>
-          <h1 id="pen-title" className="pen-display" data-pen="start">
-            Lo que se repite no debería pasar por <em>ti.</em>
-          </h1>
-          <p className="pen-lead">
-            Diseño e implemento agentes de IA y sistemas hechos para tu negocio. Atienden a tus clientes, ordenan tu
-            operación y te dicen qué pasó. Los construyo con tu forma de trabajar y quedan funcionando.
-          </p>
-          <ul className="pen-offer-line">
-            {OFFER.map((item) => (
-              <li key={item}>{item}</li>
+      {/* La franja de Sentry donde presumen clientes; aquí, la factura. */}
+      <section className="pen-section site-bill" id="factura" data-pen-column aria-labelledby="factura-title">
+        <div className="site-bill-text">
+          <p className="pen-label">{FACTURA.label}</p>
+          <h2 id="factura-title" className="pen-h2" data-pen="start">
+            <Mk m={FACTURA.title} />{" "}
+            <em>
+              <Mk m={FACTURA.titleEm} />
+            </em>
+          </h2>
+          <p className="pen-sub">{FACTURA.sub}</p>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
+          <a className="pen-link" href="/alternativa-a/kommo">
+            La comparación completa
+          </a>
+          <p className="pen-sources is-inline site-bill-sources">
+            Planes que Kommo publica en español, consultados el 8 de diciembre de 2026:{" "}
+            {KOMMO.sources.map((s, i) => (
+              <span key={s.href}>
+                {i > 0 ? " · " : ""}
+                <a href={s.href} target="_blank" rel="noopener noreferrer">
+                  {s.label}
+                </a>
+              </span>
             ))}
-          </ul>
-          <div className="pen-cta-row">
-            <a className="pen-btn is-big" href={TALK_URL} target="_blank" rel="noopener noreferrer">
-              Cuéntame qué se repite
-            </a>
-            <a className="pen-link" href="#tuyo">
-              Ver uno funcionando
-            </a>
-          </div>
-          <p className="pen-hint pen-label" aria-hidden="true">
-            Dibuja algo. La pluma es tuya hasta que bajes.
-          </p>
-        </section>
-
-        <section className="pen-section" id="prueba" data-pen-column aria-labelledby="pen-proof-title">
-          <header className="pen-head">
-            <p className="pen-label">Sistemas que ya trabajan</p>
-            <h2 id="pen-proof-title" className="pen-h2">
-              {NUMBER_WORDS[count] ?? count} cosas que ya nadie hace a <em>mano.</em>
-            </h2>
-            <p className="pen-sub">
-              Cada sistema empezó con una frase que su dueño estaba cansado de decir. La línea te muestra qué quedó en su
-              lugar.
-            </p>
-          </header>
-
-          {PROOFS.map((proof, i) => (
-            <article className={proof.image ? "pen-story" : "pen-story is-agent"} key={proof.id}>
-              <p className="pen-label">{proof.label}</p>
-              <p className="pen-before">
-                <span data-pen="strike">{proof.before}</span>
-              </p>
-              {proof.image ? (
-                <div className={i % 2 === 1 ? "pen-row is-flip" : "pen-row"}>
-                  <div className="pen-after">
-                    <span className="pen-glyph" data-pen="draw" data-glyph={proof.glyph} />
-                    <h3 className="pen-result">
-                      <span data-pen="underline">{proof.after}</span>
-                    </h3>
-                    <p className="pen-body">{proof.body}</p>
-                    {proof.link ? (
-                      <a className="pen-link" href={proof.link.href} target="_blank" rel="noopener noreferrer">
-                        {proof.link.text}
-                      </a>
-                    ) : null}
-                  </div>
-                  <Shot proof={proof} />
-                </div>
-              ) : (
-                <div className="pen-row is-agent">
-                  <span className="pen-glyph is-big" data-pen="draw" data-glyph={proof.glyph} />
-                  <div className="pen-after">
-                    <h3 className="pen-result">
-                      <span data-pen="underline">{proof.after}</span>
-                    </h3>
-                    <p className="pen-body">{proof.body}</p>
-                    <a className="pen-link" href="#tuyo">
-                      Pruébalo con tu web
-                    </a>
-                  </div>
-                </div>
-              )}
-            </article>
-          ))}
-        </section>
-
-        <section className="pen-section pen-turn" id="tuyo" aria-labelledby="pen-turn-title">
-          <header className="pen-head">
-            <p className="pen-label">Tu turno</p>
-            <h2 id="pen-turn-title" className="pen-h2">
-              Pega tu web. Mira uno <em>funcionando.</em>
-            </h2>
-            <p className="pen-sub">
-              El agente de WhatsApp es el sistema que ya está hecho. Lee la web de tu negocio y arma uno que ya conoce tus
-              servicios y horarios. Escríbele aquí mismo, como si fueras un cliente.
-            </p>
-          </header>
-          <PenDemo />
-        </section>
-
-        <section className="pen-section" id="que" aria-labelledby="pen-builds-title">
-          <header className="pen-head">
-            <p className="pen-label">Lo que construyo</p>
-            <h2 id="pen-builds-title" className="pen-h2">
-              No entrego software. Te quito trabajo de <em>encima.</em>
-            </h2>
-          </header>
-          <dl className="pen-builds">
-            {BUILDS.map((b) => (
-              <div key={b.title}>
-                <dt>{b.title}</dt>
-                <dd>{b.body}</dd>
-              </div>
-            ))}
-          </dl>
-          <ol className="pen-how">
-            {STEPS.map((s) => (
-              <li key={s.title}>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="pen-section" id="frente" aria-labelledby="pen-versus-title">
-          <header className="pen-head">
-            <p className="pen-label">Frente a un CRM como Kommo</p>
-            <h2 id="pen-versus-title" className="pen-h2">
-              Te venden una herramienta. Yo te dejo el trabajo <span data-pen="underline"><em>hecho.</em></span>
-            </h2>
-          </header>
-          <dl className="pen-versus">
-            {VERSUS.map((v) => (
-              <div key={v.topic}>
-                <dt className="pen-label">{v.topic}</dt>
-                <dd className="pen-versus-tool">
-                  <span className="pen-sr">Un CRM por usuario: </span>
-                  <span data-pen="strike">{v.tool}</span>
-                </dd>
-                <dd className="pen-versus-allok">
-                  <span className="pen-sr">allok: </span>
-                  {v.allok}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="pen-versus-source">
-            <a href={VERSUS_SOURCE.href} target="_blank" rel="noopener noreferrer">
-              {VERSUS_SOURCE.label}
-            </a>
             .
           </p>
-        </section>
+        </div>
+        <KommoReceipt />
+      </section>
 
-        <section className="pen-section" id="empezar" aria-labelledby="pen-ways-title">
-          <header className="pen-head">
-            <p className="pen-label">Cómo se empieza</p>
-            <h2 id="pen-ways-title" className="pen-h2">
-              Dos formas de <em>empezar.</em>
-            </h2>
-          </header>
-          <div className="pen-ways">
-            <div className="pen-way">
-              <h3>El agente de WhatsApp, listo</h3>
-              <p className="pen-way-price">
-                US$99 <small>al mes</small>
-              </p>
-              <ul className="pen-included">
-                {READY.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <div className="pen-outs">
-                <a className="pen-btn" href={REGISTER_URL}>
-                  Probar 7 días gratis
-                </a>
-              </div>
-            </div>
-            <div className="pen-way">
-              <h3>Un sistema a tu medida</h3>
-              <p className="pen-way-price is-words">Se conversa</p>
-              <ul className="pen-included">
-                {CUSTOM.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <div className="pen-outs">
-                <a className="pen-btn" href={TALK_URL} target="_blank" rel="noopener noreferrer">
-                  Pedir mi diagnóstico
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+      <section className="pen-section site-moments-section" id="momentos" aria-labelledby="momentos-title">
+        <h2 id="momentos-title" className="pen-sr">
+          Contesta, agenda y te avisa
+        </h2>
+        <Moments sub={<Mk m={MOMENTS_HEAD.sub} />} />
+      </section>
 
-        <section className="pen-section" aria-labelledby="pen-early-title">
-          <header className="pen-head">
-            <p className="pen-label">Dicho de frente</p>
-            <h2 id="pen-early-title" className="pen-h2">
-              Trabajas <em>conmigo.</em>
-            </h2>
-          </header>
-          <p className="pen-early">
-            allok soy yo. Diseño, construyo y cuido cada sistema, con agentes que hacen la mitad aburrida del trabajo. Aquí
-            no hay un muro de logos: hay sistemas funcionando que puedes abrir, y mi número directo.
-          </p>
-          <p className="pen-sign">
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
-            <a href="/adrian">Adrián Ávila</a>
-          </p>
-        </section>
-
-        <section className="pen-section" id="preguntas" aria-labelledby="pen-faq-title">
-          <header className="pen-head">
-            <p className="pen-label">Antes de empezar</p>
-            <h2 id="pen-faq-title" className="pen-h2">
-              Lo que todos <em>preguntan.</em>
-            </h2>
-          </header>
-          <dl className="pen-faq">
-            {FAQS.map((f) => (
-              <div key={f.q}>
-                <dt>{f.q}</dt>
-                <dd>{f.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section className="pen-end" aria-labelledby="pen-end-title">
-          <p className="pen-label">Empieza por una frase</p>
-          <h2 id="pen-end-title" className="pen-h2 is-big">
-            ¿Qué se repite en tu <em>negocio?</em>
+      <section className="pen-section" id="producto" aria-labelledby="producto-title">
+        <header className="pen-head">
+          <h2 id="producto-title" className="pen-h2">
+            <Mk m={FEATURES_HEAD.title} />{" "}
+            <em>
+              <Mk m={FEATURES_HEAD.titleEm} />
+            </em>
           </h2>
-          <a className="pen-btn is-big" data-pen="loop" href={TALK_URL} target="_blank" rel="noopener noreferrer">
-            Cuéntamelo por WhatsApp
-          </a>
-          <a className="pen-link" href={REGISTER_URL}>
-            O prueba el agente 7 días gratis
-          </a>
-          <p className="pen-meter pen-label">
-            Una sola línea, del titular a este botón · <span data-pen-meter>0.0 m</span> de tinta
-          </p>
-        </section>
-      </main>
+          <p className="pen-sub">{FEATURES_HEAD.sub}</p>
+        </header>
+        {FEATURES.map((f, i) => {
+          const Frame = FEATURE_FRAMES[f.id as keyof typeof FEATURE_FRAMES];
+          return (
+            <article key={f.id} id={f.id} className={i % 2 ? "site-feature is-flip" : "site-feature"} aria-labelledby={`${f.id}-title`}>
+              <div className="site-feature-text">
+                <p className="pen-label">{f.label}</p>
+                <h3 id={`${f.id}-title`} className="site-feature-title">
+                  {f.title}
+                </h3>
+                <p className="pen-body">{f.body}</p>
+                <a className="pen-link" href={f.link.href}>
+                  {f.link.label}
+                </a>
+              </div>
+              <div className="site-feature-frame" data-pen="wrap">
+                <Frame />
+              </div>
+            </article>
+          );
+        })}
+      </section>
 
-      <footer className="pen-foot">
-        <p>allok · hecho por Adrián Ávila</p>
-        <nav aria-label="Más de allok">
-          {/* eslint-disable @next/next/no-html-link-for-pages -- <a> simples, sin JS de next/link */}
-          <a href="/adrian">El cuaderno de Adrián</a>
-          <a href="/work">Trabajo</a>
-          <a href="/es/privacidad">Privacidad</a>
-          <a href="/es/terminos">Términos</a>
-          {/* eslint-enable @next/next/no-html-link-for-pages */}
-        </nav>
-      </footer>
-    </div>
+      <section className="pen-section" id="conecta" aria-labelledby="conecta-title">
+        <header className="pen-head">
+          <h2 id="conecta-title" className="pen-h2">
+            <HubTitle />
+          </h2>
+          <p className="pen-sub">{HUB.sub}</p>
+        </header>
+        <Hub />
+      </section>
+
+      <section className="pen-section pen-turn" id="prueba" aria-labelledby="prueba-title">
+        <header className="pen-head">
+          <p className="pen-label">{SANDBOX.label}</p>
+          <h2 id="prueba-title" className="pen-h2">
+            <Mk m={SANDBOX.title} />{" "}
+            <em>
+              <Mk m={SANDBOX.titleEm} />
+            </em>
+          </h2>
+          <p className="pen-sub">{SANDBOX.sub}</p>
+        </header>
+        <PenDemo campaign={SITE_CAMPAIGN} registerHref={SITE_REGISTER} />
+        <ol className="site-steps">
+          {SANDBOX.steps.map((s) => (
+            <li key={s.title}>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="pen-section" id="precio" aria-labelledby="precio-title">
+        <header className="pen-head">
+          <h2 id="precio-title" className="pen-h2">
+            <Mk m={PRICE.title} />{" "}
+            <em>
+              <Mk m={PRICE.titleEm} />
+            </em>
+          </h2>
+          <p className="pen-sub">{PRICE.sub}</p>
+        </header>
+        <div className="site-price">
+          <article className="site-price-main" aria-labelledby="precio-agente">
+            <h3 id="precio-agente" className="site-price-name">
+              El agente de allok
+            </h3>
+            <p className="site-price-amount">
+              <span>US${PRICE.amount}</span>
+              <small>al mes, todo tu equipo</small>
+            </p>
+            <ul className="site-price-list">
+              {PRICE.includes.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+            <div className="site-price-ctas">
+              <a className="pen-btn is-big" href={SITE_REGISTER}>
+                Empieza gratis, sin tarjeta
+              </a>
+              <p className="pen-fine">7 días gratis. Mes a mes. 30 días de garantía.</p>
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
+              <a className="pen-link" href="/precio#cuenta">
+                Haz la cuenta con tu negocio
+              </a>
+            </div>
+          </article>
+          <article className="site-price-custom" aria-labelledby="precio-medida">
+            <h3 id="precio-medida" className="site-price-name">
+              A medida
+            </h3>
+            <p className="site-price-amount is-words">Se conversa</p>
+            <ul className="site-price-list">
+              {PRICE.custom.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+            <a className="pen-link" href={SITE_HUMAN} target="_blank" rel="noopener noreferrer">
+              Habla con un humano
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section className="pen-section" id="confianza" aria-labelledby="confianza-title">
+        <header className="pen-head">
+          <h2 id="confianza-title" className="pen-h2">
+            <Mk m={TRUST_HEAD.title} />{" "}
+            <em>
+              <Mk m={TRUST_HEAD.titleEm} />
+            </em>
+          </h2>
+        </header>
+        <ul className="site-trust">
+          {TRUST.map((t) => (
+            <li key={t.title}>
+              <h3>{t.title}</h3>
+              <p>{t.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="pen-section" id="preguntas" aria-labelledby="preguntas-title">
+        <header className="pen-head">
+          <h2 id="preguntas-title" className="pen-h2">
+            <Mk m={FAQ_HEAD.title} />{" "}
+            <em>
+              <Mk m={FAQ_HEAD.titleEm} />
+            </em>
+          </h2>
+        </header>
+        <dl className="pen-faq">
+          {SITE_FAQS.map((f) => (
+            <div key={f.q}>
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="site-end" id="final" aria-labelledby="final-title">
+        <p className="site-sticker">
+          <Mk m={FOOT.pitch} />
+        </p>
+        <h2 id="final-title" className="site-end-word">
+          {FOOT.word}
+        </h2>
+        <div className="site-end-ctas">
+          <a className="pen-btn is-big" href={SITE_REGISTER} data-pen="loop">
+            {FOOT.cta}
+          </a>
+          <a className="pen-link" href={SITE_HUMAN} target="_blank" rel="noopener noreferrer">
+            {FOOT.human}
+          </a>
+        </div>
+      </section>
+    </SiteShell>
   );
 }

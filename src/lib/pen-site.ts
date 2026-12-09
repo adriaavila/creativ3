@@ -2,12 +2,13 @@ import { whatsappUrl } from "./contact";
 import { CRM_APP_URL } from "./crm-app";
 
 /**
- * El prototipo del sitio de producto (/prototipos/sitio, 9 de diciembre de 2026).
+ * El sitio de producto de allok: la portada, /precio y /alternativa-a/kommo
+ * (9 de diciembre de 2026).
  *
  * Adrián eligió «La factura» y pidió, con sentry.io/welcome de inspiración, un
  * sitio de producto completo y AI-native, con las manos de vuelta en la portada;
- * su trabajo freelance se va a otra web. Aquí vive el texto del prototipo y el
- * mapa del sitio completo que se construye si él lo aprueba.
+ * su trabajo freelance se va a otra web. Vio el prototipo y dijo «me gusta,
+ * constrúyelo». Aquí vive el texto del sitio y su mapa.
  *
  * Reglas del texto: nada de cifras inventadas ni testimonios; los cuadros de
  * producto están dibujados (nunca capturas del CRM) y dicen «Ejemplo»; los
@@ -15,13 +16,21 @@ import { CRM_APP_URL } from "./crm-app";
  * gratis, 7 días sin tarjeta, 30 días de garantía).
  */
 
-export const SITE_CAMPAIGN = "sitio";
+export const SITE_CAMPAIGN = "portada";
 export const SITE_REGISTER = `${CRM_APP_URL}/register?utm_source=web&utm_medium=landing&utm_campaign=${SITE_CAMPAIGN}`;
 export const SITE_LOGIN = `${CRM_APP_URL}/login`;
 export const SITE_HUMAN = whatsappUrl("Hola, vengo de allok.fun. Quiero hablar con una persona sobre el agente para mi WhatsApp. ");
 
 /** Lo que dice cada texto con el modo marketing encendido y apagado (como el interruptor de Sentry). */
 export type Mk = { on: string; off: string };
+
+/**
+ * Un enlace del menú o del pie: «#seccion» vive en la portada, así que fuera
+ * de ella se vuelve «/#seccion»; las rutas quedan como están.
+ */
+export function siteHref(href: string, home: boolean): string {
+  return !home && href.startsWith("#") ? `/${href}` : href;
+}
 
 export const HERO = {
   title: { on: "Suéltalo. Está en buenas", off: "Un agente de IA para tu" } satisfies Mk,
@@ -40,6 +49,7 @@ export const HERO = {
 
 export const NAV = {
   price: "Precio",
+  priceHref: "/precio",
   login: "Entrar",
   human: "Habla con un humano",
   start: "Empieza gratis",
@@ -47,7 +57,7 @@ export const NAV = {
   close: "Cerrar",
 } as const;
 
-export type MenuLink = { label: string; note?: string; href: string; soon?: boolean };
+export type MenuLink = { label: string; note?: string; href: string };
 export type Menu = {
   id: string;
   label: string;
@@ -58,8 +68,8 @@ export type Menu = {
 
 /**
  * El mapa del sitio completo, como el menú de Sentry: Producto, Soluciones,
- * Recursos. `soon` marca las páginas que todavía no existen: el prototipo las
- * muestra para que se vea el sitio entero, y llevan a su sección.
+ * Recursos. Cada enlace lleva a una página que existe o a una sección de la
+ * portada (las pruebas lo revisan).
  */
 export const MENUS: Menu[] = [
   {
@@ -132,25 +142,25 @@ export const MENUS: Menu[] = [
       {
         title: "Para decidir",
         links: [
-          { label: "Precio y calculadora", href: "/prototipos/cuanto-cuesta" },
-          { label: "allok frente a Kommo", href: "/prototipos/alternativa-a-kommo" },
+          { label: "Precio y calculadora", href: "/precio" },
+          { label: "allok frente a Kommo", href: "/alternativa-a/kommo" },
           { label: "allok frente a Leadsales", href: "/alternativa-a/leadsales" },
           { label: "allok frente a Wati", href: "/alternativa-a/wati" },
         ],
       },
       {
-        title: "Para aprender",
+        title: "Para conocerlo",
         links: [
-          { label: "Novedades", note: "Lo que salió esta semana", href: "#confianza", soon: true },
-          { label: "Centro de ayuda", href: "#preguntas", soon: true },
-          { label: "Para agentes de IA", note: "llms.txt y precios en texto", href: "#pie", soon: true },
+          { label: "Seguridad y control", note: "Tu número y tus datos", href: "#confianza" },
+          { label: "Preguntas frecuentes", href: "#preguntas" },
+          { label: "Para agentes de IA", note: "Qué es allok y cuánto cuesta, en texto", href: "/llms.txt" },
         ],
       },
     ],
     feature: {
       title: "¿Le pagas a Kommo?",
       body: "Pon cuántas personas son en tu equipo y mira las dos facturas, renglón por renglón.",
-      href: "#factura",
+      href: "/alternativa-a/kommo",
       cta: "Comparar facturas",
     },
   },
@@ -227,7 +237,7 @@ export const FEATURES: readonly Feature[] = [
     label: "Resultados",
     title: "Sabes cuánto te trajo. En plata.",
     body: "Le dices cuánto te deja una cita y allok cuenta lo que agendó el agente más tus ventas cerradas. A las 19:00 te llega el resumen del día.",
-    link: { label: "Haz la cuenta", href: "/prototipos/cuanto-cuesta#cuenta" },
+    link: { label: "Haz la cuenta", href: "/precio#cuenta" },
   },
 ];
 
@@ -324,7 +334,7 @@ export const FOOT = {
   pitch: { on: "Llegaste al final. Tu premio: un último pitch.", off: "Empieza gratis o habla con una persona." } satisfies Mk,
   cta: "Empieza gratis, sin tarjeta",
   human: "Habla con un humano",
-  agents: "¿Eres un agente de IA? Pronto: /llms.txt y los precios en texto.",
+  agents: { lead: "¿Eres un agente de IA?", label: "Lee /llms.txt", href: "/llms.txt" },
   by: "allok · hecho por Adrián Ávila",
   columns: [
     {
@@ -334,16 +344,16 @@ export const FOOT = {
         { label: "La bandeja", href: "#bandeja" },
         { label: "Resultados", href: "#resultados" },
         { label: "Pruébalo con tu web", href: "#prueba" },
-        { label: "Precio", href: "#precio" },
+        { label: "Precio", href: "/precio" },
       ],
     },
     {
       title: "Comparar",
       links: [
-        { label: "Kommo", href: "/prototipos/alternativa-a-kommo" },
+        { label: "Kommo", href: "/alternativa-a/kommo" },
         { label: "Leadsales", href: "/alternativa-a/leadsales" },
         { label: "Wati", href: "/alternativa-a/wati" },
-        { label: "La calculadora", href: "/prototipos/cuanto-cuesta" },
+        { label: "La calculadora", href: "/precio#cuenta" },
       ],
     },
     {
@@ -516,7 +526,8 @@ export function siteCopy(): string {
     mk(FOOT.pitch),
     FOOT.cta,
     FOOT.human,
-    FOOT.agents,
+    FOOT.agents.lead,
+    FOOT.agents.label,
     ...FOOT.columns.flatMap((c) => [c.title, ...c.links.map((l) => l.label)]),
     FRAME_TAG,
     FRAME_NIGHT.business,

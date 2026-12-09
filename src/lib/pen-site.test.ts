@@ -1,10 +1,37 @@
 import assert from "node:assert/strict";
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
-import { FEATURES, FOOT, HUB, MENUS, MOMENTS_SITE, PRICE, SITE_HUMAN, SITE_LOGIN, SITE_REGISTER, siteCopy } from "./pen-site";
+import { FEATURES, FOOT, HUB, MENUS, MOMENTS_SITE, NAV, PRICE, SITE_HUMAN, SITE_LOGIN, SITE_REGISTER, siteCopy, siteHref } from "./pen-site";
+import { SEO_PAGES, seoPath } from "./seo-pages";
 
 const ALL = siteCopy();
+const APP = join(process.cwd(), "src/app");
+const SEO_PATHS = new Set(SEO_PAGES.map(seoPath));
 
-// Las secciones de /prototipos/sitio a las que apuntan el menú y el pie (los `id` de la página).
+/**
+ * ¿Hay una ruta para este camino en src/app? Baja segmento por segmento; un
+ * segmento dinámico vale solo para las páginas de búsqueda que existen.
+ */
+function routeExists(path: string): boolean {
+  let dir = APP;
+  let dynamic = false;
+  for (const seg of path.split("/").filter(Boolean)) {
+    if (existsSync(join(dir, seg))) dir = join(dir, seg);
+    else {
+      const param = readdirSync(dir).find((d) => d.startsWith("[") && !d.startsWith("[locale"));
+      const locale = readdirSync(dir).find((d) => d === "[locale]");
+      const next = param ?? (/^(es|en)$/.test(seg) ? locale : undefined);
+      if (!next) return false;
+      if (next !== "[locale]") dynamic = true;
+      dir = join(dir, next);
+    }
+  }
+  if (dynamic && !SEO_PATHS.has(path)) return false;
+  return existsSync(join(dir, "page.tsx")) || existsSync(join(dir, "route.ts"));
+}
+
+// Las secciones de la portada a las que apuntan el menú y el pie (los `id` de la página).
 const SECTIONS = new Set([
   "factura",
   "momentos",
@@ -38,22 +65,34 @@ test("habla de agentes para negocios, no de un solo sector", () => {
   assert.ok(!/recepcionista|paciente|cl[ií]nica|cuadra|f[áa]brica|cobranza/i.test(copy));
 });
 
-test("cada enlace del menú y del pie lleva a una página o a una sección que existe", () => {
+test("cada enlace del menú, del pie y de las secciones lleva a una página o a una sección que existe", () => {
   const hrefs = [
+    NAV.priceHref,
+    FOOT.agents.href,
     ...MENUS.flatMap((m) => [...m.groups.flatMap((g) => g.links.map((l) => l.href)), m.feature.href]),
     ...FOOT.columns.flatMap((c) => c.links.map((l) => l.href)),
+    ...FEATURES.map((f) => f.link.href),
   ];
   assert.ok(hrefs.length > 20);
   for (const href of hrefs) {
     if (href.startsWith("#")) assert.ok(SECTIONS.has(href.slice(1)), `sección inexistente: ${href}`);
-    else assert.match(href, /^\/[a-z0-9/-]+(#[a-z-]+)?$/, `enlace raro: ${href}`);
+    else {
+      assert.match(href, /^\/[a-z0-9/.-]+(#[a-z-]+)?$/, `enlace raro: ${href}`);
+      assert.ok(routeExists(href.split("#")[0]!), `página inexistente: ${href}`);
+    }
   }
+});
+
+test("fuera de la portada, las secciones se buscan en la portada", () => {
+  assert.equal(siteHref("#precio", true), "#precio");
+  assert.equal(siteHref("#precio", false), "/#precio");
+  assert.equal(siteHref("/precio", false), "/precio");
 });
 
 test("quien se registra desde el sitio llega marcado y quien quiere hablar va a WhatsApp", () => {
   const url = new URL(SITE_REGISTER);
   assert.equal(url.pathname, "/register");
-  assert.equal(url.searchParams.get("utm_campaign"), "sitio");
+  assert.equal(url.searchParams.get("utm_campaign"), "portada");
   assert.equal(new URL(SITE_LOGIN).pathname, "/login");
   assert.ok(SITE_HUMAN.startsWith("https://wa.me/"));
 });

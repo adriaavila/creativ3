@@ -8,7 +8,8 @@ import { ALLOK_INCLUDES, COMPARISONS, COMPETITOR_PRICES_CHECKED, seoMetadata } f
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return COMPARISONS.map((page) => ({ competidor: page.slug }));
+  // Kommo tiene su propia página (alternativa-a/kommo): «La factura».
+  return COMPARISONS.filter((page) => page.slug !== "kommo").map((page) => ({ competidor: page.slug }));
 }
 
 function find(slug: string) {

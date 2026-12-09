@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import PenDemo from "@/components/pen/PenDemo";
 import KommoReceipt from "@/components/pen/variants/KommoReceipt";
-import VariantShell from "@/components/pen/variants/VariantShell";
+import SiteShell from "@/components/pen/site/SiteShell";
 import { COMPLAINTS, KOMMO, STAY, SWITCH, registerFor, talkFor } from "@/lib/pen-variants";
 
-// Variante 1, «La factura». Copia la página de anuncios «Twilio alternative» de
-// Zernio: le habla a quien ya le paga a la competencia, pone las dos cuentas
-// lado a lado, dice cuándo quedarse con el otro y propone cambiarse de a poco.
-// Es la página a la que llegaría un anuncio en «alternativa a Kommo».
+// /alternativa-a/kommo: la variante «La factura» de /prototipos, la que Adrián
+// eligió el 9 de diciembre de 2026. Copia la página «Twilio alternative» de Zernio:
+// le habla a quien ya le paga a Kommo, pone las dos cuentas lado a lado, dice
+// cuándo quedarse con Kommo y propone cambiarse de a poco. Reemplaza la tabla
+// genérica de [competidor] solo para Kommo.
 
 const V = "alternativa-a-kommo" as const;
 
@@ -15,12 +16,12 @@ export const metadata: Metadata = {
   title: { absolute: "Alternativa a Kommo para WhatsApp, sin pagar por usuario · allok" },
   description:
     "allok frente a Kommo: un agente de IA para tu WhatsApp por US$99 al mes para todo tu equipo, mes a mes, con la configuración gratis.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "/alternativa-a/kommo" },
 };
 
 export default function Page() {
   return (
-    <VariantShell variant={V}>
+    <SiteShell>
       <section className="pen-hero is-product is-split" data-pen-pad aria-labelledby="pen-title">
         <div className="pen-hero-top">
           <p className="pen-label">Alternativa a Kommo</p>
@@ -127,10 +128,7 @@ export default function Page() {
         <a className="pen-link" href={talkFor(V)} target="_blank" rel="noopener noreferrer">
           O escríbeme por WhatsApp
         </a>
-        <p className="pen-meter pen-label">
-          Una sola línea, del titular a este botón · <span data-pen-meter>0.0 m</span> de tinta
-        </p>
       </section>
-    </VariantShell>
+    </SiteShell>
   );
 }

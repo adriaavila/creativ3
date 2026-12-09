@@ -1,4 +1,4 @@
-/* El sitio de producto (prototipo en /prototipos/sitio, 9 de diciembre de 2026).
+/* El sitio de producto: la portada, /precio y /alternativa-a/kommo (9 de diciembre de 2026).
    El ritmo de sentry.io/welcome sobre el papel de siempre: portada en tinta
    con las manos, la factura, tres momentos, el producto dibujado, con qué se
    conecta, pruébalo, precio, confianza, preguntas y una palabra enorme al
@@ -245,17 +245,6 @@
   background: var(--pen-blue);
   color: #fff;
 }
-.site-soon {
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--pen-wash);
-  font-family: var(--pen-mono);
-  font-size: 10.5px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: var(--pen-ink-60);
-}
-
 /* La hoja del celular. */
 .site-sheet {
   position: fixed;
@@ -1393,34 +1382,10 @@
   font-family: var(--pen-mono);
   font-size: 12.5px;
 }
-
-/* La pastilla para volver al índice de prototipos. */
-.site-proto {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  margin-left: -14px;
-  padding: 0 8px;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px currentColor;
-  color: inherit;
-  font-family: var(--pen-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  opacity: 0.55;
-  transition: opacity 0.2s ease;
-}
-.site-proto:hover,
-.site-proto:focus-visible {
-  opacity: 1;
-}
-.site-sheet-proto {
-  display: block;
-  margin-top: 28px;
-  color: var(--pen-ink-60);
-  font-family: var(--pen-mono);
-  font-size: 12px;
+.site-foot-agents a {
+  min-height: 0;
+  font-size: inherit;
+  color: #fff;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1526,12 +1491,5 @@
   .site-learned > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 4px;
-  }
-}
-
-/* ── Celular: la etiqueta de prototipo vive en el menú ───── */
-@media (max-width: 480px) {
-  .site-proto {
-    display: none;
   }
 }

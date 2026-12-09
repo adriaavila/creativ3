@@ -7,7 +7,8 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export function generateStaticParams() {
-  return COMPARISONS.map((page) => ({ competidor: page.slug }));
+  // Kommo tiene su propia página (alternativa-a/kommo): «La factura».
+  return COMPARISONS.filter((page) => page.slug !== "kommo").map((page) => ({ competidor: page.slug }));
 }
 
 export default async function Image({ params }: { params: Promise<{ competidor: string }> }) {

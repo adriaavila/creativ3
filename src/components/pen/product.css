@@ -1,0 +1,467 @@
+/* La portada del producto, sobre el sistema de «I never lift the pen».
+   Solo lo que la portada personal no tenía: la conversación, la oferta,
+   las preguntas y el pie. Los colores y la letra son los de pen.css. */
+
+.pen-top.is-product {
+  padding-bottom: 20px;
+}
+
+/* ── Portada: solo el titular y lo que se ofrece ── */
+.pen-hero.is-product .pen-display {
+  max-width: 13ch;
+  font-size: clamp(48px, 8.4vw, 140px);
+  line-height: 0.95;
+}
+.pen-hero.is-product .pen-lead {
+  max-width: 44ch;
+  margin-top: clamp(76px, 8vw, 116px) !important;
+}
+.pen-offer-line {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.pen-offer-line li + li {
+  padding-left: 28px;
+  box-shadow: inset 1px 0 0 var(--pen-ink-15);
+}
+.pen-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 36px;
+}
+
+/* ── La conversación ── */
+.pen-chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--pen-paper);
+  box-shadow: 0 0 0 1px var(--pen-ink-15);
+}
+.pen-chat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 14px;
+  box-shadow: inset 0 -1px 0 var(--pen-ink-09);
+  font-weight: 500;
+}
+.pen-chat-head span {
+  font-weight: 400;
+  color: var(--pen-ink-60);
+  font-variant-numeric: tabular-nums;
+}
+.pen-chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pen-bubble {
+  max-width: 86%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+.pen-bubble.is-patient {
+  align-self: flex-end;
+  background: var(--pen-wash);
+  border-bottom-right-radius: 4px;
+}
+.pen-bubble.is-agent {
+  align-self: flex-start;
+  background: var(--pen-blue-soft);
+  border-bottom-left-radius: 4px;
+}
+.pen-chat-note {
+  font-size: 13px;
+  color: var(--pen-ink-60);
+}
+/* Un solo momento al cargar: los mensajes llegan en orden, como en el teléfono. */
+@media (prefers-reduced-motion: no-preference) {
+  .pen-chat.is-example .pen-bubble {
+    opacity: 0;
+    transform: translateY(6px);
+    animation: pen-arrive 0.5s ease forwards;
+  }
+  .pen-chat.is-example .pen-bubble:nth-child(1) { animation-delay: 0.5s; }
+  .pen-chat.is-example .pen-bubble:nth-child(2) { animation-delay: 1.9s; }
+  .pen-chat.is-example .pen-bubble:nth-child(3) { animation-delay: 3.5s; }
+  .pen-chat.is-example .pen-bubble:nth-child(4) { animation-delay: 4.7s; }
+  .pen-pulse {
+    animation: pen-pulse 1.3s ease-in-out infinite;
+  }
+}
+@keyframes pen-arrive {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pen-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+/* ── Los momentos: el dibujo y lo que cambia ── */
+.pen-moment .pen-row {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.pen-moment .pen-glyph.is-big {
+  width: min(100%, 220px);
+}
+
+/* ── Tu turno ── */
+.pen-field input {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--pen-ink);
+  font-family: var(--pen-serif);
+  font-style: italic;
+  font-size: clamp(34px, 4.2vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.pen-field input::placeholder {
+  color: var(--pen-ink-40);
+}
+.pen-form-row .pen-fine {
+  margin-top: 0 !important;
+  max-width: 40ch;
+}
+.pen-sheet .pen-chat {
+  margin-top: 26px;
+}
+.pen-chat.is-live .pen-chat-log {
+  max-height: 340px;
+  min-height: 140px;
+  overflow-y: auto;
+}
+.pen-chat-form {
+  display: flex;
+  gap: 10px;
+  padding-top: 14px;
+  box-shadow: inset 0 1px 0 var(--pen-ink-09);
+}
+.pen-chat-form input {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--pen-ink);
+  font-family: var(--pen-sans);
+  font-size: 16px;
+}
+.pen-chat-form input:focus-visible {
+  outline: 0;
+}
+.pen-chat-form:focus-within {
+  box-shadow: inset 0 2px 0 var(--pen-blue);
+}
+.pen-outs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 28px;
+}
+.pen-outs .pen-btn {
+  margin-top: 0;
+}
+.pen-outs .pen-fine {
+  margin-top: 0 !important;
+  max-width: 36ch;
+}
+.pen-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Dos formas de empezar ── */
+.pen-ways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 6vw, 104px);
+  margin-top: clamp(48px, 6vw, 88px);
+}
+.pen-way {
+  display: flex;
+  flex-direction: column;
+  padding-top: 24px;
+  border-top: 1px solid var(--pen-ink);
+}
+.pen-way h3 {
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.pen-way-price {
+  margin-top: 18px !important;
+  font-size: clamp(56px, 7vw, 104px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.pen-way-price small {
+  font-size: 0.24em;
+  letter-spacing: -0.01em;
+  color: var(--pen-ink-60);
+}
+.pen-way-price.is-words {
+  font-family: var(--pen-serif);
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+.pen-included {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+}
+.pen-included li {
+  padding: 13px 0;
+  border-top: 1px solid var(--pen-ink-15);
+  font-size: clamp(17px, 1.4vw, 20px);
+  letter-spacing: -0.01em;
+}
+.pen-way .pen-outs {
+  margin-top: auto;
+  padding-top: 32px;
+}
+/* ── Lo que construyo ── */
+.pen-builds {
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-builds > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 10px clamp(32px, 5vw, 88px);
+  padding: 30px 0;
+  border-bottom: 1px solid var(--pen-ink-15);
+}
+.pen-builds dt {
+  font-family: var(--pen-serif);
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.pen-builds dd {
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(17px, 1.4vw, 20px);
+  color: var(--pen-ink-60);
+}
+.pen-how {
+  list-style: none;
+  margin: clamp(72px, 9vw, 128px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 64px);
+  counter-reset: paso;
+}
+.pen-how li {
+  counter-increment: paso;
+  padding-top: 20px;
+  border-top: 1px solid var(--pen-ink);
+}
+.pen-how li::before {
+  content: counter(paso);
+  display: block;
+  font-family: var(--pen-serif);
+  font-style: italic;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--pen-blue);
+}
+.pen-how h3 {
+  margin-top: 14px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.pen-how p {
+  margin-top: 8px !important;
+  color: var(--pen-ink-60);
+}
+
+/* ── Llegas temprano ── */
+.pen-early {
+  max-width: 30ch;
+  margin-top: 28px !important;
+  font-family: var(--pen-serif);
+  font-size: clamp(26px, 3vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.pen-sign {
+  margin-top: 32px !important;
+  font-family: var(--pen-serif);
+  font-style: italic;
+  font-size: 30px;
+}
+.pen-sign a {
+  color: inherit;
+  text-decoration: none;
+  box-shadow: inset 0 -1px 0 var(--pen-ink-15);
+}
+.pen-sign a:hover {
+  color: var(--pen-blue);
+}
+
+/* ── Preguntas ── */
+.pen-faq {
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-faq > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px clamp(32px, 5vw, 88px);
+  padding: 26px 0;
+  border-bottom: 1px solid var(--pen-ink-15);
+}
+.pen-faq dt {
+  font-size: clamp(20px, 1.8vw, 26px);
+  letter-spacing: -0.02em;
+}
+.pen-faq dd {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--pen-ink-60);
+}
+
+/* ── El pie ── */
+.pen-end .pen-link {
+  margin-top: 26px;
+}
+.pen-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  max-width: calc(var(--pen-measure) + 2 * var(--pen-gutter));
+  margin: 0 auto;
+  padding: 28px var(--pen-gutter) 44px;
+  border-top: 1px solid var(--pen-ink-09);
+  font-size: 14.5px;
+  color: var(--pen-ink-60);
+}
+.pen-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.pen-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--pen-ink-60);
+  text-decoration: none;
+}
+.pen-foot a:hover {
+  color: var(--pen-ink);
+}
+
+@media (max-width: 760px) {
+  .pen-ways,
+  .pen-builds > div,
+  .pen-faq > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pen-hero.is-product .pen-lead {
+    padding-right: 28px;
+  }
+  .pen-how {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pen-offer-line {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pen-offer-line li + li {
+    padding-left: 0;
+    box-shadow: none;
+  }
+  .pen-chat {
+    /* El margen derecho es de la línea. */
+    margin-right: 20px;
+  }
+  .pen-moment .pen-glyph.is-big {
+    width: 140px;
+  }
+}
+
+/* Frente a un CRM por usuario: la línea tacha la columna de la herramienta. */
+.pen-versus {
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  border-top: 1px solid var(--pen-ink-15);
+}
+.pen-versus > div {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 5fr);
+  gap: 10px clamp(24px, 4vw, 64px);
+  align-items: baseline;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--pen-ink-15);
+}
+.pen-versus dd {
+  margin: 0;
+  max-width: 34ch;
+}
+.pen-versus-tool {
+  font-size: clamp(17px, 1.4vw, 20px);
+  color: var(--pen-ink-60);
+}
+.pen-versus-tool > span[data-pen] {
+  transition: color 0.7s ease;
+}
+.pen-versus-tool > span.is-inked {
+  color: var(--pen-ink-40);
+}
+.pen-versus-allok {
+  font-family: var(--pen-serif);
+  font-size: clamp(22px, 2.1vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.pen-versus-source {
+  margin-top: 20px !important;
+  font-size: 14px;
+  color: var(--pen-ink-60);
+}
+.pen-versus-source a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .pen-versus > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

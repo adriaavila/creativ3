@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { track } from "@vercel/analytics";
+import { cargarFotos, montarFoto, type Foto } from "./manos-foto";
 import { apagar, crearPunto, escucharToques, montarTrazo } from "./manos-trazo";
 import type { Manos as Geometria } from "./manos-geometria";
 import type { AvisosEscena, Contexto, Escena } from "./manos-escena";
@@ -80,10 +82,15 @@ const ESPERA = 2400;
  * the loop between the fingertips. A tap before the scene arrives is answered
  * by the sketch, and the scene then mounts closed.
  *
+ * When the sketch carries photographs (ManosTrazo's `fotos`) and both load,
+ * they are the hands: the sketch closes them and draws the mark, manos-foto.ts
+ * gives them their weight and their play, and the WebGL scene never starts.
+ * With data saver on, or if a photograph fails, the piece is the drawn one.
+ *
  * The sketch (ManosTrazo, about 12 KB of SVG) comes as `children` from the
  * server: it is already in the HTML, so it never travels again as JavaScript.
  */
-export default function Manos({ children }: { children: ReactNode }) {
+export default function Manos({ children, pista: texto = "Tap the hands" }: { children: ReactNode; pista?: string }) {
   const caja = useRef<HTMLButtonElement>(null);
   const pista = useId();
 
@@ -99,9 +106,11 @@ export default function Manos({ children }: { children: ReactNode }) {
 
     let estado: Estado = "espera";
     let encender: (() => void) | null = null;
+    let foto: Foto | null = null;
     const poner = (e: Estado) => {
       estado = e;
       el.dataset.estado = e;
+      foto?.poner(e === "entrando" ? "espera" : e);
       // Closed, the strip is a picture: nothing left to press.
       if (e === "cerrado" && !encender) encender = apagar(el);
     };
@@ -203,6 +212,8 @@ export default function Manos({ children }: { children: ReactNode }) {
     const tocar = (x: number, y: number) => {
       if (cerrado || estado === "respondiendo" || estado === "cerrado") return;
       parar();
+      // Taps on the hands, to set against WhatsApp opens (WhatsappClickTracker): did the piece earn the click?
+      track("hands_tapped", { path: location.pathname });
       if (capa === "gl" && gl) return gl.tocar(x, y);
       ponerCapa("trazo");
       trazo.tocar(x, y);
@@ -289,10 +300,9 @@ export default function Manos({ children }: { children: ReactNode }) {
       limpiar.push(() => window.clearTimeout(t));
     }
 
-    // The tier script (Shell) says whether this device gets WebGL at all.
-    if (!document.documentElement.classList.contains("lienzo-3d")) {
-      sinWebgl(false);
-    } else {
+    // The drawn piece: the tier script (Shell) says whether this device gets WebGL at all.
+    const dibujadas = () => {
+      if (!document.documentElement.classList.contains("lienzo-3d")) return sinWebgl(false);
       let ctx: Contexto | null = null;
       // A context that never reaches the scene is freed now, not at garbage collection.
       const soltar = () => {
@@ -368,16 +378,32 @@ export default function Manos({ children }: { children: ReactNode }) {
         gl = null;
         soltar();
       });
-    }
+    };
+    const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (ahorro) dibujadas();
+    else
+      cargarFotos(el).then(
+        () => {
+          if (disposed) return;
+          el.dataset.foto = "";
+          foto = montarFoto(el, estado === "entrando" ? "espera" : estado);
+          // The sketch answers for them; the wait starts once they have come in.
+          sinWebgl();
+        },
+        () => {
+          if (!disposed) dibujadas();
+        },
+      );
 
     return () => {
       disposed = true;
       limpiar.forEach((f) => f());
+      foto?.destruir();
       trazo.destruir();
       // Back to the server's markup, for a remount (Strict Mode, or coming back to the page).
       encender?.();
       el.dataset.estado = "espera";
-      for (const k of ["capa", "sinWebgl", "perdido"]) delete el.dataset[k];
+      for (const k of ["capa", "sinWebgl", "perdido", "foto"]) delete el.dataset[k];
       trazo.fijar("abierto");
     };
   }, []);
@@ -386,7 +412,7 @@ export default function Manos({ children }: { children: ReactNode }) {
     <button ref={caja} type="button" className="manos" data-estado="espera" aria-labelledby={pista}>
       {children}
       <span className="manos-pista" id={pista}>
-        Tap the hands
+        {texto}
       </span>
       <span className="manos-punto" aria-hidden="true" />
     </button>

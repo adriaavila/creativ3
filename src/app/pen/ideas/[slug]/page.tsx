@@ -44,13 +44,13 @@ export default async function IdeaPage({ params }: { params: Promise<{ slug: str
     <div className={`pen ${penFonts}`} lang="en">
       <PenLine />
       <header className="pen-top">
-        <a className="pen-wordmark" href="/" aria-label="allok, back to the start">
+        <a className="pen-wordmark" href="/adrian" aria-label="Adrián’s notebook, back to the start">
           <WordmarkSvg />
         </a>
         <nav className="pen-nav" aria-label="Site">
-          <a href="/#work">Work</a>
-          <a href="/#notebook">Notebook</a>
-          <a href="/#your-turn">Your turn</a>
+          <a href="/adrian#work">Work</a>
+          <a href="/adrian#notebook">Notebook</a>
+          <a href="/adrian#your-turn">Your turn</a>
         </nav>
         <a className="pen-btn is-small" href={whatsappUrl(ideaReply(idea))} target="_blank" rel="noopener noreferrer">
           WhatsApp
@@ -60,7 +60,7 @@ export default async function IdeaPage({ params }: { params: Promise<{ slug: str
       <main>
         <article className="pen-idea" data-pen-column>
           <p className="pen-label">
-            <a href="/#notebook">Notebook</a> · {ideaNumber(idea)}
+            <a href="/adrian#notebook">Notebook</a> · {ideaNumber(idea)}
           </p>
           <p className="pen-before">
             <span data-pen="strike">{idea.belief}</span>

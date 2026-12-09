@@ -18,7 +18,7 @@ const fonts = Promise.all(
   ["Geist-Medium.ttf", "InstrumentSerif-Italic.ttf"].map((f) => readFile(join(process.cwd(), "src/lib/og", f))),
 );
 
-export const SITE_CARD_ALT = "allok. Suéltalo. Está en buenas manos. Un agente de IA para tu WhatsApp, US$99 al mes para todo tu equipo.";
+export const SITE_CARD_ALT = "allok. Suéltalo. Está en buenas manos. Un agente de IA para tu WhatsApp, US$99 al mes, hasta 3 personas de tu equipo.";
 
 export async function siteHomeCard(): Promise<ImageResponse> {
   const [medium, serif] = await fonts;
@@ -56,7 +56,7 @@ export async function siteHomeCard(): Promise<ImageResponse> {
             <span style={{ marginLeft: 26, fontFamily: "Instrument Serif", fontStyle: "italic", fontSize: 116, letterSpacing: "-0.01em" }}>manos.</span>
           </div>
           <div style={{ display: "flex", marginTop: 30, fontSize: 30, lineHeight: 1.3, color: SOFT }}>
-            Un agente de IA para tu WhatsApp. US$99 al mes, todo tu equipo.
+            Un agente de IA para tu WhatsApp. US$99 al mes, hasta 3 personas.
           </div>
         </div>
 

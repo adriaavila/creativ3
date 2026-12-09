@@ -35,7 +35,7 @@ import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
 
 const TITLE = "allok · Un agente de IA para tu WhatsApp";
 const DESCRIPTION =
-  "Un agente de IA contesta tu WhatsApp, agenda y anota cada venta. US$99 al mes para todo tu equipo. Pruébalo 7 días gratis, sin tarjeta.";
+  "Un agente de IA contesta tu WhatsApp, agenda y anota cada venta. US$99 al mes, hasta 3 personas de tu equipo. Pruébalo 7 días gratis, sin tarjeta.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -170,7 +170,7 @@ export default function Home() {
             </h3>
             <p className="site-price-amount">
               <span>US${PRICE.amount}</span>
-              <small>al mes, todo tu equipo</small>
+              <small>al mes, hasta 3 personas</small>
             </p>
             <ul className="site-price-list">
               {PRICE.includes.map((x) => (

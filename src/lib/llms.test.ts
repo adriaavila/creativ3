@@ -15,6 +15,8 @@ test("llms.txt solo da el precio que decidió Adrián", () => {
   for (const p of prices) assert.equal(p, 99, `precio inesperado: US$${p}`);
   assert.ok(TXT.includes("Los primeros 7 días son gratis, sin tarjeta."));
   assert.ok(TXT.includes("30 días de garantía"));
+  assert.ok(TXT.includes("hasta 3 personas del equipo"));
+  assert.doesNotMatch(TXT, /todo el equipo|todo tu equipo/);
   assert.ok(!/%/.test(TXT.replace(/\(https?:[^)]+\)/g, "")), "un porcentaje en el texto");
 });
 

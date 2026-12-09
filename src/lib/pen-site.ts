@@ -37,7 +37,7 @@ export const HERO = {
   titleEm: { on: "manos.", off: "WhatsApp." } satisfies Mk,
   lead: {
     on: "Un agente de IA contesta tu WhatsApp, agenda y anota cada venta. Tú entras solo cuando de verdad hace falta.",
-    off: "Contesta mensajes, agenda citas y ordena tus ventas. US$99 al mes para todo tu equipo. Pruébalo 7 días gratis, sin tarjeta.",
+    off: "Contesta mensajes, agenda citas y ordena tus ventas. US$99 al mes, hasta 3 personas de tu equipo. Pruébalo 7 días gratis, sin tarjeta.",
   } satisfies Mk,
   reply: "Te toca.",
   hint: "Toca las manos",
@@ -81,7 +81,7 @@ export const MENUS: Menu[] = [
         links: [
           { label: "El agente de IA", note: "Contesta, oye notas de voz y no inventa", href: "#agente" },
           { label: "Aprende de tus chats", note: "Tus precios, tus respuestas, tu tono", href: "#tono" },
-          { label: "La bandeja del equipo", note: "Todos en el mismo WhatsApp", href: "#bandeja" },
+          { label: "La bandeja del equipo", note: "Hasta 3 en el mismo WhatsApp", href: "#bandeja" },
           { label: "Agenda", note: "Horarios libres y tu Google Calendar", href: "#momentos" },
           { label: "Resultados", note: "Lo que te trajo, en plata", href: "#resultados" },
         ],
@@ -198,7 +198,7 @@ export const FACTURA = {
   label: "La parte donde comparamos facturas",
   title: { on: "¿CRM con IA? Más bien CRM con", off: "allok frente a" } satisfies Mk,
   titleEm: { on: "créditos.", off: "Kommo." } satisfies Mk,
-  sub: "Kommo cobra por persona y por seis meses adelantados, y cada respuesta de su IA gasta créditos. allok cuesta US$99 al mes para todo tu equipo, con las respuestas del agente incluidas.",
+  sub: "Kommo cobra por persona y por seis meses adelantados, y cada respuesta de su IA gasta créditos. allok cuesta US$99 al mes con hasta 3 personas de tu equipo y las respuestas del agente incluidas.",
 } as const;
 
 export const FEATURES_HEAD = {
@@ -228,8 +228,8 @@ export const FEATURES: readonly Feature[] = [
   {
     id: "bandeja",
     label: "La bandeja",
-    title: "Todo tu equipo. Un solo WhatsApp.",
-    body: "Tu número de siempre, con una bandeja para todos, la ficha de cada cliente y tus ventas en etapas, de la consulta al cliente.",
+    title: "Tu equipo. Un solo WhatsApp.",
+    body: "Tu número de siempre, con una bandeja para ti y hasta dos personas más, la ficha de cada cliente y tus ventas en etapas, de la consulta al cliente.",
     link: { label: "Ver la bandeja", href: "#precio" },
   },
   {
@@ -244,7 +244,7 @@ export const FEATURES: readonly Feature[] = [
 export const HUB = {
   title: { on: "Como sea que", off: "Con qué se" } satisfies Mk,
   titleEm: { on: "vendas.", off: "conecta." } satisfies Mk,
-  sub: "¿Tú solo con el celular? ¿Un equipo de cinco? ¿Anuncios que llegan a WhatsApp? allok se acomoda a cómo ya trabajas.",
+  sub: "¿Tú solo con el celular? ¿Tú y dos personas más? ¿Anuncios que llegan a WhatsApp? allok se acomoda a cómo ya trabajas.",
   nodes: [
     { id: "whatsapp", label: "WhatsApp Business", note: "tu número de siempre" },
     { id: "calendar", label: "Google Calendar", note: "ve tus eventos" },
@@ -284,14 +284,14 @@ export const SANDBOX = {
 } as const;
 
 export const PRICE = {
-  title: { on: "Un precio. Todo tu", off: "Cuánto" } satisfies Mk,
+  title: { on: "Un precio para tu", off: "Cuánto" } satisfies Mk,
   titleEm: { on: "equipo.", off: "cuesta." } satisfies Mk,
-  sub: "Sin pagar por persona, sin seis meses adelantados y sin créditos de IA.",
+  sub: "Hasta 3 personas incluidas, sin seis meses adelantados y sin créditos de IA.",
   amount: 99,
   includes: [
     "El agente de IA, contestando todo el día",
     "Tu número de WhatsApp de siempre",
-    "Una bandeja para todo tu equipo, con la ficha de cada cliente",
+    "Una bandeja para hasta 3 personas, con la ficha de cada cliente",
     "Agenda, confirmaciones y tu Google Calendar",
     "Tus ventas en etapas y el resumen de las 19:00",
     "La configuración, gratis",
@@ -324,9 +324,9 @@ export const FAQ_HEAD = {
 export const SITE_FAQS = [
   { q: "¿Tengo que cambiar de número?", a: "No. Usas tu número de WhatsApp de siempre, conectado por la API oficial de Meta." },
   { q: "¿Y si el agente no sabe algo?", a: "No lo inventa. Le dice al cliente que lo confirma con tu equipo, te pasa la conversación y te avisa al celular." },
-  { q: "¿Cuánto cuesta?", a: "US$99 al mes para todo tu equipo, con la configuración gratis. Los primeros 7 días son gratis y sin tarjeta." },
+  { q: "¿Cuánto cuesta?", a: "US$99 al mes con hasta 3 personas de tu equipo, y la configuración gratis. Los primeros 7 días son gratis y sin tarjeta." },
   { q: "¿Hay contrato?", a: "No. Pagas mes a mes, cancelas cuando quieras y tienes 30 días de garantía." },
-  { q: "¿Mi equipo también puede contestar?", a: "Sí. Todos entran a la misma bandeja, con la ficha de cada cliente, y el agente se hace a un lado cuando una persona toma la conversación." },
+  { q: "¿Mi equipo también puede contestar?", a: "Sí. Hasta 3 personas, contándote a ti, entran a la misma bandeja, con la ficha de cada cliente, y el agente se hace a un lado cuando una persona toma la conversación." },
 ] as const;
 
 export const FOOT = {

@@ -85,7 +85,7 @@ export default function KommoReceipt() {
           <p id="pen-allok-title" className="pen-receipt-brand">
             allok
           </p>
-          <p className="pen-receipt-who">Todo tu equipo</p>
+          <p className="pen-receipt-who">Hasta 3 personas</p>
         </header>
         <p className="pen-receipt-price">
           <span data-pen="underline">US${ALLOK_PRICE} al mes</span>

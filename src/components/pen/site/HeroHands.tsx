@@ -47,7 +47,7 @@ export default function HeroHands() {
 
       <div className="ak site-hands" data-theme="ink">
         <Manos pista={HERO.hint}>
-          <ManosTrazo />
+          <ManosTrazo fotos />
         </Manos>
         <p className="respuesta">{HERO.reply}</p>
       </div>

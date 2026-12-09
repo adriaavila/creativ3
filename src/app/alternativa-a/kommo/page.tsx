@@ -13,9 +13,9 @@ import { COMPLAINTS, KOMMO, STAY, SWITCH, registerFor, talkFor } from "@/lib/pen
 const V = "alternativa-a-kommo" as const;
 
 export const metadata: Metadata = {
-  title: { absolute: "Alternativa a Kommo para WhatsApp, sin pagar por usuario · allok" },
+  title: { absolute: "Alternativa a Kommo para WhatsApp, mes a mes y sin pagar por usuario · allok" },
   description:
-    "allok frente a Kommo: un agente de IA para tu WhatsApp por US$99 al mes para todo tu equipo, mes a mes, con la configuración gratis.",
+    "allok frente a Kommo: un agente de IA para tu WhatsApp por US$99 al mes con hasta 3 personas de tu equipo, mes a mes, con la configuración gratis.",
   alternates: { canonical: "/alternativa-a/kommo" },
 };
 
@@ -32,7 +32,7 @@ export default function Page() {
         <KommoReceipt />
         <div className="pen-hero-rest">
           <p className="pen-lead">
-            Kommo cobra por usuario y por seis meses adelantados. allok cuesta US$99 al mes para todo tu equipo, y la
+            Kommo cobra por usuario y por seis meses adelantados. allok cuesta US$99 al mes con hasta 3 personas de tu equipo, y la
             configuración la hago yo, gratis.
           </p>
           <div className="pen-cta-row">
@@ -118,7 +118,7 @@ export default function Page() {
       </section>
 
       <section className="pen-end" aria-labelledby="pen-end-title">
-        <p className="pen-label">Todo tu equipo, un precio</p>
+        <p className="pen-label">Hasta 3 personas, un precio</p>
         <h2 id="pen-end-title" className="pen-h2 is-big">
           Deja de pagar por cada <em>persona.</em>
         </h2>

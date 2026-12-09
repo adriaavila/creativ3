@@ -159,7 +159,7 @@ export function FrameTone() {
 
 const STATE_CLASS = { agent: "is-agent", you: "is-you", team: "is-team" } as const;
 
-/** Una bandeja para todo el equipo: quién contesta cada conversación y en qué etapa va. */
+/** Una bandeja para el equipo (hasta 3 personas): quién contesta cada conversación y en qué etapa va. */
 export function FrameInbox() {
   return (
     <Frame who="Bandeja" note="Tu número de siempre" className="is-inbox">

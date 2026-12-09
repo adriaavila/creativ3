@@ -88,7 +88,7 @@ export const INCLUDED = [
   "Tu número de WhatsApp de siempre",
   "Un agente que contesta con lo que sabe tu negocio",
   "Agenda citas y las confirma",
-  "Una bandeja para todo tu equipo, con la ficha de cada cliente",
+  "Una bandeja para hasta 3 personas, con la ficha de cada cliente",
   "Tus ventas en etapas, de la consulta al cliente",
   "La configuración: la hago yo, gratis",
 ] as const;
@@ -115,7 +115,12 @@ export const KOMMO = {
 } as const;
 
 export const MIN_SEATS = 1;
-export const MAX_SEATS = 30;
+/**
+ * allok incluye hasta 3 personas, contando al dueño (el cupo de Completo en
+ * el CRM). La factura compara el mismo equipo en las dos columnas, así que
+ * no pasa de ahí: con más gente, la columna de allok ya no sería verdad.
+ */
+export const MAX_SEATS = 3;
 
 export type Receipt = { seats: number; monthly: number; upfront: number; replies: number };
 
@@ -165,6 +170,7 @@ export const SWITCH = [
 export const STAY = [
   "Ya lo usas a diario y tu equipo lo domina. Cambiar a mitad de un periodo pagado rara vez compensa.",
   "Eres una sola persona y no necesitas agente de IA: Kommo Básico cuesta menos al mes.",
+  "Son más de tres personas atendiendo el mismo WhatsApp: allok incluye hasta tres.",
   "Quieres armar tus automatizaciones tú mismo, con un editor visual.",
   "Necesitas un CRM para todo, más allá de WhatsApp.",
 ] as const;
@@ -203,7 +209,7 @@ export function paysOffWith(value: number): number {
 export const BILL = [
   { item: "allok", note: "El agente, la bandeja de tu equipo, tus ventas en etapas y la agenda", price: `US$${ALLOK_PRICE} al mes` },
   { item: "La configuración", note: "La hago yo: cargo tu negocio y lo dejo contestando", price: "US$0" },
-  { item: "Cada persona de tu equipo", note: "Todos en la misma bandeja", price: "US$0" },
+  { item: "Hasta 3 personas de tu equipo", note: "En la misma bandeja, contándote a ti", price: "US$0" },
   { item: "Cada respuesta del agente", note: "Contesta las veces que haga falta", price: "US$0" },
   {
     item: "Meta, por WhatsApp",
@@ -221,7 +227,7 @@ export const OTHERS = [
 
 export const COST_FAQS = [
   { q: "¿Hay contrato o pago por adelantado?", a: "No. Pagas mes a mes y cancelas cuando quieras." },
-  { q: "¿Cobran por usuario?", a: "No. Tu equipo entero usa la misma bandeja por el mismo precio." },
+  { q: "¿Cobran por usuario?", a: "No. Hasta 3 personas, contándote a ti, usan la misma bandeja por el mismo precio. ¿Son más? Escríbeme." },
   {
     q: "¿Cobran por mensaje o por respuesta?",
     a: "allok no. Meta le cobra directo a tu negocio algunos mensajes que inicias tú; las respuestas del agente van incluidas.",

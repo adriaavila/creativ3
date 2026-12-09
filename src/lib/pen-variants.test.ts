@@ -10,6 +10,7 @@ import {
   SWITCH,
   TIMELINE,
   VARIANTS,
+  MAX_SEATS,
   kommoReceipt,
   paysOffWith,
   registerFor,
@@ -32,14 +33,20 @@ const ALL = [
 test("Kommo Avanzado: seis meses por adelantado y cerca de 83 respuestas del agente por persona", () => {
   assert.deepEqual(kommoReceipt(1), { seats: 1, monthly: 30, upfront: 180, replies: 83 });
   assert.deepEqual(kommoReceipt(3), { seats: 3, monthly: 90, upfront: 540, replies: 250 });
-  assert.deepEqual(kommoReceipt(10), { seats: 10, monthly: 300, upfront: 1800, replies: 833 });
+});
+
+test("la factura compara el mismo equipo: no pasa de las 3 personas que incluye allok", () => {
+  assert.equal(MAX_SEATS, 3);
+  assert.equal(kommoReceipt(10).seats, 3);
+  assert.match(ALL, /Hasta 3 personas/);
+  assert.doesNotMatch(ALL, /todo tu equipo|equipo entero|todo el equipo/i);
 });
 
 test("la cuenta de Kommo no se rompe con lo que escriba quien visita", () => {
   assert.equal(kommoReceipt(0).seats, 1);
   assert.equal(kommoReceipt(-4).seats, 1);
   assert.equal(kommoReceipt(Number.NaN).seats, 1);
-  assert.equal(kommoReceipt(999).seats, 30);
+  assert.equal(kommoReceipt(999).seats, 3);
   assert.equal(kommoReceipt(2.6).seats, 3);
 });
 

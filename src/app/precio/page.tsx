@@ -13,7 +13,7 @@ const V = "cuanto-cuesta" as const;
 
 export const metadata: Metadata = {
   title: { absolute: "¿Cuánto cuesta un agente de IA para WhatsApp? · allok" },
-  description: `En allok, US$${ALLOK_PRICE} al mes para todo tu equipo. Configuración gratis, sin cobro por usuario ni por respuesta y sin contrato. Haz la cuenta con tu negocio.`,
+  description: `En allok, US$${ALLOK_PRICE} al mes con hasta 3 personas de tu equipo. Configuración gratis, sin cobro por respuesta y sin contrato. Haz la cuenta con tu negocio.`,
   alternates: { canonical: "/precio" },
 };
 
@@ -32,7 +32,7 @@ export default function Page() {
             <span data-pen="underline">US${ALLOK_PRICE} al mes.</span>
           </p>
           <p className="pen-answer-note">
-            Para todo tu equipo. La configuración es gratis y no hay cobro por usuario, por respuesta ni contrato. Los
+            Con hasta 3 personas de tu equipo. La configuración es gratis y no hay cobro por respuesta ni contrato. Los
             primeros 7 días son gratis, sin tarjeta.
           </p>
           <div className="pen-cta-row">

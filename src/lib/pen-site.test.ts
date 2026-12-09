@@ -59,6 +59,11 @@ test("el único precio es el que decidió Adrián, y los cuadros de ejemplo no l
   assert.ok(!/(?<!US)\$\s?\d/.test(ALL), "un monto sin US$ en el texto");
 });
 
+test("el equipo que entra es el del plan: hasta 3 personas, como cuenta el CRM", () => {
+  assert.match(ALL, /hasta 3 personas/i);
+  assert.doesNotMatch(ALL, /todo tu equipo|equipo entero|todo el equipo|equipo de cinco/i);
+});
+
 test("habla de agentes para negocios, no de un solo sector", () => {
   // «Clínicas» aparece solo como enlace a su página de sector, junto a los demás.
   const copy = ALL.replace(/^Clínicas$/m, "");

@@ -181,6 +181,29 @@
 .ak .manos-trazo[data-lazo="cerrando"] :is(.trazo-humana, .trazo-maquina) {transition: transform var(--duration-slow) var(--ease-in-out);}
 .ak .manos-trazo[data-lazo="cerrando"] .trazo-arco {transition: stroke-dashoffset var(--duration-slow) var(--ease-in-out) var(--lazo-arco), opacity var(--duration-instant) linear var(--lazo-arco);}
 .ak .manos-trazo[data-lazo="cerrando"][data-modo="solo"] .trazo-punto {transition: transform var(--duration-base) var(--ease-settle) var(--lazo-punto);}
+.ak .trazo-foto {opacity: 0;}
+.ak .manos[data-foto] .trazo-foto {opacity: 1; transition: opacity var(--duration-slow) var(--ease-out);}
+.ak .manos[data-foto] :is(.trazo-humana, .trazo-maquina) > path {opacity: 0; transition: opacity var(--duration-quick) var(--ease-out);}
+.ak .foto-luz, .ak .trazo-magia {visibility: hidden; mix-blend-mode: screen; mix-blend-mode: plus-lighter;}
+.ak .manos[data-foto] .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) :is(.foto-luz, .trazo-magia) {visibility: visible;}
+.ak .luz-toque, .ak .luz-senal, .ak .magia-halo {opacity: 0;}
+.ak .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .luz-toque {transform: translateX(calc(-1 * var(--cierre))); opacity: 0.6;}
+.ak .manos-trazo[data-lazo="cerrando"] .luz-toque {transition: transform var(--duration-slow) var(--ease-in-out);}
+.ak .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .magia-halo {opacity: 0.5;}
+.ak .manos-trazo .magia-rayo {stroke: #eef3ff; stroke-width: 1.2;}
+.ak .manos-trazo .magia-rayo[data-tipo="halo"] {stroke: var(--accent); stroke-width: 7; stroke-opacity: 0.4;}
+.ak .manos-trazo .magia-rayo[data-tipo="b"] {stroke: #8fa8ff;}
+@media (prefers-reduced-motion: no-preference) {
+.ak .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .luz-toque {animation: manos-luz 2100ms linear both;}
+.ak .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .magia-halo {animation: manos-halo 2100ms linear both;}
+.ak .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .trazo-humana .luz-senal {animation: manos-senal-baja var(--duration-slow) var(--ease-in) both;}
+.ak .manos-trazo:is([data-lazo="cerrando"], [data-lazo="cerrado"]) .trazo-maquina .luz-senal {animation: manos-senal-sube var(--duration-slow) var(--ease-out) 1400ms both;}
+}
+@keyframes manos-luz {0%, 24% { opacity: 0; }33.3% { opacity: 1; }45% { opacity: 0.5; }62% { opacity: 0.9; }100% { opacity: 0.6; } }
+@keyframes manos-halo {0%, 26% { opacity: 0; transform: scale(0.4); }33.3% { opacity: 1; transform: scale(1.15); }45% { opacity: 0.45; transform: scale(1); }62% { opacity: 0.8; transform: scale(1.06); }100% { opacity: 0.5; transform: scale(1); }
+}
+@keyframes manos-senal-baja {from { transform: translateX(-900px); opacity: 0; }15%, 90% { opacity: 1; }to { transform: translateX(60px); opacity: 0; } }
+@keyframes manos-senal-sube {from { transform: translateX(-60px); opacity: 0; }10%, 70% { opacity: 1; }to { transform: translateX(900px); opacity: 0; } }
 html.lienzo-3d .ak .manos .manos-trazo {opacity: 0.35;}
 html.lienzo-3d .ak .manos[data-capa="trazo"] .manos-trazo {opacity: 1; transition: opacity var(--duration-quick) var(--ease-out);}
 html.lienzo-3d .ak .manos[data-sin-webgl] .manos-trazo {opacity: 1; transition: opacity var(--duration-slow) var(--ease-out);}

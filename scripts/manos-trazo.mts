@@ -124,6 +124,33 @@ function puntos(ps: P[]) {
   return d;
 }
 
+// The photographs (public/hero/mano-*.webp, cut from one still: 1 px is 1 unit of the sketch, the index finger
+// as long as the drawn one). x and y put each picture's index fingertip on its group's origin, where the drawn
+// hand has its own, so the picture closes, turns and fits the strip exactly as the sketch does.
+const FOTO = {
+  w: 1280,
+  h: 600,
+  human: { src: "/hero/mano-humana.webp", x: -1181, y: -140 },
+  machine: { src: "/hero/mano-maquina.webp", x: -87, y: -150 },
+} as const;
+
+/** For the light and the arcs: the mark's centre as each hand sees it, and each fingertip once closed. */
+function fotoDe(puntas: { human: P; machine: P }, cierre: number, giro: number, escala: number) {
+  const a = (giro * Math.PI) / 180;
+  const [cos, sin] = [Math.cos(a), Math.sin(a)];
+  const r = (n: number) => +n.toFixed(1);
+  const luz = ([x, y]: P) => [r(-x * cos - y * sin), r(x * sin - y * cos)];
+  const punta = ([x, y]: P, c: number) => [r(x + c * cos), r(y + c * sin)];
+  const [h, m] = [punta(puntas.human, cierre), punta(puntas.machine, -cierre)];
+  // The arcs count on it: closed, the two fingertips face each other across the mark.
+  if (Math.hypot(h[0]! + m[0]!, h[1]! + m[1]!) > 1) throw new Error(`fotoDe: closed fingertips are not mirrored about the mark (${h} / ${m})`);
+  return {
+    luz: { human: luz(puntas.human), machine: luz(puntas.machine) },
+    punta: { human: h, machine: m },
+    anillo: r(24 * escala),
+  };
+}
+
 function cubeta({ nombre, w, h, small }: (typeof CUBETAS)[number]) {
   const m = construirManos(small);
   const e = encuadre(w, h);
@@ -246,6 +273,7 @@ function cubeta({ nombre, w, h, small }: (typeof CUBETAS)[number]) {
     puntas: { human: puntas.human.map(Math.round), machine: puntas.machine.map(Math.round) },
     estira: { human: ajusteHumana.estira, machine: ajusteMaquina.estira },
     escala: +k.toFixed(4),
+    foto: fotoDe(puntas, cierre, (-e.giro * 180) / Math.PI, k),
     humana: trazar(humana),
     maquina: trazar(maquina),
     juntas: trazar(juntas),
@@ -270,10 +298,34 @@ const cubetas = CUBETAS.map(cubeta);
 /** Where a hand's group sits: its fingertip, turned to the pair's axis (no turn on a wide strip). */
 const sitio = (punta: number[], giro: number) => `translate(${punta.join(" ")})${giro ? ` rotate(${giro})` : ""}`;
 
+/** One hand's photograph, and the light that falls only on it (the picture is its own mask). */
+const foto = (c: (typeof cubetas)[number], lado: "human" | "machine") => {
+  const f = FOTO[lado];
+  const mano = lado === "human" ? "humana" : "maquina";
+  return `{fotos && (
+              <g className="foto-mano" data-mano="${mano}">
+                <image className="trazo-foto" data-src="${f.src}" x="${f.x}" y="${f.y}" width="${FOTO.w}" height="${FOTO.h}" />
+                <g className="foto-luz" mask="url(#manos-foto-${mano})">
+                  <circle className="luz-toque" cx="${c.foto.luz[lado][0]}" cy="${c.foto.luz[lado][1]}" r="520" fill="url(#manos-luz-toque)" />
+                  <rect className="luz-senal" x="-170" y="${f.y}" width="340" height="${FOTO.h}" fill="url(#manos-luz-${mano})" />
+                </g>
+              </g>
+            )}`;
+};
+
+const mascara = (lado: "human" | "machine") => {
+  const f = FOTO[lado];
+  const caja = `x="${f.x}" y="${f.y}" width="${FOTO.w}" height="${FOTO.h}"`;
+  return `<mask id="manos-foto-${lado === "human" ? "humana" : "maquina"}" maskUnits="userSpaceOnUse" ${caja} style={{ maskType: "alpha" }}>
+            <image data-src="${f.src}" ${caja} />
+          </mask>`;
+};
+
 const g = (c: (typeof cubetas)[number]) => `      <svg className="trazo-cubeta" data-cubeta="${c.nombre}" viewBox="${c.vb}" preserveAspectRatio="xMidYMid meet" overflow="visible">
         <g transform="${sitio(c.puntas.human, c.giro)}">
           <g className="trazo-humana" style={vars({ "--cierre": "${c.cierre}px", "--estira": ${c.estira.human} })}>
             <path d="${c.humana}" />
+            ${foto(c, "human")}
           </g>
         </g>
         <g transform="${sitio(c.puntas.machine, c.giro)}">
@@ -282,8 +334,15 @@ const g = (c: (typeof cubetas)[number]) => `      <svg className="trazo-cubeta" 
             <path className="trazo-juntas" d="${c.juntas}" />
             <path className="trazo-placas" d="${c.placas}" />
             <path className="trazo-pads" d="${c.pads}" />
+            ${foto(c, "machine")}
           </g>
         </g>
+        {fotos && (
+          <g className="trazo-magia" data-h="${c.foto.punta.human.join(" ")}" data-m="${c.foto.punta.machine.join(" ")}" data-r="${c.foto.anillo}">
+            <circle className="magia-halo" r="${+(c.foto.anillo * 4.2).toFixed(1)}" fill="url(#manos-halo)" />
+            ${["h", "m"].map((l) => ["halo", "a", "b"].map((t) => `<path className="magia-rayo" data-lado="${l}" data-tipo="${t}" />`).join("")).join("\n            ")}
+          </g>
+        )}
         <g className="trazo-lazo" transform="scale(${c.escala})">
           <path className="trazo-arco" pathLength={1} d="M23.909 2.092A24 24 0 1 0 2.092 23.909" />
           <circle className="trazo-punto" cx="16.971" cy="16.971" r="6" />
@@ -299,10 +358,40 @@ import { vars } from "@/components/ak/Brand";
  * (a container query picks it), the hands as groups that slide along the
  * pair's axis to close (--cierre), and the mark (Brand's master) open until
  * the controller or CSS closes it (data-lazo: abierto, cerrando, cerrado).
+ *
+ * With \`fotos\` (the hero) each hand also carries its photograph, without a
+ * source: Manos.tsx loads both and manos-foto.ts moves them; the sketch stays
+ * under them as what shows first and what is left if they never arrive.
  */
-export default function ManosTrazo() {
+export default function ManosTrazo({ fotos = false }: { fotos?: boolean }) {
   return (
     <svg className="manos-trazo" aria-hidden="true" data-lazo="abierto">
+      {fotos && (
+        <defs>
+          ${mascara("human")}
+          ${mascara("machine")}
+          <radialGradient id="manos-luz-toque">
+            <stop offset="0" stopColor="#dfe8ff" />
+            <stop offset="0.3" stopColor="#6f8dff" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#315cff" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="manos-halo">
+            <stop offset="0" stopColor="#dfe8ff" stopOpacity="0.5" />
+            <stop offset="0.35" stopColor="#315cff" stopOpacity="0.22" />
+            <stop offset="1" stopColor="#315cff" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id="manos-luz-humana">
+            <stop offset="0" stopColor="#ffe9d2" stopOpacity="0" />
+            <stop offset="0.6" stopColor="#ffe9d2" stopOpacity="0.3" />
+            <stop offset="1" stopColor="#ffe9d2" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="manos-luz-maquina">
+            <stop offset="0" stopColor="#8fa8ff" stopOpacity="0" />
+            <stop offset="0.4" stopColor="#8fa8ff" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#8fa8ff" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+      )}
 ${cubetas.map(g).join("\n")}
     </svg>
   );

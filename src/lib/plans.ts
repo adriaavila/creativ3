@@ -229,7 +229,7 @@ export const PLANS: Plan[] = [
       "Una bandeja con toda la conversación y la ficha del cliente",
       "Tus ventas en etapas, de la consulta al cliente",
       "Agenda citas y las confirma solo",
-      "Tu equipo entero en la misma bandeja",
+      "Hasta 3 personas de tu equipo en la misma bandeja",
       "Responde todo el día, también dentro de tu horario",
     ],
   },

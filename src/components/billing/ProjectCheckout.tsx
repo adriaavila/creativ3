@@ -36,12 +36,17 @@ export default function ProjectCheckout({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const alertRef = useRef<HTMLParagraphElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   // El aviso sale debajo del botón. A 320x640 el botón termina casi en el
   // borde de la pantalla, así que el aviso se trae a la vista al aparecer,
-  // con 16 px de aire debajo (`scroll-mb-4`).
+  // con 16 px de aire debajo (`scroll-mb-4`). Mientras carga el botón queda
+  // `disabled` y el foco cae al body: se le devuelve, así con teclado se
+  // reintenta sin volver a recorrer la página.
   useEffect(() => {
-    if (error) alertRef.current?.scrollIntoView({ block: "nearest" });
+    if (!error) return;
+    buttonRef.current?.focus({ preventScroll: true });
+    alertRef.current?.scrollIntoView({ block: "nearest" });
   }, [error]);
 
   const startCheckout = async () => {
@@ -107,6 +112,7 @@ export default function ProjectCheckout({
             </div>
             <p className="mt-5 text-sm leading-6 text-[var(--text-secondary)]">{note}</p>
             <button
+              ref={buttonRef}
               type="button"
               onClick={startCheckout}
               disabled={loading}

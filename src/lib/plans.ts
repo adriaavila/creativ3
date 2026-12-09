@@ -96,7 +96,7 @@ export const PLANS: Plan[] = [
       "Todo lo de Esencial",
       "Tus ventas en etapas, de la consulta al cliente",
       "Agenda citas y las confirma solo",
-      "Tu equipo entero en la misma bandeja",
+      "Hasta 3 personas de tu equipo en la misma bandeja",
       "Responde todo el día, no solo en tu horario",
     ],
   },
@@ -220,5 +220,8 @@ export function metaMonthlyCost({
 /** Dólares para pantalla: centavos cuando importan, enteros cuando no. */
 export function usd(n: number): string {
   if (n === 0) return "$0";
-  return n < 10 ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString("es")}`;
+  // es-VE y no "es": "es" deja 1000 sin punto y el resto de la página escribe "1.000".
+  return n < 10
+    ? `$${n.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+    : `$${Math.round(n).toLocaleString("es-VE")}`;
 }

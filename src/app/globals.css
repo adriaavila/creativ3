@@ -997,6 +997,9 @@ html:has(.rig) ::selection { background: var(--hazard); color: var(--paper); }
 .allok .allok-on-ink :focus-visible { outline-color: var(--on-void); }
 .allok .allok-sky :focus-visible { outline-color: var(--on-sky); }
 .allok footer :focus-visible { outline-color: var(--on-void); }
+/* Enlace dentro de una frase: con 3 px de separación el anillo pisa la línea de
+   arriba y la de abajo. */
+.allok :is(p, li) a:focus-visible { outline-offset: 1px; }
 
 /* ─────────────────────────────────────────────────────────────────────────
    allok · superficie de producto

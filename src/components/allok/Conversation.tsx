@@ -15,7 +15,7 @@ export const DEFAULT_THREAD: Turn[] = [
   { from: "them", text: "Hola, ¿tienen cupo para el curso de los sábados?", at: "3:14" },
   {
     from: "us",
-    text: "Sí — quedan 4 cupos en el de 9:00 y 2 en el de 11:30. Son 8 clases, empiezan el 4 de octubre.",
+    text: "Sí, quedan 4 cupos en el de 9:00 y 2 en el de 11:30. Son 8 clases, empiezan el 4 de octubre.",
     at: "3:14",
   },
   { from: "them", text: "El de 9. ¿Cómo hago para reservar?", at: "3:15" },

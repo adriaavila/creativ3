@@ -49,7 +49,7 @@ export default function SiteFooter() {
           </a>
           <a
             href={whatsappUrl()}
-            className="mono inline-flex min-h-11 items-center opacity-70 transition-opacity hover:opacity-100"
+            className="mono mt-1 inline-flex min-h-11 items-center opacity-70 transition-opacity hover:opacity-100"
           >
             WhatsApp ↗
           </a>

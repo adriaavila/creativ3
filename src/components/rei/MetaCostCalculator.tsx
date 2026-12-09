@@ -56,7 +56,7 @@ export default function MetaCostCalculator() {
           {/* Los números caen sobre el resplandor crema del cielo (4,2:1).
               `.allok-sky-panel` los sube a más de 6:1. */}
           <dl className="allok-sky-panel -mx-3 mt-4.5 grid gap-1.5 rounded-[10px] border-t border-[rgba(247,244,239,.26)] px-3 pt-3.5 pb-2.5 text-[13.5px]">
-            <Row k="Respuestas cobrables" v={r.billable.toLocaleString("es")} />
+            <Row k="Respuestas cobrables" v={r.billable.toLocaleString("es-VE")} />
             <Row k="Evitado por anuncios" v={usd(r.avoided)} accent />
           </dl>
         </div>
@@ -97,7 +97,7 @@ function Slider({
       <label htmlFor={id} className="flex justify-between text-sm text-[var(--ink-60)]">
         {label}
         <strong className="font-semibold text-[var(--ink)]">
-          {value.toLocaleString("es")}
+          {value.toLocaleString("es-VE")}
           {suffix}
         </strong>
       </label>

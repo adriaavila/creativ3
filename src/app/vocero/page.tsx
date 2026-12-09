@@ -29,7 +29,7 @@ const NAV = [
 /** Un hilo de ejemplo. Ilustra el producto — no es la conversación de nadie. */
 const THREAD = [
   { from: "them", text: "Hola, ¿tienen el modelo X en talla 42? Lo vi en Instagram" },
-  { from: "us", text: "Sí — quedan 3 pares en la sucursal de Las Mercedes y 1 en Chacao. ¿Te reservo uno?" },
+  { from: "us", text: "Sí, quedan 3 pares en la sucursal de Las Mercedes y 1 en Chacao. ¿Te reservo uno?" },
   { from: "them", text: "El de Chacao. ¿Hasta qué hora abren?" },
   { from: "us", text: "Hasta las 7. Reservado a tu nombre hasta mañana 12:00, con el código 4471. Te aviso si alguien más lo pide." },
 ] as const;
@@ -40,7 +40,7 @@ const WHEN = [
     accent: true,
     items: [
       "Hay que consultar un sistema tuyo para responder: inventario, agenda, ERP, un Google Sheet que nadie quiere tocar.",
-      "El proceso tiene reglas que no son las de nadie más — turnos, rutas, cupos, comisiones.",
+      "El proceso tiene reglas que no son las de nadie más: turnos, rutas, cupos, comisiones.",
       "Necesitas que el agente escriba de vuelta en ese sistema, no sólo que lea.",
       "Varios números, varias sucursales o varias marcas en una misma operación.",
     ],
@@ -68,7 +68,7 @@ const PRICE_DRIVERS = [
   ["Cuántos sistemas hay que tocar", "Uno con API decente no es lo mismo que tres, uno de ellos sin documentar."],
   ["Si el agente escribe o sólo lee", "Reservar, cobrar o agendar exige reglas, permisos y una vuelta atrás cuando algo sale mal."],
   ["Cuántos caminos distintos atiende", "Un agente que sólo cotiza es un proyecto; uno que cotiza, cobra y posventa son tres."],
-  ["Qué pasa cuando no sabe", "Derivar a un humano bien hecho — con contexto y sin repetir— es trabajo, y es lo que decide si la gente vuelve."],
+  ["Qué pasa cuando no sabe", "Derivar a un humano bien hecho, con contexto y sin repetir, es trabajo, y es lo que decide si la gente vuelve."],
 ] as const;
 
 export default function VoceroPage() {
@@ -91,7 +91,7 @@ export default function VoceroPage() {
           <p className="lede mx-auto mt-7 max-w-[600px] text-[var(--on-void-60)]">
             Vocero no es una plantilla con tu logo. Se construye alrededor de
             las reglas que ya tiene tu negocio y habla con los sistemas que ya
-            usas — para que la respuesta que da sea la verdadera.
+            usas, para que la respuesta que da sea la verdadera.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <a href={whatsappUrl(QUOTE_MESSAGE)} className="allok-btn allok-btn-solid">
@@ -124,7 +124,7 @@ export default function VoceroPage() {
             ))}
           </div>
           <p className="mt-4 border-t border-[var(--line)] pt-3.5 text-[13px] leading-relaxed text-[var(--ink-60)]">
-            Stock por sucursal, horario y reserva con vencimiento — tres
+            Stock por sucursal, horario y reserva con vencimiento: tres
             consultas al sistema del cliente dentro de una sola respuesta.
           </p>
         </div>
@@ -196,7 +196,7 @@ export default function VoceroPage() {
             <p className="mt-5 text-[16px] leading-relaxed text-[var(--ink-60)] text-pretty">
               Un Vocero es un proyecto, no una suscripción: el número lo mueve
               lo que hay que construir alrededor. Después de la llamada tienes
-              alcance, plazo y precio cerrado por escrito — sin horas abiertas.
+              alcance, plazo y precio cerrado por escrito, sin horas abiertas.
             </p>
             <p className="mt-5 text-[16px] leading-relaxed text-[var(--ink-60)] text-pretty">
               Los mensajes de WhatsApp siempre los factura Meta a tu empresa, a

@@ -35,7 +35,8 @@ test("todo desde anuncios sale gratis", () => {
 
 test("usd muestra centavos sólo cuando cambian la decisión", () => {
   assert.equal(usd(0), "$0");
-  assert.equal(usd(8.475), "$8.47");
+  assert.equal(usd(8.475), "$8,48");
+  assert.equal(usd(1234.4), "$1.234");
   assert.equal(usd(101.7), "$102");
 });
 

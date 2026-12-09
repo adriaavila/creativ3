@@ -42,7 +42,7 @@ const STEPS = [
   {
     n: "02",
     title: "Cuéntale a qué te dedicas",
-    body: "Qué vendes, a qué hora atiendes y qué no debe contestar. En tus palabras — no hay nada que programar.",
+    body: "Qué vendes, a qué hora atiendes y qué no debe contestar. En tus palabras, sin nada que programar.",
     aside: "Cuatro preguntas",
   },
   {

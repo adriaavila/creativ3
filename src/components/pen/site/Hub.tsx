@@ -1,6 +1,5 @@
 import { MarkSvg } from "@/components/ak/Brand";
 import { HUB, SITE_HUMAN, SITE_REGISTER } from "@/lib/pen-site";
-import Mk from "./Mk";
 
 // Las líneas van del centro al borde de cada nodo, en un lienzo de 400 × 420
 // que cubre la columna del medio y los dos huecos: tres filas a cada lado.
@@ -74,9 +73,9 @@ export default function Hub() {
 export function HubTitle() {
   return (
     <>
-      <Mk m={HUB.title} />{" "}
+      {HUB.title}{" "}
       <em>
-        <Mk m={HUB.titleEm} />
+        {HUB.titleEm}
       </em>
     </>
   );

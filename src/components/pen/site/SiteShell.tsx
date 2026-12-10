@@ -15,7 +15,7 @@ import "@/components/pen/site.css";
  */
 export default function SiteShell({ home = false, children }: { home?: boolean; children: ReactNode }) {
   return (
-    <div className={`pen is-site ${home ? "is-home" : "is-page"} ${penFonts}`} lang="es" data-mk="on">
+    <div className={`pen is-site ${home ? "is-home" : "is-page"} ${penFonts}`} lang="es">
       <PenLine />
       <SiteNav home={home} />
       <main>{children}</main>

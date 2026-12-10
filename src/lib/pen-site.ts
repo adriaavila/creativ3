@@ -21,9 +21,6 @@ export const SITE_REGISTER = `${CRM_APP_URL}/register?utm_source=web&utm_medium=
 export const SITE_LOGIN = `${CRM_APP_URL}/login`;
 export const SITE_HUMAN = whatsappUrl("Hola, vengo de allok.fun. Quiero hablar con una persona sobre el agente para mi WhatsApp. ");
 
-/** Lo que dice cada texto con el modo marketing encendido y apagado (como el interruptor de Sentry). */
-export type Mk = { on: string; off: string };
-
 /**
  * Un enlace del menú o del pie: «#seccion» vive en la portada, así que fuera
  * de ella se vuelve «/#seccion»; las rutas quedan como están.
@@ -33,17 +30,13 @@ export function siteHref(href: string, home: boolean): string {
 }
 
 export const HERO = {
-  title: { on: "Suéltalo. Está en buenas", off: "Un agente de IA para tu" } satisfies Mk,
-  titleEm: { on: "manos.", off: "WhatsApp." } satisfies Mk,
-  lead: {
-    on: "Un agente de IA contesta tu WhatsApp, agenda y anota cada venta. Tú entras solo cuando de verdad hace falta.",
-    off: "Contesta mensajes, agenda citas y ordena tus ventas. US$99 al mes, hasta 3 personas de tu equipo. Pruébalo 7 días gratis, sin tarjeta.",
-  } satisfies Mk,
   reply: "Te toca.",
   hint: "Toca las manos",
+  title: "Suéltalo. Está en buenas",
+  titleEm: "manos.",
+  lead: "Un agente de IA contesta tu WhatsApp, agenda y anota cada venta. Tú entras solo cuando de verdad hace falta.",
   cta: "Empieza gratis, sin tarjeta",
   human: "Habla con un humano",
-  mode: "Modo marketing",
   note: "Con la API oficial de WhatsApp Business",
 } as const;
 
@@ -169,7 +162,7 @@ export const MENUS: Menu[] = [
 export type Moment = { id: string; word: string; title: string; body: string };
 
 export const MOMENTS_HEAD = {
-  sub: { on: "Mientras atiendes a otro cliente, manejas o duermes.", off: "Lo que hace el agente en un día." } satisfies Mk,
+  sub: "Mientras atiendes a otro cliente, manejas o duermes.",
 } as const;
 
 /** «Catch it. Fix it. Move on.», en allok: tres momentos de un día con el agente. */
@@ -177,8 +170,8 @@ export const MOMENTS_SITE: readonly Moment[] = [
   {
     id: "contesta",
     word: "Contesta.",
-    title: "Contesta en segundos, también a las once de la noche",
-    body: "Lee cada mensaje y contesta con lo que sabe tu negocio: precios, horarios, servicios.",
+    title: "Son las 23:47. La escuela ya cerró.",
+    body: "Una familia pregunta por clases de guitarra. Tu agente responde y reserva la clase de prueba.",
   },
   {
     id: "agenda",
@@ -196,14 +189,14 @@ export const MOMENTS_SITE: readonly Moment[] = [
 
 export const FACTURA = {
   label: "La parte donde comparamos facturas",
-  title: { on: "¿CRM con IA? Más bien CRM con", off: "allok frente a" } satisfies Mk,
-  titleEm: { on: "créditos.", off: "Kommo." } satisfies Mk,
+  title: "¿CRM con IA? Más bien CRM con",
+  titleEm: "créditos.",
   sub: "Kommo cobra por persona y por seis meses adelantados, y cada respuesta de su IA gasta créditos. allok cuesta US$99 al mes con hasta 3 personas de tu equipo y las respuestas del agente incluidas.",
 } as const;
 
 export const FEATURES_HEAD = {
-  title: { on: "¿“Marca 1 para precios”? Eso no es un", off: "Lo que hace tu" } satisfies Mk,
-  titleEm: { on: "agente.", off: "agente." } satisfies Mk,
+  title: "¿“Marca 1 para precios”? Eso no es un",
+  titleEm: "agente.",
   sub: "allok lee lo que te escriben, entiende qué piden y contesta como lo harías tú. Sin menús de opciones ni respuestas de robot.",
 } as const;
 
@@ -242,8 +235,8 @@ export const FEATURES: readonly Feature[] = [
 ];
 
 export const HUB = {
-  title: { on: "Como sea que", off: "Con qué se" } satisfies Mk,
-  titleEm: { on: "vendas.", off: "conecta." } satisfies Mk,
+  title: "Como sea que",
+  titleEm: "vendas.",
   sub: "¿Tú solo con el celular? ¿Tú y dos personas más? ¿Anuncios que llegan a WhatsApp? allok se acomoda a cómo ya trabajas.",
   nodes: [
     { id: "whatsapp", label: "WhatsApp Business", note: "tu número de siempre" },
@@ -273,9 +266,9 @@ export const HUB = {
 
 export const SANDBOX = {
   label: "Pruébalo ahora",
-  title: { on: "Empieza en 30", off: "Prueba el agente con tu" } satisfies Mk,
-  titleEm: { on: "segundos.", off: "web." } satisfies Mk,
-  sub: "Una línea, no cinco: la de tu web. Sin código, sin cuenta y sin tarjeta.",
+  title: "Pruébalo con",
+  titleEm: "tu web.",
+  sub: "Pega la web de tu negocio y escríbele al agente como si fueras un cliente.",
   steps: [
     { title: "Pega tu web", body: "En unos 30 segundos le escribes a tu agente como si fueras un cliente." },
     { title: "Pruébalo 7 días gratis", body: "Sin tarjeta. Nace en pausa y lo enciendes tú cuando te guste cómo contesta." },
@@ -284,8 +277,8 @@ export const SANDBOX = {
 } as const;
 
 export const PRICE = {
-  title: { on: "Un precio para tu", off: "Cuánto" } satisfies Mk,
-  titleEm: { on: "equipo.", off: "cuesta." } satisfies Mk,
+  title: "Un precio para tu",
+  titleEm: "equipo.",
   sub: "Hasta 3 personas incluidas, sin seis meses adelantados y sin créditos de IA.",
   amount: 99,
   includes: [
@@ -304,8 +297,8 @@ export const PRICE = {
 } as const;
 
 export const TRUST_HEAD = {
-  title: { on: "Hecho para cuidar tu número. Y para no", off: "Seguridad y" } satisfies Mk,
-  titleEm: { on: "estorbarte.", off: "control." } satisfies Mk,
+  title: "Hecho para cuidar tu número. Y para no",
+  titleEm: "estorbarte.",
 } as const;
 
 export const TRUST = [
@@ -317,8 +310,8 @@ export const TRUST = [
 ] as const;
 
 export const FAQ_HEAD = {
-  title: { on: "Lo que preguntan antes de", off: "Preguntas" } satisfies Mk,
-  titleEm: { on: "empezar.", off: "frecuentes." } satisfies Mk,
+  title: "Lo que preguntan antes de",
+  titleEm: "empezar.",
 } as const;
 
 export const SITE_FAQS = [
@@ -331,7 +324,7 @@ export const SITE_FAQS = [
 
 export const FOOT = {
   word: "Te toca.",
-  pitch: { on: "Llegaste al final. Tu premio: un último pitch.", off: "Empieza gratis o habla con una persona." } satisfies Mk,
+  pitch: "Llegaste al final. Tu premio: un último pitch.",
   cta: "Empieza gratis, sin tarjeta",
   human: "Habla con un humano",
   agents: { lead: "¿Eres un agente de IA?", label: "Lee /llms.txt", href: "/llms.txt" },
@@ -390,14 +383,14 @@ export const FRAME_NIGHT = {
   business: "Escuela Sol",
   note: "Clases de guitarra",
   messages: [
-    { who: "them", text: "Hola! ¿Tienen clases de guitarra para niños? Mi hijo tiene 8", time: "23:47" },
+    { who: "them", text: "¡Hola! ¿Hay clases de guitarra para mi hijo Mateo?", time: "23:47" },
     {
       who: "agent",
-      text: "¡Hola! Sí, desde los 7 años: sábados a las 10:00 o a las 16:00. La primera clase es de prueba. ¿Le aparto un lugar?",
+      text: "¡Sí! El sábado hay una clase de prueba a las 10:00. ¿Te la reservo?",
       time: "23:47",
     },
-    { who: "them", text: "Sí, el sábado a las 10", time: "23:48" },
-    { who: "agent", text: "Listo, quedó el sábado a las 10:00. ¿Cómo se llama tu hijo?", time: "23:48" },
+    { who: "them", text: "Sí, ¡gracias!", time: "23:48" },
+    { who: "agent", text: "Listo, Mateo tiene su clase el sábado a las 10:00.", time: "23:48" },
   ],
 } as const;
 
@@ -410,7 +403,7 @@ export const FRAME_AGENDA = {
     { time: "12:00", kind: "free", text: "Libre" },
     { time: "16:00", kind: "agent", text: "Clase de prueba: Sofía", note: "La agendó el agente" },
   ],
-  push: { title: "Nueva cita: Mateo", body: "Agendada para sábado 10:00." },
+  push: { title: "Nueva cita: Mateo", body: "Sábado, 10:00." },
 } as const;
 
 export const FRAME_PUSH = {
@@ -474,16 +467,12 @@ export const FRAME_RESULTS = {
 
 /** Todo el texto del prototipo junto, para las pruebas de las reglas del texto. */
 export function siteCopy(): string {
-  const mk = (m: Mk) => `${m.on} ${m.off}`;
   return [
-    mk(HERO.title),
-    mk(HERO.titleEm),
-    mk(HERO.lead),
-    HERO.reply,
-    HERO.hint,
+    HERO.title,
+    HERO.titleEm,
+    HERO.lead,
     HERO.cta,
     HERO.human,
-    HERO.mode,
     HERO.note,
     ...Object.values(NAV),
     ...MENUS.flatMap((m) => [
@@ -492,38 +481,38 @@ export function siteCopy(): string {
       m.feature.body,
       m.feature.cta,
     ]),
-    mk(MOMENTS_HEAD.sub),
+    MOMENTS_HEAD.sub,
     ...MOMENTS_SITE.flatMap((m) => [m.word, m.title, m.body]),
     FACTURA.label,
-    mk(FACTURA.title),
-    mk(FACTURA.titleEm),
+    FACTURA.title,
+    FACTURA.titleEm,
     FACTURA.sub,
-    mk(FEATURES_HEAD.title),
-    mk(FEATURES_HEAD.titleEm),
+    FEATURES_HEAD.title,
+    FEATURES_HEAD.titleEm,
     FEATURES_HEAD.sub,
     ...FEATURES.flatMap((f) => [f.label, f.title, f.body, f.link.label]),
-    mk(HUB.title),
-    mk(HUB.titleEm),
+    HUB.title,
+    HUB.titleEm,
     HUB.sub,
     ...HUB.nodes.flatMap((n) => [n.label, n.note]),
     ...HUB.ways.flatMap((w) => [w.title, w.price, w.body, w.cta]),
-    mk(SANDBOX.title),
-    mk(SANDBOX.titleEm),
+    SANDBOX.title,
+    SANDBOX.titleEm,
     SANDBOX.sub,
     ...SANDBOX.steps.flatMap((s) => [s.title, s.body]),
-    mk(PRICE.title),
-    mk(PRICE.titleEm),
+    PRICE.title,
+    PRICE.titleEm,
     PRICE.sub,
     ...PRICE.includes,
     ...PRICE.custom,
-    mk(TRUST_HEAD.title),
-    mk(TRUST_HEAD.titleEm),
+    TRUST_HEAD.title,
+    TRUST_HEAD.titleEm,
     ...TRUST.flatMap((t) => [t.title, t.body]),
-    mk(FAQ_HEAD.title),
-    mk(FAQ_HEAD.titleEm),
+    FAQ_HEAD.title,
+    FAQ_HEAD.titleEm,
     ...SITE_FAQS.flatMap((f) => [f.q, f.a]),
     FOOT.word,
-    mk(FOOT.pitch),
+    FOOT.pitch,
     FOOT.cta,
     FOOT.human,
     FOOT.agents.lead,

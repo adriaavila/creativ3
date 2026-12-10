@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MOMENTS_SITE } from "@/lib/pen-site";
 import { FrameAgenda, FrameNight, FramePush } from "./Frames";
 
@@ -11,7 +11,7 @@ const FRAMES = { contesta: FrameNight, agenda: FrameAgenda, avisa: FramePush } a
  * pestañas, y debajo el momento del día con su cuadro. No avanza solo: cambia
  * cuando quien visita toca una palabra o las flechas.
  */
-export default function Moments({ sub }: { sub?: ReactNode }) {
+export default function Moments() {
   const [current, setCurrent] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const box = useRef<HTMLDivElement>(null);
@@ -67,7 +67,7 @@ export default function Moments({ sub }: { sub?: ReactNode }) {
               role="tab"
               id={`momento-${x.id}`}
               aria-selected={i === current}
-              aria-controls={`momento-${x.id}-panel`}
+              aria-controls="momento-panel"
               tabIndex={i === current ? 0 : -1}
               className="site-word"
               onClick={() => go(i)}
@@ -85,9 +85,8 @@ export default function Moments({ sub }: { sub?: ReactNode }) {
           );
         })}
       </div>
-      {sub ? <p className="site-moments-sub">{sub}</p> : null}
 
-      <div className="site-moment" role="tabpanel" id={`momento-${m.id}-panel`} aria-labelledby={`momento-${m.id}`}>
+      <div className="site-moment" role="tabpanel" id="momento-panel" tabIndex={0} aria-labelledby={`momento-${m.id}`}>
         <div className="site-moment-text">
           <p className="site-moment-n">
             {current + 1} de {MOMENTS_SITE.length}

@@ -1,8 +1,6 @@
 import Manos from "@/components/vitrina/Manos";
 import ManosTrazo from "@/components/vitrina/ManosTrazo";
 import { HERO, SITE_HUMAN, SITE_REGISTER } from "@/lib/pen-site";
-import MarketingMode from "./MarketingMode";
-import Mk from "./Mk";
 import "@/styles/allok/tokens.css";
 import "@/styles/allok/allok.css";
 import "@/styles/allok/site.css";
@@ -25,14 +23,14 @@ export default function HeroHands() {
       <script dangerouslySetInnerHTML={{ __html: LIENZO }} />
       <div className="site-hero-in">
         <h1 id="site-title" className="site-display">
-          <Mk m={HERO.title} />{" "}
+          {HERO.title}{" "}
           <em>
-            <Mk m={HERO.titleEm} />
+            {HERO.titleEm}
           </em>
         </h1>
         <div className="site-hero-row">
           <p className="site-lead">
-            <Mk m={HERO.lead} />
+            {HERO.lead}
           </p>
           <div className="site-hero-ctas">
             <a className="pen-btn is-big site-btn-paper" href={SITE_REGISTER}>
@@ -54,7 +52,6 @@ export default function HeroHands() {
 
       <div className="site-hero-in site-hero-base">
         <p className="site-hero-note">{HERO.note}</p>
-        <MarketingMode label={HERO.mode} />
       </div>
     </section>
   );

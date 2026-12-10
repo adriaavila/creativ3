@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import PenDemo from "@/components/pen/PenDemo";
 import { FEATURE_FRAMES } from "@/components/pen/site/Frames";
+import Moments from "@/components/pen/site/Moments";
 import HeroHands from "@/components/pen/site/HeroHands";
 import Hub, { HubTitle } from "@/components/pen/site/Hub";
-import Mk from "@/components/pen/site/Mk";
-import Moments from "@/components/pen/site/Moments";
 import SiteShell from "@/components/pen/site/SiteShell";
 import KommoReceipt from "@/components/pen/variants/KommoReceipt";
 import {
@@ -14,7 +13,6 @@ import {
   FEATURES_HEAD,
   FOOT,
   HUB,
-  MOMENTS_HEAD,
   PRICE,
   SANDBOX,
   SITE_CAMPAIGN,
@@ -50,51 +48,35 @@ export default function Home() {
     <SiteShell home>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(SITE_FAQS.map((f) => ({ q: f.q, a: f.a })))) }} />
       <HeroHands />
-
-      {/* La franja de Sentry donde presumen clientes; aquí, la factura. */}
-      <section className="pen-section site-bill" id="factura" data-pen-column aria-labelledby="factura-title">
-        <div className="site-bill-text">
-          <p className="pen-label">{FACTURA.label}</p>
-          <h2 id="factura-title" className="pen-h2" data-pen="start">
-            <Mk m={FACTURA.title} />{" "}
-            <em>
-              <Mk m={FACTURA.titleEm} />
-            </em>
-          </h2>
-          <p className="pen-sub">{FACTURA.sub}</p>
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
-          <a className="pen-link" href="/alternativa-a/kommo">
-            La comparación completa
-          </a>
-          <p className="pen-sources is-inline site-bill-sources">
-            Planes que Kommo publica en español, consultados el 8 de diciembre de 2026:{" "}
-            {KOMMO.sources.map((s, i) => (
-              <span key={s.href}>
-                {i > 0 ? " · " : ""}
-                <a href={s.href} target="_blank" rel="noopener noreferrer">
-                  {s.label}
-                </a>
-              </span>
-            ))}
-            .
-          </p>
-        </div>
-        <KommoReceipt />
+      <section className="pen-section site-moments-section" id="momentos" aria-labelledby="momentos-title">
+        <h2 id="momentos-title" className="pen-sr">Un día con tu agente de WhatsApp</h2>
+        <Moments />
       </section>
 
-      <section className="pen-section site-moments-section" id="momentos" aria-labelledby="momentos-title">
-        <h2 id="momentos-title" className="pen-sr">
-          Contesta, agenda y te avisa
-        </h2>
-        <Moments sub={<Mk m={MOMENTS_HEAD.sub} />} />
+      <section className="pen-section pen-turn" id="prueba" data-pen-column aria-labelledby="prueba-title">
+        <header className="pen-head">
+          <h2 id="prueba-title" className="pen-h2">
+            {SANDBOX.title} <em>{SANDBOX.titleEm}</em>
+          </h2>
+          <p className="pen-sub">{SANDBOX.sub}</p>
+        </header>
+        <PenDemo campaign={SITE_CAMPAIGN} registerHref={SITE_REGISTER} />
+        <ol className="site-steps">
+          {SANDBOX.steps.map((s) => (
+            <li key={s.title}>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="pen-section" id="producto" aria-labelledby="producto-title">
         <header className="pen-head">
           <h2 id="producto-title" className="pen-h2">
-            <Mk m={FEATURES_HEAD.title} />{" "}
+            {FEATURES_HEAD.title}{" "}
             <em>
-              <Mk m={FEATURES_HEAD.titleEm} />
+              {FEATURES_HEAD.titleEm}
             </em>
           </h2>
           <p className="pen-sub">{FEATURES_HEAD.sub}</p>
@@ -131,34 +113,12 @@ export default function Home() {
         <Hub />
       </section>
 
-      <section className="pen-section pen-turn" id="prueba" aria-labelledby="prueba-title">
-        <header className="pen-head">
-          <p className="pen-label">{SANDBOX.label}</p>
-          <h2 id="prueba-title" className="pen-h2">
-            <Mk m={SANDBOX.title} />{" "}
-            <em>
-              <Mk m={SANDBOX.titleEm} />
-            </em>
-          </h2>
-          <p className="pen-sub">{SANDBOX.sub}</p>
-        </header>
-        <PenDemo campaign={SITE_CAMPAIGN} registerHref={SITE_REGISTER} />
-        <ol className="site-steps">
-          {SANDBOX.steps.map((s) => (
-            <li key={s.title}>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       <section className="pen-section" id="precio" aria-labelledby="precio-title">
         <header className="pen-head">
           <h2 id="precio-title" className="pen-h2">
-            <Mk m={PRICE.title} />{" "}
+            {PRICE.title}{" "}
             <em>
-              <Mk m={PRICE.titleEm} />
+              {PRICE.titleEm}
             </em>
           </h2>
           <p className="pen-sub">{PRICE.sub}</p>
@@ -205,12 +165,42 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="pen-section site-bill" id="factura" aria-labelledby="factura-title">
+        <div className="site-bill-text">
+          <p className="pen-label">{FACTURA.label}</p>
+          <h2 id="factura-title" className="pen-h2">
+            {FACTURA.title}{" "}
+            <em>
+              {FACTURA.titleEm}
+            </em>
+          </h2>
+          <p className="pen-sub">{FACTURA.sub}</p>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
+          <a className="pen-link" href="/alternativa-a/kommo">
+            La comparación completa
+          </a>
+          <p className="pen-sources is-inline site-bill-sources">
+            Planes que Kommo publica en español, consultados el 8 de diciembre de 2026:{" "}
+            {KOMMO.sources.map((s, i) => (
+              <span key={s.href}>
+                {i > 0 ? " · " : ""}
+                <a href={s.href} target="_blank" rel="noopener noreferrer">
+                  {s.label}
+                </a>
+              </span>
+            ))}
+            .
+          </p>
+        </div>
+        <KommoReceipt />
+      </section>
+
       <section className="pen-section" id="confianza" aria-labelledby="confianza-title">
         <header className="pen-head">
           <h2 id="confianza-title" className="pen-h2">
-            <Mk m={TRUST_HEAD.title} />{" "}
+            {TRUST_HEAD.title}{" "}
             <em>
-              <Mk m={TRUST_HEAD.titleEm} />
+              {TRUST_HEAD.titleEm}
             </em>
           </h2>
         </header>
@@ -227,9 +217,9 @@ export default function Home() {
       <section className="pen-section" id="preguntas" aria-labelledby="preguntas-title">
         <header className="pen-head">
           <h2 id="preguntas-title" className="pen-h2">
-            <Mk m={FAQ_HEAD.title} />{" "}
+            {FAQ_HEAD.title}{" "}
             <em>
-              <Mk m={FAQ_HEAD.titleEm} />
+              {FAQ_HEAD.titleEm}
             </em>
           </h2>
         </header>
@@ -245,7 +235,7 @@ export default function Home() {
 
       <section className="site-end" id="final" aria-labelledby="final-title">
         <p className="site-sticker">
-          <Mk m={FOOT.pitch} />
+          {FOOT.pitch}
         </p>
         <h2 id="final-title" className="site-end-word">
           {FOOT.word}

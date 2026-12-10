@@ -44,6 +44,9 @@ export function FrameNight() {
           </li>
         ))}
       </ol>
+      <p className="site-booked">
+        <span aria-hidden="true">✓</span> {FRAME_AGENDA.push.title} · {FRAME_AGENDA.push.body}
+      </p>
     </Frame>
   );
 }

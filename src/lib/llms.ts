@@ -1,5 +1,5 @@
 import { CRM_APP_URL } from "./crm-app";
-import { FEATURES, MOMENTS_SITE, PRICE, SITE_FAQS, SITE_HUMAN, SITE_REGISTER, TRUST } from "./pen-site";
+import { FEATURES, MOMENTS_SITE, PRICE, SITE_FAQS, SITE_AGENT_CONTACT, SITE_REGISTER, TRUST } from "./pen-site";
 import { SITE_URL } from "./seo";
 import { SEO_PAGES, seoPath } from "./seo-pages";
 
@@ -47,9 +47,10 @@ export function llmsTxt(): string {
     "",
     "## Empezar",
     "",
+    link("Probar el agente con la web de un negocio", "/#prueba", "demo interactiva en el navegador, sin cuenta ni tarjeta"),
     `- [Crear cuenta, 7 días gratis sin tarjeta](${SITE_REGISTER})`,
     `- [Entrar](${CRM_APP_URL}/login)`,
-    `- [Hablar con una persona por WhatsApp](${SITE_HUMAN})`,
+    `- [Hablar con un agente por WhatsApp](${SITE_AGENT_CONTACT})`,
     "",
     "## Páginas",
     "",

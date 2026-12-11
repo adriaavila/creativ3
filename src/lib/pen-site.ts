@@ -19,7 +19,7 @@ import { CRM_APP_URL } from "./crm-app";
 export const SITE_CAMPAIGN = "portada";
 export const SITE_REGISTER = `${CRM_APP_URL}/register?utm_source=web&utm_medium=landing&utm_campaign=${SITE_CAMPAIGN}`;
 export const SITE_LOGIN = `${CRM_APP_URL}/login`;
-export const SITE_HUMAN = whatsappUrl("Hola, vengo de allok.fun. Quiero hablar con una persona sobre el agente para mi WhatsApp. ");
+export const SITE_AGENT_CONTACT = whatsappUrl("Hola, vengo de allok.fun. Quiero probar el agente de WhatsApp para mi negocio.");
 
 /**
  * Un enlace del menú o del pie: «#seccion» vive en la portada, así que fuera
@@ -36,7 +36,7 @@ export const HERO = {
   titleEm: "manos.",
   lead: "Un agente de IA contesta tu WhatsApp, agenda y anota cada venta. Tú entras solo cuando de verdad hace falta.",
   cta: "Empieza gratis, sin tarjeta",
-  human: "Habla con un humano",
+  human: "Habla con un agente",
   note: "Con la API oficial de WhatsApp Business",
 } as const;
 
@@ -44,7 +44,7 @@ export const NAV = {
   price: "Precio",
   priceHref: "/precio",
   login: "Entrar",
-  human: "Habla con un humano",
+  human: "Habla con un agente",
   start: "Empieza gratis",
   menu: "Menú",
   close: "Cerrar",
@@ -259,7 +259,7 @@ export const HUB = {
       title: "A medida",
       price: "Se conversa",
       body: "¿Tu negocio necesita más? El agente, conectado a tu sistema, tus datos y tus procesos. Empieza con un diagnóstico gratis.",
-      cta: "Habla con un humano",
+      cta: "Habla con un agente",
     },
   ],
 } as const;
@@ -326,7 +326,7 @@ export const FOOT = {
   word: "Te toca.",
   pitch: "Llegaste al final. Tu premio: un último pitch.",
   cta: "Empieza gratis, sin tarjeta",
-  human: "Habla con un humano",
+  human: "Habla con un agente",
   agents: { lead: "¿Eres un agente de IA?", label: "Lee /llms.txt", href: "/llms.txt" },
   by: "allok · hecho por Adrián Ávila",
   columns: [

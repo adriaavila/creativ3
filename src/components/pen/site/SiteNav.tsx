@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { WordmarkSvg } from "@/components/ak/Brand";
-import { MENUS, NAV, SITE_HUMAN, SITE_LOGIN, SITE_REGISTER, siteHref, type MenuLink } from "@/lib/pen-site";
+import { MENUS, NAV, SITE_AGENT_CONTACT, SITE_LOGIN, SITE_REGISTER, siteHref, type MenuLink } from "@/lib/pen-site";
 
 /**
  * La barra del sitio, como la de Sentry: tres menús grandes (Producto,
@@ -123,7 +123,7 @@ export default function SiteNav({ home = true }: { home?: boolean }) {
             <a className="site-top-link is-wide" href={SITE_LOGIN}>
               {NAV.login}
             </a>
-            <a className="site-top-link is-wide" href={SITE_HUMAN} target="_blank" rel="noopener noreferrer">
+            <a className="site-top-link is-wide" href={SITE_AGENT_CONTACT} target="_blank" rel="noopener noreferrer">
               {NAV.human}
             </a>
             <a className="site-top-btn" href={SITE_REGISTER}>
@@ -198,7 +198,7 @@ export default function SiteNav({ home = true }: { home?: boolean }) {
           <a className="pen-btn" href={SITE_REGISTER}>
             {NAV.start}
           </a>
-          <a className="pen-link" href={SITE_HUMAN} target="_blank" rel="noopener noreferrer">
+          <a className="pen-link" href={SITE_AGENT_CONTACT} target="_blank" rel="noopener noreferrer">
             {NAV.human}
           </a>
         </div>

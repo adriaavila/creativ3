@@ -1,6 +1,6 @@
 import Manos from "@/components/vitrina/Manos";
 import ManosTrazo from "@/components/vitrina/ManosTrazo";
-import { HERO, SITE_HUMAN, SITE_REGISTER } from "@/lib/pen-site";
+import { HERO, SITE_AGENT_CONTACT, SITE_REGISTER } from "@/lib/pen-site";
 import "@/styles/allok/tokens.css";
 import "@/styles/allok/allok.css";
 import "@/styles/allok/site.css";
@@ -36,7 +36,7 @@ export default function HeroHands() {
             <a className="pen-btn is-big site-btn-paper" href={SITE_REGISTER}>
               {HERO.cta}
             </a>
-            <a className="site-ghost" href={SITE_HUMAN} target="_blank" rel="noopener noreferrer">
+            <a className="site-ghost" href={SITE_AGENT_CONTACT} target="_blank" rel="noopener noreferrer">
               {HERO.human}
             </a>
           </div>

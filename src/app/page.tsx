@@ -17,7 +17,7 @@ import {
   SANDBOX,
   SITE_CAMPAIGN,
   SITE_FAQS,
-  SITE_HUMAN,
+  SITE_AGENT_CONTACT,
   SITE_REGISTER,
   TRUST,
   TRUST_HEAD,
@@ -158,8 +158,8 @@ export default function Home() {
                 <li key={x}>{x}</li>
               ))}
             </ul>
-            <a className="pen-link" href={SITE_HUMAN} target="_blank" rel="noopener noreferrer">
-              Habla con un humano
+            <a className="pen-link" href={SITE_AGENT_CONTACT} target="_blank" rel="noopener noreferrer">
+              Habla con un agente
             </a>
           </article>
         </div>
@@ -244,7 +244,7 @@ export default function Home() {
           <a className="pen-btn is-big" href={SITE_REGISTER} data-pen="loop">
             {FOOT.cta}
           </a>
-          <a className="pen-link" href={SITE_HUMAN} target="_blank" rel="noopener noreferrer">
+          <a className="pen-link" href={SITE_AGENT_CONTACT} target="_blank" rel="noopener noreferrer">
             {FOOT.human}
           </a>
         </div>

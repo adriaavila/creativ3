@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { FEATURES, FOOT, HUB, MENUS, MOMENTS_SITE, NAV, PRICE, SITE_HUMAN, SITE_LOGIN, SITE_REGISTER, siteCopy, siteHref } from "./pen-site";
+import { FEATURES, FOOT, HUB, MENUS, MOMENTS_SITE, NAV, PRICE, SITE_AGENT_CONTACT, SITE_LOGIN, SITE_REGISTER, siteCopy, siteHref } from "./pen-site";
 import { SEO_PAGES, seoPath } from "./seo-pages";
 
 const ALL = siteCopy();
@@ -99,7 +99,7 @@ test("quien se registra desde el sitio llega marcado y quien quiere hablar va a 
   assert.equal(url.pathname, "/register");
   assert.equal(url.searchParams.get("utm_campaign"), "portada");
   assert.equal(new URL(SITE_LOGIN).pathname, "/login");
-  assert.ok(SITE_HUMAN.startsWith("https://wa.me/"));
+  assert.ok(SITE_AGENT_CONTACT.startsWith("https://wa.me/"));
 });
 
 test("los tres momentos y el recorrido del producto están completos", () => {

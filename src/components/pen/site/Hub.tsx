@@ -1,5 +1,5 @@
 import { MarkSvg } from "@/components/ak/Brand";
-import { HUB, SITE_HUMAN, SITE_REGISTER } from "@/lib/pen-site";
+import { HUB, SITE_AGENT_CONTACT, SITE_REGISTER } from "@/lib/pen-site";
 
 // Las líneas van del centro al borde de cada nodo, en un lienzo de 400 × 420
 // que cubre la columna del medio y los dos huecos: tres filas a cada lado.
@@ -55,7 +55,7 @@ export default function Hub() {
             <p className={w.id === "a-medida" ? "site-way-price is-words" : "site-way-price"}>{w.price}</p>
             <p className="site-way-body">{w.body}</p>
             {w.id === "a-medida" ? (
-              <a className="pen-link" href={SITE_HUMAN} target="_blank" rel="noopener noreferrer">
+              <a className="pen-link" href={SITE_AGENT_CONTACT} target="_blank" rel="noopener noreferrer">
                 {w.cta}
               </a>
             ) : (

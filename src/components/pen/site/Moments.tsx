@@ -104,6 +104,11 @@ export default function Moments() {
         </div>
         <div className="site-moment-frame" key={m.id}>
           <Frame />
+          {current < 2 ? (
+            <button type="button" className="site-story-next pen-link" onClick={() => go(current + 1, true)}>
+              {current === 0 ? "Ver la cita en la agenda" : "Ver el aviso a la escuela"} →
+            </button>
+          ) : <a href="#final" className="site-story-next pen-link">Preguntarle a allok →</a>}
         </div>
       </div>
     </div>

@@ -39,7 +39,6 @@ const SECTIONS = new Set([
   ...FEATURES.map((f) => f.id),
   "conecta",
   ...HUB.ways.map((w) => w.id),
-  "prueba",
   "precio",
   "confianza",
   "preguntas",

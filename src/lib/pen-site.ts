@@ -85,15 +85,14 @@ export const MENUS: Menu[] = [
           { label: "WhatsApp Business", note: "La API oficial de Meta", href: "#conecta" },
           { label: "Google Calendar", note: "Ve tus eventos y no se cruza", href: "#conecta" },
           { label: "Anuncios de Meta", note: "De qué anuncio llegó cada chat", href: "#conecta" },
-          { label: "Pruébalo con tu web", note: "Tu agente en unos 30 segundos", href: "#prueba" },
         ],
       },
     ],
     feature: {
-      title: "Conoce a tu agente antes de pagar",
-      body: "Pega la web de tu negocio y en unos 30 segundos le escribes como si fueras un cliente.",
-      href: "#prueba",
-      cta: "Pruébalo con tu web",
+      title: "Una noche en Escuela Sol",
+      body: "Sigue el mensaje de una familia desde el primer «hola» hasta una clase de guitarra reservada.",
+      href: "#momentos",
+      cta: "Ver la historia",
     },
   },
   {
@@ -171,19 +170,19 @@ export const MOMENTS_SITE: readonly Moment[] = [
     id: "contesta",
     word: "Contesta.",
     title: "Son las 23:47. La escuela ya cerró.",
-    body: "Una familia pregunta por clases de guitarra. Tu agente responde y reserva la clase de prueba.",
+    body: "La mamá de Mateo escribe por WhatsApp. Quiere saber si su hijo puede probar la guitarra.",
   },
   {
     id: "agenda",
     word: "Agenda.",
-    title: "Agenda sin que muevas un dedo",
-    body: "Ofrece solo horarios libres, anota la cita y la confirma. Mira tu Google Calendar para no cruzarse con lo tuyo.",
+    title: "A las 23:48, Mateo ya tiene clase.",
+    body: "El sábado a las diez había un hueco. El agente lo reservó y le confirmó la hora a su mamá.",
   },
   {
     id: "avisa",
     word: "Te avisa.",
-    title: "Te escribe solo cuando te necesita",
-    body: "Si una conversación pide a una persona, te llega al celular. A las 19:00, el resumen del día.",
+    title: "A la mañana siguiente, te toca a ti.",
+    body: "Por la mañana, abres WhatsApp. Mateo ya tiene su lugar. Su mamá solo necesita saber si tiene que llevar una guitarra.",
   },
 ];
 
@@ -195,9 +194,9 @@ export const FACTURA = {
 } as const;
 
 export const FEATURES_HEAD = {
-  title: "¿“Marca 1 para precios”? Eso no es un",
-  titleEm: "agente.",
-  sub: "allok lee lo que te escriben, entiende qué piden y contesta como lo harías tú. Sin menús de opciones ni respuestas de robot.",
+  title: "¿Cómo supo qué",
+  titleEm: "contestar?",
+  sub: "La escuela le enseñó sus horarios y sus clases. Tú le enseñas tus servicios, tus precios y cuándo pasarte una conversación.",
 } as const;
 
 export type Feature = { id: string; label: string; title: string; body: string; link: { label: string; href: string } };
@@ -216,7 +215,7 @@ export const FEATURES: readonly Feature[] = [
     label: "Aprende de tus chats",
     title: "Habla como tú, porque leyó cómo hablas.",
     body: "Subes chats exportados de WhatsApp y aprende tus precios, tus respuestas y tu tono. Los nombres, teléfonos y correos nunca salen de tu navegador.",
-    link: { label: "Así aprende", href: "#prueba" },
+    link: { label: "Conoce al agente", href: "/agente-whatsapp" },
   },
   {
     id: "bandeja",
@@ -261,18 +260,6 @@ export const HUB = {
       body: "¿Tu negocio necesita más? El agente, conectado a tu sistema, tus datos y tus procesos. Empieza con un diagnóstico gratis.",
       cta: "Habla con un agente",
     },
-  ],
-} as const;
-
-export const SANDBOX = {
-  label: "Pruébalo ahora",
-  title: "Pruébalo con",
-  titleEm: "tu web.",
-  sub: "Pega la web de tu negocio y escríbele al agente como si fueras un cliente.",
-  steps: [
-    { title: "Pega tu web", body: "En unos 30 segundos le escribes a tu agente como si fueras un cliente." },
-    { title: "Pruébalo 7 días gratis", body: "Sin tarjeta. Nace en pausa y lo enciendes tú cuando te guste cómo contesta." },
-    { title: "Conecta tu número", body: "La configuración es gratis y la hace una persona contigo. Tu número de siempre." },
   ],
 } as const;
 
@@ -324,7 +311,6 @@ export const SITE_FAQS = [
 
 export const FOOT = {
   word: "Te toca.",
-  pitch: "Llegaste al final. Tu premio: un último pitch.",
   cta: "Empieza gratis, sin tarjeta",
   human: "Habla con un agente",
   agents: { lead: "¿Eres un agente de IA?", label: "Lee /llms.txt", href: "/llms.txt" },
@@ -336,7 +322,7 @@ export const FOOT = {
         { label: "El agente de IA", href: "#agente" },
         { label: "La bandeja", href: "#bandeja" },
         { label: "Resultados", href: "#resultados" },
-        { label: "Pruébalo con tu web", href: "#prueba" },
+        { label: "Pregúntale a allok", href: "#final" },
         { label: "Precio", href: "/precio" },
       ],
     },
@@ -407,18 +393,13 @@ export const FRAME_AGENDA = {
 } as const;
 
 export const FRAME_PUSH = {
-  time: "19:00",
-  date: "jueves",
+  time: "08:05",
+  date: "viernes",
   items: [
     {
       when: "ahora",
-      title: "Hoy te escribieron 9 clientes",
-      body: "Tu agente contestó 23 mensajes y agendó 3 citas. 1 conversación te espera.",
-    },
-    {
-      when: "hace 2 h",
-      title: "Carlos necesita una respuesta tuya",
-      body: "El agente no supo contestar: «¿Me hacen factura a nombre de mi empresa?»",
+      title: "La mamá de Mateo te pregunta",
+      body: "«¿La escuela le presta una guitarra? Todavía no tenemos una en casa».",
     },
   ],
 } as const;
@@ -496,10 +477,6 @@ export function siteCopy(): string {
     HUB.sub,
     ...HUB.nodes.flatMap((n) => [n.label, n.note]),
     ...HUB.ways.flatMap((w) => [w.title, w.price, w.body, w.cta]),
-    SANDBOX.title,
-    SANDBOX.titleEm,
-    SANDBOX.sub,
-    ...SANDBOX.steps.flatMap((s) => [s.title, s.body]),
     PRICE.title,
     PRICE.titleEm,
     PRICE.sub,
@@ -512,7 +489,6 @@ export function siteCopy(): string {
     FAQ_HEAD.titleEm,
     ...SITE_FAQS.flatMap((f) => [f.q, f.a]),
     FOOT.word,
-    FOOT.pitch,
     FOOT.cta,
     FOOT.human,
     FOOT.agents.lead,

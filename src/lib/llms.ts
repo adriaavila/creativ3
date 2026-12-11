@@ -47,7 +47,7 @@ export function llmsTxt(): string {
     "",
     "## Empezar",
     "",
-    link("Probar el agente con la web de un negocio", "/#prueba", "demo interactiva en el navegador, sin cuenta ni tarjeta"),
+    link("Probar el agente con la web de un negocio", "/alternativa-a/kommo#cambiate", "demo interactiva en el navegador, sin cuenta ni tarjeta"),
     `- [Crear cuenta, 7 días gratis sin tarjeta](${SITE_REGISTER})`,
     `- [Entrar](${CRM_APP_URL}/login)`,
     `- [Hablar con un agente por WhatsApp](${SITE_AGENT_CONTACT})`,

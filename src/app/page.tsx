@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import PenDemo from "@/components/pen/PenDemo";
 import { FEATURE_FRAMES } from "@/components/pen/site/Frames";
 import Moments from "@/components/pen/site/Moments";
+import ClosingQuestion from "@/components/pen/site/ClosingQuestion";
 import HeroHands from "@/components/pen/site/HeroHands";
 import Hub, { HubTitle } from "@/components/pen/site/Hub";
 import SiteShell from "@/components/pen/site/SiteShell";
@@ -14,8 +14,6 @@ import {
   FOOT,
   HUB,
   PRICE,
-  SANDBOX,
-  SITE_CAMPAIGN,
   SITE_FAQS,
   SITE_AGENT_CONTACT,
   SITE_REGISTER,
@@ -48,27 +46,9 @@ export default function Home() {
     <SiteShell home>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(SITE_FAQS.map((f) => ({ q: f.q, a: f.a })))) }} />
       <HeroHands />
-      <section className="pen-section site-moments-section" id="momentos" aria-labelledby="momentos-title">
+      <section className="pen-section site-moments-section" id="momentos" data-pen-column aria-labelledby="momentos-title">
         <h2 id="momentos-title" className="pen-sr">Un día con tu agente de WhatsApp</h2>
         <Moments />
-      </section>
-
-      <section className="pen-section pen-turn" id="prueba" data-pen-column aria-labelledby="prueba-title">
-        <header className="pen-head">
-          <h2 id="prueba-title" className="pen-h2">
-            {SANDBOX.title} <em>{SANDBOX.titleEm}</em>
-          </h2>
-          <p className="pen-sub">{SANDBOX.sub}</p>
-        </header>
-        <PenDemo campaign={SITE_CAMPAIGN} registerHref={SITE_REGISTER} />
-        <ol className="site-steps">
-          {SANDBOX.steps.map((s) => (
-            <li key={s.title}>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section className="pen-section" id="producto" aria-labelledby="producto-title">
@@ -111,6 +91,25 @@ export default function Home() {
           <p className="pen-sub">{HUB.sub}</p>
         </header>
         <Hub />
+      </section>
+
+      <section className="pen-section" id="confianza" aria-labelledby="confianza-title">
+        <header className="pen-head">
+          <h2 id="confianza-title" className="pen-h2">
+            {TRUST_HEAD.title}{" "}
+            <em>
+              {TRUST_HEAD.titleEm}
+            </em>
+          </h2>
+        </header>
+        <ul className="site-trust">
+          {TRUST.map((t) => (
+            <li key={t.title}>
+              <h3>{t.title}</h3>
+              <p>{t.body}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="pen-section" id="precio" aria-labelledby="precio-title">
@@ -195,25 +194,6 @@ export default function Home() {
         <KommoReceipt />
       </section>
 
-      <section className="pen-section" id="confianza" aria-labelledby="confianza-title">
-        <header className="pen-head">
-          <h2 id="confianza-title" className="pen-h2">
-            {TRUST_HEAD.title}{" "}
-            <em>
-              {TRUST_HEAD.titleEm}
-            </em>
-          </h2>
-        </header>
-        <ul className="site-trust">
-          {TRUST.map((t) => (
-            <li key={t.title}>
-              <h3>{t.title}</h3>
-              <p>{t.body}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="pen-section" id="preguntas" aria-labelledby="preguntas-title">
         <header className="pen-head">
           <h2 id="preguntas-title" className="pen-h2">
@@ -234,12 +214,10 @@ export default function Home() {
       </section>
 
       <section className="site-end" id="final" aria-labelledby="final-title">
-        <p className="site-sticker">
-          {FOOT.pitch}
-        </p>
         <h2 id="final-title" className="site-end-word">
           {FOOT.word}
         </h2>
+        <ClosingQuestion />
         <div className="site-end-ctas">
           <a className="pen-btn is-big" href={SITE_REGISTER} data-pen="loop">
             {FOOT.cta}

@@ -95,6 +95,10 @@ export function FramePush() {
             </li>
           ))}
         </ul>
+        <details className="site-owner-reply">
+          <summary>Leer la respuesta de la escuela</summary>
+          <p>«¡Claro! Le guardo una guitarra a Mateo. Nos vemos el sábado a las diez».</p>
+        </details>
       </div>
     </Frame>
   );

@@ -1,7 +1,9 @@
+import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import { demoSlugBase, uniqueSlug } from "@/lib/demo-agent";
+import { allokDemoProfile, isAllokWebsite, publicDemoSlug } from "@/lib/demo-public";
+import { nameFromWebsite } from "@/lib/pen-product";
 import { buildProfile } from "@/lib/demo-builder";
-import { countDemosSince, demoSlugOwners, findDemoByWebsite, insertDemoAgent } from "@/lib/demo-db";
+import { countDemosSince, findDemoByWebsite, insertDemoAgent } from "@/lib/demo-db";
 import { isDemoLlmConfigured } from "@/lib/demo-llm";
 import { normalizeUrl } from "@/lib/demo-profile-build";
 import { clientIp, createWindowLimiter } from "@/lib/demo-rate-limit";
@@ -35,18 +37,28 @@ function fail(status: number, code: string, message: string) {
 export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return fail(400, "invalid", "Escribe el nombre de tu negocio y tu web.");
-  const website = normalizeUrl(parsed.data.website);
+  let website = normalizeUrl(parsed.data.website);
   if (!website) return fail(422, "bad_url", "Esa dirección no parece una web. Prueba con algo como minegocio.com.");
   const walled = walledSite(new URL(website));
   if (walled) {
     return fail(422, "walled_site", `${walled} no deja leer perfiles desde afuera. Pega la web de tu negocio, o crea tu cuenta y pega el texto de tu perfil en «Llénalo por mí».`);
   }
 
-  const existing = await findDemoByWebsite(website).catch((err) => {
+  const official = isAllokWebsite(website);
+  if (official) website = "https://allok.fun/";
+  const { name, city } = parsed.data;
+  const shareable = official || (name === nameFromWebsite(new URL(website).hostname) && !city);
+  const slug = shareable ? publicDemoSlug(website) : `demo-${randomUUID()}`;
+  const existing = shareable && await findDemoByWebsite(website).catch((err) => {
     console.error("[demo/crear] findDemoByWebsite failed", err);
     return null;
   });
   if (existing) return Response.json({ slug: existing.slug, reused: true });
+
+  if (official) {
+    await insertDemoAgent({ slug, businessName: "allok", sector: "", city: "", country: "", website, profile: allokDemoProfile() });
+    return Response.json({ slug, reused: false });
+  }
 
   if (!isDemoLlmConfigured()) return fail(503, "unavailable", "Las demos no están disponibles en este momento. Puedes crear tu cuenta y probar a tu agente ahí.");
   if (!perDay.take(clientIp(request.headers))) return fail(429, "rate_limited", "Ya armaste varias demos hoy. Crea tu cuenta y sigue probando a tu agente ahí.");
@@ -63,7 +75,6 @@ export async function POST(request: Request) {
     return fail(429, "site_busy", "Hoy armamos muchas demos. Crea tu cuenta y prueba a tu agente ahí, es igual de rápido.");
   }
 
-  const { name, city } = parsed.data;
   const built = await buildProfile({ name, website, city, sector: "", country: "" }, { extraPages: 2, timeoutMs: 35_000 });
   if (!built.ok) {
     if (built.reason === "unreadable") return fail(422, "unreadable", "No pudimos abrir esa web. Revisa la dirección o crea tu cuenta y pega tu información en «Llénalo por mí».");
@@ -71,8 +82,6 @@ export async function POST(request: Request) {
     return fail(503, "model", "No pudimos armar la demo ahora. Prueba de nuevo en un momento.");
   }
 
-  const owners = await demoSlugOwners();
-  const slug = uniqueSlug(demoSlugBase(name, city), website, owners);
   await insertDemoAgent({ slug, businessName: name, sector: "", city, country: "", website, profile: built.profile });
   return Response.json({ slug, reused: false });
 }

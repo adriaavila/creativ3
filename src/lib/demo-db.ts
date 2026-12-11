@@ -1,3 +1,4 @@
+import { allokDemoProfile, isAllokWebsite, publicDemoSlug } from "./demo-public";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
@@ -51,14 +52,15 @@ export async function ensureDemoAgentTable(): Promise<void> {
 function mapRow(row: Record<string, unknown>): DemoAgent | null {
   const profile = demoProfileSchema.safeParse(row.profile ?? {});
   if (!profile.success) return null;
+  const official = row.slug === "allok-agente-whatsapp" && row.website && isAllokWebsite(String(row.website));
   return {
     slug: String(row.slug),
-    businessName: String(row.business_name),
+    businessName: official ? "allok" : String(row.business_name),
     sector: String(row.sector ?? ""),
     city: String(row.city ?? ""),
     country: String(row.country ?? ""),
     website: row.website ? String(row.website) : null,
-    profile: profile.data,
+    profile: official ? allokDemoProfile() : profile.data,
     createdAt: new Date(String(row.created_at ?? Date.now())).toISOString(),
     chatCount: Number(row.chat_count ?? 0),
     lastChatAt: row.last_chat_at ? new Date(String(row.last_chat_at)).toISOString() : null,
@@ -115,6 +117,7 @@ export async function upsertDemoAgent(input: {
   country: string;
   website: string | null;
   profile: DemoProfile;
+  publicWebsiteDemo?: true;
 }): Promise<void> {
   const sql = getSql();
   if (!sql) throw new Error("DATABASE_URL is required to write demos.");
@@ -122,7 +125,7 @@ export async function upsertDemoAgent(input: {
   await sql`
     INSERT INTO demo_agent (slug, business_name, sector, city, country, website, profile)
     VALUES (${input.slug}, ${input.businessName}, ${input.sector}, ${input.city}, ${input.country},
-      ${input.website}, ${JSON.stringify(input.profile)}::jsonb)
+      ${input.website}, ${JSON.stringify(input.publicWebsiteDemo ? { ...input.profile, origin: "public-website" } : input.profile)}::jsonb)
     ON CONFLICT (slug) DO UPDATE SET
       business_name = EXCLUDED.business_name,
       sector = EXCLUDED.sector,
@@ -190,16 +193,15 @@ export async function recordSignupClick(slug: string): Promise<void> {
 const devStore = globalThis as typeof globalThis & { __allokDevDemos?: Map<string, Record<string, unknown>> };
 const devCreated = (devStore.__allokDevDemos ??= new Map<string, Record<string, unknown>>());
 
-/** La demo que ya existe para esa web (la de la prospección o una armada antes), o `null`. */
+/** Solo la demo pública canónica creada para esa web, o `null`. */
 export async function findDemoByWebsite(website: string): Promise<{ slug: string } | null> {
   if (fromDevFixture()) {
-    const all = [...devCreated.values(), ...(await readFixture())];
-    const row = all.find((r) => r.website === website);
+    const row = devCreated.get(publicDemoSlug(website));
     return row ? { slug: String(row.slug) } : null;
   }
   const sql = getSql();
   if (!sql) return null;
-  const rows = await sql`SELECT slug FROM demo_agent WHERE website = ${website} ORDER BY created_at DESC LIMIT 1`;
+  const rows = await sql`SELECT slug FROM demo_agent WHERE website = ${website} AND slug = ${publicDemoSlug(website)} AND profile->>'origin' = 'public-website' LIMIT 1`;
   return rows[0] ? { slug: String(rows[0].slug) } : null;
 }
 
@@ -235,7 +237,7 @@ export async function insertDemoAgent(input: {
     });
     return;
   }
-  await upsertDemoAgent(input);
+  await upsertDemoAgent({ ...input, publicWebsiteDemo: true });
 }
 
 /** Slug → web, también en `next dev` sin base. */

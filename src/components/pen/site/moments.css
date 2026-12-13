@@ -1,0 +1,129 @@
+.pen .site-moments-section {
+  padding-top: clamp(26px, 5vw, 80px);
+  scroll-margin-top: var(--site-bar);
+}
+.mateo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+.mateo-intro .pen-label,
+.mateo-controls,
+.mateo-header,
+.mateo-choices,
+.mateo-dots,
+.mateo-controls button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mateo-intro .pen-label::before,
+.mateo-dots i {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pen-blue);
+}
+.mateo-intro h2 {
+  margin-top: 12px;
+  font-size: clamp(37px, 10.6vw, 62px);
+  font-weight: 350;
+  letter-spacing: -.062em;
+  line-height: 1.02;
+  outline: none;
+}
+.mateo-intro em {
+  font-size: 1.07em;
+  letter-spacing: -.026em;
+}
+.mateo-art {
+  display: block;
+  width: 100%;
+  max-height: 140px;
+  margin: 6px auto 0;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mateo-header, .mateo-controls { justify-content: space-between; }
+.mateo-header {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--pen-ink-15);
+}
+.mateo-header strong, .mateo-booking strong { font-weight: 550; letter-spacing: -.025em; }
+.mateo-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  font-size: clamp(15px, 1.32vw, 18px);
+  letter-spacing: -.015em;
+}
+.mateo-stage .site-bubble { padding: 12px 15px; max-width: 91%; }
+.mateo-stage .is-agent .site-bubble-who { color: #193ecc; }
+.mateo-stage .mateo-hint {
+  margin-top: 6px;
+  color: var(--pen-ink-60);
+  font-size: 14px;
+}
+.mateo-choices button, .mateo-stage .pen-btn { min-height: 48px; cursor: pointer; }
+.mateo-choices button {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 40px;
+  border: 1px solid var(--pen-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.mateo-choices button:is(:hover,:focus-visible) { background: var(--pen-ink); color: white; }
+.mateo-stage .pen-btn { align-self: start; padding-inline: 18px; }
+.mateo-stage .pen-link { margin-top: 6px; }
+.mateo-controls { min-height: 56px; border-top: 1px solid var(--pen-ink-15); }
+.mateo-controls button { min-height: 44px; cursor: pointer; font-size: 14px; }
+.mateo-dots i[data-active=false] { background: var(--pen-ink-15); }
+.mateo-calendar { list-style: none; margin: 0; padding: 0; }
+.mateo-calendar li {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  align-items: center;
+  gap: 10px;
+  color: var(--pen-ink-60);
+  border-bottom: 1px solid var(--pen-ink-15);
+  padding-block: 14px;
+  font-size: 14px;
+}
+.mateo-calendar time { font-family: var(--pen-mono); }
+.mateo-booking {
+  color: var(--pen-ink);
+  border-left: 3px solid var(--pen-blue);
+  background: var(--pen-blue-soft);
+  padding: 12px;
+}
+.mateo-booking strong { display: block; font-size: 18px; }
+.mateo-stage .mateo-chord { margin: 10px 0; font-size: clamp(23px, 2.5vw, 34px); letter-spacing: -.04em; }
+@media (min-width: 800px) {
+  .mateo { grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr); gap: 44px 6%; align-items: center; }
+  .mateo-intro h2 { margin-top: 22px; font-size: clamp(48px, 6.25vw, 86px); }
+  .mateo-art { max-height: none; margin-top: 16px; }
+  .mateo-stage { gap: 16px; }
+  .mateo-controls { grid-column: 1 / -1; }
+  .mateo-choices button { flex: none; padding-inline: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mateo-stage > * { animation: mateo-arrive .3s ease-out backwards; }
+  .mateo-stage > :nth-child(2) { animation-delay: .06s; }
+  .mateo-stage > :nth-child(3) { animation-delay: .14s; }
+  .mateo-booking { animation: mateo-arrive .4s ease-out .16s backwards; }
+  .mateo-choices button { transition: background-color .18s, color .18s; }
+  @supports (animation-timeline: view()) {
+    .mateo-score path {
+      stroke-dasharray: 620;
+      animation: mateo-ink linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes mateo-arrive { from { opacity: 0; transform: translateY(6px); } }
+@keyframes mateo-ink { from { stroke-dashoffset: 620; } to { stroke-dashoffset: 0; } }

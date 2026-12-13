@@ -176,7 +176,7 @@ export const MOMENTS_SITE: readonly Moment[] = [
     id: "agenda",
     word: "Agenda.",
     title: "A las 23:48, Mateo ya tiene clase.",
-    body: "El sábado a las diez había un hueco. El agente lo reservó y le confirmó la hora a su mamá.",
+    body: "El agente ofrece dos horarios libres. Su mamá elige uno y recibe la confirmación.",
   },
   {
     id: "avisa",
@@ -363,47 +363,6 @@ export const FOOT = {
  */
 export const FRAME_TAG = "Ejemplo";
 
-export type Bubble = { who: "them" | "agent"; text: string; time: string };
-
-export const FRAME_NIGHT = {
-  business: "Escuela Sol",
-  note: "Clases de guitarra",
-  messages: [
-    { who: "them", text: "¡Hola! ¿Hay clases de guitarra para mi hijo Mateo?", time: "23:47" },
-    {
-      who: "agent",
-      text: "¡Sí! El sábado hay una clase de prueba a las 10:00. ¿Te la reservo?",
-      time: "23:47",
-    },
-    { who: "them", text: "Sí, ¡gracias!", time: "23:48" },
-    { who: "agent", text: "Listo, Mateo tiene su clase el sábado a las 10:00.", time: "23:48" },
-  ],
-} as const;
-
-export const FRAME_AGENDA = {
-  day: "Sábado",
-  slots: [
-    { time: "09:00", kind: "free", text: "Libre" },
-    { time: "10:00", kind: "agent", text: "Clase de prueba: Mateo", note: "La agendó el agente" },
-    { time: "11:00", kind: "calendar", text: "Ocupado", note: "Tu Google Calendar" },
-    { time: "12:00", kind: "free", text: "Libre" },
-    { time: "16:00", kind: "agent", text: "Clase de prueba: Sofía", note: "La agendó el agente" },
-  ],
-  push: { title: "Nueva cita: Mateo", body: "Sábado, 10:00." },
-} as const;
-
-export const FRAME_PUSH = {
-  time: "08:05",
-  date: "viernes",
-  items: [
-    {
-      when: "ahora",
-      title: "La mamá de Mateo te pregunta",
-      body: "«¿La escuela le presta una guitarra? Todavía no tenemos una en casa».",
-    },
-  ],
-} as const;
-
 export const FRAME_VOICE = {
   business: "Inmobiliaria Norte",
   note: "Rentas",
@@ -495,13 +454,6 @@ export function siteCopy(): string {
     FOOT.agents.label,
     ...FOOT.columns.flatMap((c) => [c.title, ...c.links.map((l) => l.label)]),
     FRAME_TAG,
-    FRAME_NIGHT.business,
-    FRAME_NIGHT.note,
-    ...FRAME_NIGHT.messages.map((m) => m.text),
-    ...FRAME_AGENDA.slots.flatMap((s) => [s.text, "note" in s ? s.note : ""]),
-    FRAME_AGENDA.push.title,
-    FRAME_AGENDA.push.body,
-    ...FRAME_PUSH.items.flatMap((i) => [i.title, i.body]),
     ...Object.values(FRAME_VOICE).flatMap((v) => (typeof v === "string" ? [v] : Object.values(v))),
     FRAME_TONE.file,
     FRAME_TONE.reading,

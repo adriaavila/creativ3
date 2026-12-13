@@ -1,9 +1,6 @@
 import type { ReactNode } from "react";
 import {
-  FRAME_AGENDA,
   FRAME_INBOX,
-  FRAME_NIGHT,
-  FRAME_PUSH,
   FRAME_RESULTS,
   FRAME_TAG,
   FRAME_TONE,
@@ -28,79 +25,6 @@ function Frame({ who, note, className, children }: { who: string; note?: string;
       </figcaption>
       <div className="site-frame-body">{children}</div>
     </figure>
-  );
-}
-
-/** 23:47 en una escuela de música: pregunta, respuesta y clase de prueba agendada. */
-export function FrameNight() {
-  return (
-    <Frame who={FRAME_NIGHT.business} note={FRAME_NIGHT.note} className="is-chat">
-      <ol className="site-chat">
-        {FRAME_NIGHT.messages.map((m) => (
-          <li key={m.text} className={m.who === "agent" ? "site-bubble is-agent" : "site-bubble"}>
-            {m.who === "agent" ? <span className="site-bubble-who">Agente</span> : null}
-            <span>{m.text}</span>
-            <time>{m.time}</time>
-          </li>
-        ))}
-      </ol>
-      <p className="site-booked">
-        <span aria-hidden="true">✓</span> {FRAME_AGENDA.push.title} · {FRAME_AGENDA.push.body}
-      </p>
-    </Frame>
-  );
-}
-
-/** El sábado: huecos libres, lo que agendó el agente y lo que ya tenías en tu Google Calendar. */
-export function FrameAgenda() {
-  return (
-    <Frame who="Tu agenda" note={FRAME_AGENDA.day} className="is-agenda">
-      <ol className="site-day">
-        {FRAME_AGENDA.slots.map((s) => (
-          <li key={s.time} className={`site-slot is-${s.kind}`}>
-            <time>{s.time}</time>
-            <span className="site-slot-box">
-              <span>{s.text}</span>
-              {"note" in s ? <span className="site-slot-note">{s.note}</span> : null}
-            </span>
-          </li>
-        ))}
-      </ol>
-      <div className="site-push is-float" role="presentation">
-        <span className="site-push-app">allok</span>
-        <span className="site-push-title">{FRAME_AGENDA.push.title}</span>
-        <span className="site-push-body">{FRAME_AGENDA.push.body}</span>
-      </div>
-    </Frame>
-  );
-}
-
-/** La pantalla del celular a las 19:00: el resumen del día y quien te necesita. */
-export function FramePush() {
-  return (
-    <Frame who="Tu celular" className="is-lock">
-      <div className="site-lock">
-        <p className="site-lock-time">
-          {FRAME_PUSH.time}
-          <span>{FRAME_PUSH.date}</span>
-        </p>
-        <ul className="site-lock-list">
-          {FRAME_PUSH.items.map((i) => (
-            <li key={i.title} className="site-push">
-              <span className="site-push-app">
-                allok <span>{i.when}</span>
-              </span>
-              <span className="site-push-title">{i.title}</span>
-              <span className="site-push-body">{i.body}</span>
-            </li>
-          ))}
-        </ul>
-        <details className="site-owner-reply">
-          <summary>Leer la respuesta de la escuela</summary>
-          <p>«¡Claro! Le guardo una guitarra a Mateo. Nos vemos el sábado a las diez».</p>
-        </details>
-      </div>
-    </Frame>
   );
 }
 

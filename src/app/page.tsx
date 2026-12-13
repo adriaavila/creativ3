@@ -47,7 +47,6 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(SITE_FAQS.map((f) => ({ q: f.q, a: f.a })))) }} />
       <HeroHands />
       <section className="pen-section site-moments-section" id="momentos" data-pen-column aria-labelledby="momentos-title">
-        <h2 id="momentos-title" className="pen-sr">Un día con tu agente de WhatsApp</h2>
         <Moments />
       </section>
 

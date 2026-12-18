@@ -89,7 +89,7 @@ test("cada enlace del menú, del pie y de las secciones lleva a una página o a 
 
 test("fuera de la portada, las secciones se buscan en la portada", () => {
   assert.equal(siteHref("#precio", true), "#precio");
-  assert.equal(siteHref("#precio", false), "/#precio");
+  assert.equal(siteHref("#precio", false), "/agente#precio");
   assert.equal(siteHref("/precio", false), "/precio");
 });
 

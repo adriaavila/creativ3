@@ -7,10 +7,12 @@ import Escribeme from "./Escribeme";
 
 // Desde /work y las demás páginas. Sobre mí y Cómo empezamos salieron de la portada y viven en /work; el trabajo
 // de la portada ahora es #obras.
+// Desde la portada de la empresa (18-12): lo que se vende, el trabajo y cómo se empieza, todo en la portada.
 const NAV = [
+  { href: "/#productos", label: "Products" },
   { href: "/#obras", label: "Work" },
+  { href: "/#como", label: "How it works" },
   { href: "/work#sobre-mi", label: "About" },
-  { href: "/work#empezar", label: "How we start" },
 ];
 
 /**
@@ -71,9 +73,6 @@ export default function Cabecera() {
             {n.label}
           </Link>
         ))}
-        <Link className="btn btn-link" href="/agente-whatsapp">
-          WhatsApp agent
-        </Link>
         <Escribeme flecha={false}>Message me</Escribeme>
       </nav>
     </header>

@@ -26,7 +26,8 @@ export const SITE_AGENT_CONTACT = whatsappUrl("Hola, vengo de allok.fun. Quiero 
  * de ella se vuelve «/#seccion»; las rutas quedan como están.
  */
 export function siteHref(href: string, home: boolean): string {
-  return !home && href.startsWith("#") ? `/${href}` : href;
+  // Las secciones del sitio del agente viven en /agente desde que la portada es la de la empresa.
+  return !home && href.startsWith("#") ? `/agente${href}` : href;
 }
 
 export const HERO = {

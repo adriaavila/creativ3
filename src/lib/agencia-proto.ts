@@ -1,0 +1,189 @@
+import { whatsappUrl } from "./contact";
+import { PIEZAS, type Pieza } from "./vitrina";
+
+/**
+ * Prototipos de la web de agencia (19 de diciembre de 2026). Adrián pidió una
+ * web enfocada en la agencia, con sus proyectos contados como historia, y los
+ * productos (el agente de WhatsApp) en páginas propias como ofertas sueltas.
+ * «Proyectos a medida desde US$500» es su frase.
+ *
+ * Las reglas de `vitrina.ts` valen aquí: cada frase sale de lo que la pieza
+ * hace de verdad (traducido de `vitrina.ts`), sin métricas ni testimonios.
+ * Cuadra no sale: no está en uso. Vocero es de Kevin: tampoco.
+ */
+
+export const BASE = "/prototipos/agencia";
+
+export const WA_MEDIDA = whatsappUrl("Hola, Adrián. Vengo de allok.fun. Quiero un proyecto a medida. Lo que necesito es: ");
+export const WA_HOLA = whatsappUrl("Hola, Adrián. Vengo de allok.fun. Lo que más tiempo me quita en el negocio es: ");
+
+export const DESDE = "US$500";
+
+/** Tipo y frase en español de cada pieza que cuentan los prototipos. */
+const ES: Record<string, { tipo: string; linea: string }> = {
+  samer: { tipo: "Constructora", linea: "Quien compra compara lote, precio y entrega antes de pedir la visita." },
+  "taller-samer": { tipo: "Taller mecánico", linea: "Órdenes, repuestos y horas por máquina, sin papel." },
+  vistacampo: { tipo: "Sitio institucional", linea: "Un tema delicado, contado con confianza." },
+  "almacen-vc": { tipo: "Inventario", linea: "El stock crítico se ve antes de que se acabe." },
+  mistica: { tipo: "Escuela de natación", linea: "Alumnos, asistencia y pagos contando la misma historia." },
+  soapy: { tipo: "Lavandería", linea: "Cada orden, seguida de la entrega al retiro." },
+  "rei-fm": { tipo: "Administración de edificios", linea: "Tu edificio, administrado. El cierre del mes sin hojas de cálculo." },
+  "ainetworking-canada": { tipo: "Comunidad de IA", linea: "De no saber por dónde empezar a un plan de seis meses." },
+  integra: { tipo: "Consultora", linea: "Se explica sola antes de la primera reunión." },
+  kawsay: { tipo: "Café de especialidad", linea: "Vende el origen, no solo el grano." },
+  avepane: { tipo: "Organización social", linea: "Cincuenta años de trabajo social en una página." },
+  "viaja-ven": { tipo: "Turismo gastronómico", linea: "Inspirarse y decidir en la misma pantalla." },
+  artistheway: { tipo: "Tienda de arte", linea: "Arte digital presentado como pieza de colección." },
+  "frontai-landing": { tipo: "Agente de voz", linea: "Contesta el teléfono y lleva la llamada al siguiente paso." },
+};
+
+export const ESTADO_ES: Record<Pieza["status"], string> = {
+  launched: "En uso",
+  improving: "Creciendo",
+  demo: "Demo",
+  prototype: "Prototipo",
+};
+
+export type Obra = Pieza & { tipoEs: string; lineaEs: string };
+
+export function obra(id: string): Obra {
+  const p = PIEZAS.find((x) => x.id === id);
+  const es = ES[id];
+  if (!p || !es) throw new Error(`Pieza sin datos para el prototipo: ${id}`);
+  return { ...p, tipoEs: es.tipo, lineaEs: es.linea };
+}
+
+/** Todas las piezas que tienen texto en español, en uso primero. */
+export const OBRAS: Obra[] = Object.keys(ES)
+  .filter((id) => PIEZAS.some((p) => p.id === id))
+  .map(obra)
+  .sort((a, b) => Number(b.status === "launched") - Number(a.status === "launched"));
+
+export const CUENTA = {
+  piezas: OBRAS.length,
+  enUso: OBRAS.filter((o) => o.status === "launched").length,
+};
+
+/** Las tres puertas de la agencia. */
+export const PUERTAS = [
+  {
+    id: "webs",
+    n: "01",
+    nombre: "Webs que venden",
+    cuerpo: "Sitios, tiendas y landings que explican tu negocio antes de la primera llamada y llevan a quien llega a escribir, comprar o agendar.",
+    obras: ["samer", "vistacampo", "kawsay"],
+  },
+  {
+    id: "sistemas",
+    n: "02",
+    nombre: "Sistemas que reemplazan el papel",
+    cuerpo: "Apps para el día a día del equipo: órdenes, inventario, asistencia, pagos. Lo que hoy vive en un cuaderno, un Excel o la memoria de alguien.",
+    obras: ["mistica", "soapy", "almacen-vc"],
+  },
+  {
+    id: "agentes",
+    n: "03",
+    nombre: "Agentes de IA",
+    cuerpo: "Agentes que contestan, leen facturas, agendan y anotan. Siempre con una persona que aprueba lo que importa.",
+    obras: ["rei-fm", "frontai-landing"],
+  },
+] as const;
+
+/** La historia en capítulos: de dónde viene Adrián y qué fue construyendo. Datos de `SobreMi.tsx`. */
+export const CAPITULOS = [
+  {
+    n: "01",
+    titulo: "Medir",
+    cuerpo:
+      "Soy ingeniero industrial. Empecé midiendo la producción de una fábrica de cerámica en Tarija: cuánto sale, dónde se para, qué se repite.",
+    obras: [] as string[],
+  },
+  {
+    n: "02",
+    titulo: "Ver el negocio como un sistema",
+    cuerpo:
+      "Tres años en SAMER, la constructora, haciendo visibles con datos las compras, los costos y el avance de cada obra. Ahí aprendí dónde se atasca un negocio y dónde se va la plata. Después les hice la web y el sistema del taller.",
+    obras: ["samer", "taller-samer"],
+  },
+  {
+    n: "03",
+    titulo: "Webs que se explican solas",
+    cuerpo:
+      "Para una clínica, una consultora, un café y una organización social: que quien llega entienda, confíe y escriba, sin esperar a una reunión.",
+    obras: ["vistacampo", "integra", "kawsay", "avepane"],
+  },
+  {
+    n: "04",
+    titulo: "Sistemas que sacan el papel",
+    cuerpo:
+      "Una escuela de natación, una lavandería, un almacén. El trabajo que se hacía a mano o de memoria, ahora en el celular del equipo y con su historial.",
+    obras: ["mistica", "soapy", "almacen-vc", "ainetworking-canada"],
+  },
+  {
+    n: "05",
+    titulo: "Agentes y productos propios",
+    cuerpo:
+      "Con lo aprendido armé productos míos: Rei administra edificios y lee cada factura; allok pone un agente de IA a contestar el WhatsApp de un negocio.",
+    obras: ["rei-fm"],
+  },
+] as const;
+
+export const COMO = [
+  { n: "1", titulo: "Hablamos", cuerpo: "Me cuentas qué te quita tiempo. Si no es para software, te lo digo." },
+  { n: "2", titulo: "Precio cerrado", cuerpo: "Antes de escribir una línea sabes qué entrego, cuándo y cuánto cuesta." },
+  { n: "3", titulo: "Lo construyo", cuerpo: "Trabajo con agentes de IA que escriben buena parte del código. Tú hablas conmigo de principio a fin." },
+  { n: "4", titulo: "Queda en uso", cuerpo: "Nada sale sin mi ok, y nada llega a tus clientes sin el tuyo." },
+] as const;
+
+/** Las ofertas sueltas: cada una en su página. Precios de la escalera aprobada el 19 de diciembre. */
+export const OFERTAS = [
+  {
+    id: "agente",
+    href: `${BASE}/ofertas/agente`,
+    etiqueta: "Producto",
+    nombre: "Agente de IA para WhatsApp",
+    linea: "Contesta tu WhatsApp, agenda y anota cada venta. Tú entras cuando hace falta.",
+    precio: "desde US$49 al mes",
+  },
+  {
+    id: "a-medida",
+    href: `${BASE}/ofertas/a-medida`,
+    etiqueta: "Servicio",
+    nombre: "Proyectos a medida",
+    linea: "Una web, un sistema o un agente hecho para tu negocio, con precio cerrado antes de empezar.",
+    precio: `desde ${DESDE}`,
+  },
+] as const;
+
+export const PLANES = [
+  { nombre: "Esencial", precio: 49, nota: "Para empezar solo", items: ["Contesta fuera de tu horario", "1 persona", "1.000 respuestas de IA al mes"] },
+  {
+    nombre: "Completo",
+    precio: 99,
+    nota: "El más elegido",
+    destacado: true,
+    items: ["Contesta todo el día", "Hasta 3 personas", "3.000 respuestas de IA al mes", "Lo dejo instalado gratis", "Garantía de 30 días"],
+  },
+  { nombre: "Equipo", precio: 199, nota: "Para equipos", items: ["Hasta 8 personas", "10.000 respuestas de IA al mes", "Revisión mensual conmigo"] },
+] as const;
+
+export const OPCIONES = [
+  {
+    slug: "archivo",
+    letra: "A",
+    nombre: "El archivo",
+    idea: "El trabajo primero. Arriba una frase y, enseguida, el índice de todo lo hecho con su estado real. Para quien llega a mirar antes de leer.",
+  },
+  {
+    slug: "historia",
+    letra: "B",
+    nombre: "La historia",
+    idea: "Cinco capítulos, de la fábrica de cerámica a los agentes. Cada proyecto aparece donde pasó. La línea une todo hasta «tu turno».",
+  },
+  {
+    slug: "estudio",
+    letra: "C",
+    nombre: "El estudio",
+    idea: "Las manos vuelven a la portada, ahora para la agencia. Tres puertas (webs, sistemas, agentes) con sus pruebas, cómo trabajo y el precio.",
+  },
+] as const;

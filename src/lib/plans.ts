@@ -277,21 +277,22 @@ export const PLANS: Plan[] = [
     key: "a-medida",
     appPlan: null,
     name: "A tu medida",
-    kicker: "Tu propio servidor",
-    price: 499,
-    period: "mes",
+    // Adrian, 2026-12-19: «desde $500 proyectos a medida». Se cobra por proyecto, no al mes.
+    kicker: "Proyectos a medida",
+    price: 500,
+    period: null,
     from: true,
     featured: false,
-    line: "Tu instalación, tu dominio, tus reglas. La puesta en marcha, desde US$2.000.",
+    line: "Lo que tu operación necesita, construido para ti. Sabes el precio antes de empezar.",
     features: [
-      "allok corriendo en el servidor de tu empresa",
-      "Tu dominio y tu marca de punta a punta",
-      "Integramos con lo que ya usas",
+      "El agente conectado a tu sistema y a tus datos",
       "Flujos y herramientas hechos para tu operación",
-      "Canal directo con quien lo construyó",
+      "En tu servidor, con tu dominio y tu marca, si lo necesitas",
+      "Empieza con un diagnóstico gratis",
+      "Canal directo con quien lo construye",
     ],
     talkTo:
-      "Hola, vengo de allok.fun. Quiero allok a medida, en el servidor de mi empresa.",
+      "Hola, vengo de allok.fun. Quiero un proyecto a medida.",
   },
 ];
 
@@ -350,7 +351,7 @@ export const FROM_PRICE = Math.min(
 export function priceLabel(plan: Plan): { amount: string; unit: string } {
   return {
     amount: `${plan.from ? "desde " : ""}$${plan.price}`,
-    unit: plan.period ? "USD al mes" : "USD una vez",
+    unit: plan.period ? "USD al mes" : plan.appPlan ? "USD una vez" : "USD por proyecto",
   };
 }
 

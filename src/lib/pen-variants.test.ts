@@ -83,6 +83,6 @@ test("el único precio de allok que aparece es el que decidió Adrián", () => {
   const prices = [...ALL.matchAll(/US\$([\d,]+)/g)].map((m) => Number(m[1]!.replace(/,/g, "")));
   const kommo = new Set([kommoReceipt(3).upfront]);
   // La escalera que Adrián aprobó el 19 de diciembre de 2026 (plans.ts).
-  const ladder = new Set([0, 49, 99, 199]);
+  const ladder = new Set([0, 49, 99, 199, 500]);
   for (const p of prices) assert.ok(ladder.has(p) || kommo.has(p), `precio inesperado: US$${p}`);
 });

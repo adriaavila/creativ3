@@ -43,7 +43,8 @@ test("usd muestra centavos sólo cuando cambian la decisión", () => {
 test("el «desde» sólo aparece donde el precio es un piso", () => {
   const medida = PLANS.find((p) => p.key === "a-medida")!;
   const completo = PLANS.find((p) => p.key === "completo")!;
-  assert.equal(priceLabel(medida).amount, "desde $499");
+  assert.equal(priceLabel(medida).amount, "desde $500");
+  assert.equal(priceLabel(medida).unit, "USD por proyecto");
   assert.equal(priceLabel(completo).amount, "$99");
 });
 

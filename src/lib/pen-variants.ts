@@ -254,6 +254,6 @@ export const COST_FAQS = [
   },
   {
     q: "¿Y si necesito algo a medida?",
-    a: "Se conversa. Empieza con un diagnóstico gratis y sabes el precio antes de que empiece.",
+    a: "Los proyectos a medida van desde US$500. Empieza con un diagnóstico gratis y sabes el precio antes de que empiece.",
   },
 ] as const;

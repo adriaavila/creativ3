@@ -34,7 +34,7 @@ export default function Page() {
             <span data-pen="underline">Desde US${FROM_PRICE} al mes.</span>
           </p>
           <p className="pen-answer-note">
-            Tres planes que contratas tú y uno a medida. US$99 con hasta 3 personas y la configuración gratis; US$199 para
+            Tres planes que contratas tú y proyectos a medida desde US$500. US$99 con hasta 3 personas y la configuración gratis; US$199 para
             un equipo de hasta 8. Sin contrato, y los primeros 7 días son gratis, sin tarjeta.
           </p>
           <div className="pen-cta-row">

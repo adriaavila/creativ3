@@ -7,7 +7,7 @@ import { registerFor, type VariantId } from "@/lib/pen-variants";
 
 // La escalera de planes de /precio, con el cambio mes / año. Adrián la aprobó el
 // 19 de diciembre de 2026: Esencial US$49, Completo US$99, Equipo US$199 y A tu
-// medida desde US$499; el año son 10 meses (2 gratis). Los números salen de
+// medida, proyectos desde US$500; el año son 10 meses (2 gratis). Los números salen de
 // `plans.ts`, que una prueba ata a lo que cierra el CRM.
 //
 // Mes a mes, el botón abre el registro del CRM con el plan elegido (la prueba de
@@ -67,7 +67,7 @@ export default function PlanLadder({ variant }: { variant: VariantId }) {
                   ? `al año, en vez de ${amount(plan.price * 12)}`
                   : plan.appPlan
                     ? "al mes"
-                    : "al mes, más la puesta en marcha"}
+                    : "por proyecto"}
               </p>
               <p className="pen-ladder-line">{plan.line}</p>
               <ul className="pen-ladder-features">

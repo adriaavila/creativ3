@@ -144,6 +144,10 @@ export default function Home() {
               <a className="pen-link" href="/precio#cuenta">
                 Haz la cuenta con tu negocio
               </a>
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
+              <a className="pen-link" href="/precio#planes">
+                Otros planes: para 1 persona o para 8
+              </a>
             </div>
           </article>
           <article className="site-price-custom" aria-labelledby="precio-medida">

@@ -118,7 +118,6 @@ export default function ReiPage() {
             >
               <div className="flex items-center justify-between">
                 <h3 className="display-sm text-xl">{plan.name}</h3>
-                {plan.featured ? <span className="mono text-[var(--lit-dawn)]">Más elegido</span> : null}
               </div>
               <p className="display mt-4 text-[48px]">
                 ${plan.price}

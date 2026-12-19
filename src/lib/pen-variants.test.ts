@@ -38,7 +38,7 @@ test("Kommo Avanzado: seis meses por adelantado y cerca de 83 respuestas del age
 test("la factura compara el mismo equipo: no pasa de las 3 personas que incluye allok", () => {
   assert.equal(MAX_SEATS, 3);
   assert.equal(kommoReceipt(10).seats, 3);
-  assert.match(ALL, /Hasta 3 personas/);
+  assert.match(ALL, /hasta 3 (personas|en Completo)/i);
   assert.doesNotMatch(ALL, /todo tu equipo|equipo entero|todo el equipo/i);
 });
 
@@ -82,5 +82,7 @@ test("las variantes no prometen cifras ni hablan de un solo sector", () => {
 test("el único precio de allok que aparece es el que decidió Adrián", () => {
   const prices = [...ALL.matchAll(/US\$([\d,]+)/g)].map((m) => Number(m[1]!.replace(/,/g, "")));
   const kommo = new Set([kommoReceipt(3).upfront]);
-  for (const p of prices) assert.ok(p === 99 || p === 0 || kommo.has(p), `precio inesperado: US$${p}`);
+  // La escalera que Adrián aprobó el 19 de diciembre de 2026 (plans.ts).
+  const ladder = new Set([0, 49, 99, 199]);
+  for (const p of prices) assert.ok(ladder.has(p) || kommo.has(p), `precio inesperado: US$${p}`);
 });

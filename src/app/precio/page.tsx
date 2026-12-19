@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import PayoffSentence from "@/components/pen/variants/PayoffSentence";
+import PlanLadder from "@/components/pen/variants/PlanLadder";
 import SiteShell from "@/components/pen/site/SiteShell";
-import { ALLOK_PRICE, BILL, COST_FAQS, KOMMO, OTHERS, registerFor, talkFor } from "@/lib/pen-variants";
+import { BILL, COST_FAQS, KOMMO, OTHERS, registerFor, talkFor } from "@/lib/pen-variants";
+import { FROM_PRICE } from "@/lib/plans";
 import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
 
 // /precio: la página del precio, con la calculadora. Nació como la variante «La
@@ -13,7 +15,7 @@ const V = "cuanto-cuesta" as const;
 
 export const metadata: Metadata = {
   title: { absolute: "¿Cuánto cuesta un agente de IA para WhatsApp? · allok" },
-  description: `En allok, US$${ALLOK_PRICE} al mes con hasta 3 personas de tu equipo. Configuración gratis, sin cobro por respuesta y sin contrato. Haz la cuenta con tu negocio.`,
+  description: `En allok, desde US$${FROM_PRICE} al mes: Esencial US$49, Completo US$99 con hasta 3 personas, Equipo US$199 con hasta 8. Sin contrato, 2 meses gratis pagando el año. Haz la cuenta con tu negocio.`,
   alternates: { canonical: "/precio" },
 };
 
@@ -29,21 +31,31 @@ export default function Page() {
         </h1>
         <div className="pen-answer">
           <p className="pen-answer-price">
-            <span data-pen="underline">US${ALLOK_PRICE} al mes.</span>
+            <span data-pen="underline">Desde US${FROM_PRICE} al mes.</span>
           </p>
           <p className="pen-answer-note">
-            Con hasta 3 personas de tu equipo. La configuración es gratis y no hay cobro por respuesta ni contrato. Los
-            primeros 7 días son gratis, sin tarjeta.
+            Tres planes que contratas tú y uno a medida. US$99 con hasta 3 personas y la configuración gratis; US$199 para
+            un equipo de hasta 8. Sin contrato, y los primeros 7 días son gratis, sin tarjeta.
           </p>
           <div className="pen-cta-row">
             <a className="pen-btn is-big" href={registerFor(V)}>
               Empieza gratis, sin tarjeta
             </a>
-            <a className="pen-link" href="#cuenta">
-              Haz la cuenta con tu negocio
+            <a className="pen-link" href="#planes">
+              Mira los cuatro planes
             </a>
           </div>
         </div>
+      </section>
+
+      <section className="pen-section" id="planes" aria-labelledby="pen-plans-title">
+        <header className="pen-head">
+          <p className="pen-label">Los planes</p>
+          <h2 id="pen-plans-title" className="pen-h2">
+            Paga por tu equipo, no por cada <em>persona.</em>
+          </h2>
+        </header>
+        <PlanLadder variant={V} />
       </section>
 
       <section className="pen-section" id="cuenta" aria-labelledby="pen-payoff-title">
@@ -118,7 +130,7 @@ export default function Page() {
       </section>
 
       <section className="pen-end" aria-labelledby="pen-end-title">
-        <p className="pen-label">US${ALLOK_PRICE} al mes, después</p>
+        <p className="pen-label">Desde US${FROM_PRICE} al mes, después</p>
         <h2 id="pen-end-title" className="pen-h2 is-big">
           La primera semana va por mi <em>cuenta.</em>
         </h2>

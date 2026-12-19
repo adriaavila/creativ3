@@ -51,7 +51,7 @@ test("FROM_PRICE ignora lo que no se contrata solo", () => {
   // El plan a medida cuesta más y no tiene autoservicio: si entrara en el
   // mínimo, la página seguiría diciendo 99 — pero si algún día fuera más
   // barato que un plan, la frase «desde» mentiría.
-  assert.equal(FROM_PRICE, 99, "Esencial ($49) está oculto: no cuenta para el «desde»");
+  assert.equal(FROM_PRICE, 49, "Esencial ($49) volvió a la web con la escalera del 2026-12-19");
   assert.ok(PLANS.every((p) => (p.appPlan === null) === (p.talkTo !== undefined)));
 });
 
@@ -162,7 +162,7 @@ test("el cierre de la home: encendido ofrece el registro y deja WhatsApp de segu
   const talk = "https://wa.me/13479745199?text=hola";
   withSelfServe(undefined, () => {
     const off = closingOffer(talk);
-    assert.equal(off.line, "Desde US$99 al mes. Nos cuentas tu negocio por WhatsApp y nosotros lo dejamos andando.");
+    assert.equal(off.line, "Desde US$49 al mes. Nos cuentas tu negocio por WhatsApp y nosotros lo dejamos andando.");
     assert.deepEqual(off.primary, { href: talk, label: "Quiero mi agente" });
     assert.equal(off.secondary, null);
   });
@@ -193,4 +193,20 @@ test("con NEXT_PUBLIC_SELF_SERVE=true, portada y cabecera llevan al registro y e
     const nav = headerNav([{ href: "#precios", label: "Precios" }]);
     assert.deepEqual(nav.at(-1), { href: `${CRM_APP_URL}/login`, label: "Entrar" });
   });
+});
+
+test("la escalera aprobada el 2026-12-19: precio, año, personas y respuestas como los cierra el CRM", () => {
+  const ladder = PLANS.filter((p) => p.appPlan).map((p) => [p.appPlan, p.price, p.yearlyPrice, p.seats, p.monthlyReplies]);
+  assert.deepEqual(ladder, [
+    ["basic", 49, 490, 1, 1_000],
+    ["pro", 99, 990, 3, 3_000],
+    ["equipo", 199, 1_990, 8, 10_000],
+  ]);
+  for (const plan of PLANS.filter((p) => p.yearlyPrice)) {
+    assert.equal(plan.yearlyPrice, plan.price * 10, `${plan.key}: el año son 10 meses (2 gratis)`);
+  }
+  assert.ok(PLANS.every((p) => !p.hidden), "los cuatro planes se muestran");
+  const equipo = PLANS.find((p) => p.key === "equipo")!;
+  // Cobros y atribución de anuncios son banderas del despliegue, no del plan: no se prometen en Equipo.
+  assert.ok(!equipo.features.some((f) => /cobro|anuncio|calendar/i.test(f)), equipo.features.join(" | "));
 });

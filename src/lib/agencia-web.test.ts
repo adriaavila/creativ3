@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CAPITULOS, OBRAS, PLANES, PUERTAS, obra } from "./agencia-proto";
+import { CAPITULOS, OBRAS, PLANES, PUERTAS, obra } from "./agencia-web";
 
 test("cada pieza que nombran los prototipos existe y tiene captura", () => {
   const ids = [...PUERTAS.flatMap((p) => p.obras), ...CAPITULOS.flatMap((c) => c.obras), "samer", "mistica", "rei-fm"];

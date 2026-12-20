@@ -1,3 +1,4 @@
+import { DESDE, OBRAS, RUTAS } from "./agencia-web";
 import { CRM_APP_URL } from "./crm-app";
 import { FEATURES, MOMENTS_SITE, PRICE, SITE_FAQS, SITE_AGENT_CONTACT, SITE_REGISTER, TRUST } from "./pen-site";
 import { SITE_URL } from "./seo";
@@ -17,7 +18,14 @@ export function llmsTxt(): string {
   return [
     "# allok",
     "",
-    "> Un agente de IA para el WhatsApp de un negocio: contesta, agenda y anota cada venta, y le pasa la conversación a una persona cuando hace falta. US$99 al mes, hasta 3 personas del equipo. Hecho por Adrián Ávila.",
+    "> allok es una empresa de una persona, Adrián Avila, que trabaja con agentes de IA: hace webs, sistemas y agentes de IA a medida para negocios desde US$500, y vende un producto propio, un agente de IA para el WhatsApp de un negocio que contesta, agenda y anota cada venta, y le pasa la conversación a una persona cuando hace falta. US$99 al mes, hasta 3 personas del equipo.",
+    "",
+    "## Proyectos a medida",
+    "",
+    `- Desde ${DESDE}, con precio cerrado antes de empezar. Webs y tiendas, sistemas para el día a día del equipo y agentes de IA.`,
+    "- Hablas con Adrián de la primera conversación a la entrega.",
+    ...OBRAS.filter((o) => o.status === "launched").map((o) => `- ${o.name} (${o.tipoEs}): ${o.lineaEs}`),
+    link("Proyectos a medida", RUTAS.aMedida),
     "",
     "allok usa la API oficial de WhatsApp Business de Meta, con el número de siempre del negocio. El sitio y el producto están en español.",
     "",
@@ -54,7 +62,9 @@ export function llmsTxt(): string {
     "",
     "## Páginas",
     "",
-    link("Inicio", "/", "el producto completo"),
+    link("Inicio", "/", "la agencia: la historia, los proyectos y cómo trabaja"),
+    link("Agente de IA para WhatsApp", RUTAS.agente, "el producto completo"),
+    link("Proyectos a medida", RUTAS.aMedida),
     link("Precio", "/precio", "con una calculadora de cuántos clientes lo pagan"),
     ...comparisons,
     ...sectors,

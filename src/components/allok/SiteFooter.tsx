@@ -14,7 +14,7 @@ const COLUMNS = [
       { href: "/", label: "Inicio" },
       { href: "/work", label: "Todo el trabajo" },
       { href: "/casos", label: "Casos" },
-      { href: "/#contacto", label: "Contacto" },
+      { href: "/#empezar", label: "Contacto" },
     ],
   },
   {

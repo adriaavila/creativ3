@@ -2,7 +2,7 @@ import { whatsappUrl } from "./contact";
 import { PIEZAS, type Pieza } from "./vitrina";
 
 /**
- * Prototipos de la web de agencia (19 de diciembre de 2026). Adrián pidió una
+ * La web de agencia de allok.fun. Empezó como prototipos (19 de diciembre de 2026). Adrián pidió una
  * web enfocada en la agencia, con sus proyectos contados como historia, y los
  * productos (el agente de WhatsApp) en páginas propias como ofertas sueltas.
  * «Proyectos a medida desde US$500» es su frase.
@@ -12,7 +12,13 @@ import { PIEZAS, type Pieza } from "./vitrina";
  * Cuadra no sale: no está en uso. Vocero es de Kevin: tampoco.
  */
 
-export const BASE = "/prototipos/agencia";
+/** Las rutas vivas de la web de agencia (20 de diciembre de 2026). */
+export const RUTAS = {
+  inicio: "/",
+  agente: "/agente-whatsapp",
+  aMedida: "/a-medida",
+  productos: "/productos",
+} as const;
 
 export const WA_MEDIDA = whatsappUrl("Hola, Adrián. Vengo de allok.fun. Quiero un proyecto a medida. Lo que necesito es: ");
 export const WA_HOLA = whatsappUrl("Hola, Adrián. Vengo de allok.fun. Lo que más tiempo me quita en el negocio es: ");
@@ -139,7 +145,7 @@ export const COMO = [
 export const OFERTAS = [
   {
     id: "agente",
-    href: `${BASE}/ofertas/agente`,
+    href: RUTAS.agente,
     etiqueta: "Producto",
     nombre: "Agente de IA para WhatsApp",
     linea: "Contesta tu WhatsApp, agenda y anota cada venta. Tú entras cuando hace falta.",
@@ -147,7 +153,7 @@ export const OFERTAS = [
   },
   {
     id: "a-medida",
-    href: `${BASE}/ofertas/a-medida`,
+    href: RUTAS.aMedida,
     etiqueta: "Servicio",
     nombre: "Proyectos a medida",
     linea: "Una web, un sistema o un agente hecho para tu negocio, con precio cerrado antes de empezar.",
@@ -167,32 +173,6 @@ export const PLANES = [
   { nombre: "Equipo", precio: 199, nota: "Para equipos", items: ["Hasta 8 personas", "10.000 respuestas de IA al mes", "Revisión mensual conmigo"] },
 ] as const;
 
-export const OPCIONES = [
-  {
-    slug: "lanzar",
-    letra: "★",
-    nombre: "La recomendada",
-    idea: "La mezcla para lanzar: las manos de C arriba, la historia de B como columna, el índice de A como prueba, cómo opera una empresa de una persona, precio y preguntas.",
-  },
-  {
-    slug: "archivo",
-    letra: "A",
-    nombre: "El archivo",
-    idea: "El trabajo primero. Arriba una frase y, enseguida, el índice de todo lo hecho con su estado real. Para quien llega a mirar antes de leer.",
-  },
-  {
-    slug: "historia",
-    letra: "B",
-    nombre: "La historia",
-    idea: "Cinco capítulos, de la fábrica de cerámica a los agentes. Cada proyecto aparece donde pasó. La línea une todo hasta «tu turno».",
-  },
-  {
-    slug: "estudio",
-    letra: "C",
-    nombre: "El estudio",
-    idea: "Las manos vuelven a la portada, ahora para la agencia. Tres puertas (webs, sistemas, agentes) con sus pruebas, cómo trabajo y el precio.",
-  },
-] as const;
 
 /** La parte AI-native: cómo opera una empresa de una persona. Solo lo que existe en los repos. */
 export const EMPRESA = [

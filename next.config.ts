@@ -34,6 +34,12 @@ const nextConfig: NextConfig = {
       // 2026-12-09: Adrián aprobó el sitio de producto. Los prototipos que pasaron a
       // ser páginas de verdad llevan a ellas («Empieza gratis» sigue en prueba).
       { source: "/prototipos/sitio", destination: "/", permanent: false },
+      // 2026-12-20: la web de agencia se lanzó; sus prototipos llevan a lo publicado.
+      { source: "/prototipos/agencia", destination: "/", permanent: false },
+      { source: "/prototipos/agencia/:opcion(archivo|historia|estudio|lanzar)", destination: "/", permanent: false },
+      { source: "/prototipos/agencia/ofertas", destination: "/productos", permanent: false },
+      { source: "/prototipos/agencia/ofertas/agente", destination: "/agente-whatsapp", permanent: false },
+      { source: "/prototipos/agencia/ofertas/a-medida", destination: "/a-medida", permanent: false },
       { source: "/prototipos/cuanto-cuesta", destination: "/precio", permanent: false },
       { source: "/prototipos/alternativa-a-kommo", destination: "/alternativa-a/kommo", permanent: false },
     ];

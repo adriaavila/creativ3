@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { Ofertas, Shell } from "@/components/agencia-proto/parts";
+import { Ofertas, Shell } from "@/components/agencia-web/parts";
 
-// Las ofertas sueltas, fuera de la portada de agencia. Prototipo, no se indexa.
+// Las ofertas sueltas de allok (20 de diciembre de 2026).
 
 export const metadata: Metadata = {
-  title: { absolute: "Productos · Prototipo agencia · allok" },
-  robots: { index: false, follow: false },
+  title: { absolute: "Productos y servicios · allok" },
+  description: "El agente de IA para WhatsApp, listo para usar desde US$49 al mes, y proyectos a medida desde US$500.",
+  alternates: { canonical: "/productos" },
 };
 
 export default function OfertasIndice() {

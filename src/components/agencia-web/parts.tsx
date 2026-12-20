@@ -4,26 +4,28 @@ import Link from "next/link";
 import { WordmarkSvg } from "@/components/ak/Brand";
 import PenLine from "@/components/pen/PenLine";
 import { penFonts } from "@/components/pen/fonts";
-import { BASE, DESDE, ESTADO_ES, OFERTAS, WA_HOLA, WA_MEDIDA, type Obra } from "@/lib/agencia-proto";
+import { DESDE, RUTAS, ESTADO_ES, OFERTAS, WA_HOLA, WA_MEDIDA, type Obra } from "@/lib/agencia-web";
 import "@/components/pen/pen.css";
 import "./agencia.css";
 
 /* Piezas compartidas por los prototipos de la web de agencia. Todo vive bajo
    `.pen.is-agencia`: el papel, la tinta y la línea de siempre. */
 
-export function Shell({ opcion, children, dark = false }: { opcion?: string; children: ReactNode; dark?: boolean }) {
+/** `home`: la portada, donde Trabajo e Historia son anclas. `opcion`: la etiqueta de un prototipo. */
+export function Shell({ opcion, home = false, children, dark = false }: { opcion?: string; home?: boolean; children: ReactNode; dark?: boolean }) {
+  const local = home || !!opcion;
   return (
     <div className={`pen is-agencia ${dark ? "has-ink-hero" : ""} ${penFonts}`} lang="es">
       <PenLine />
       {opcion ? <p className="ag-flag">Prototipo {opcion} · no publicado</p> : null}
       <header className="ag-top" data-on={dark ? "ink" : "paper"}>
-        <a className="ag-mark" href={BASE} aria-label="allok, inicio">
+        <Link className="ag-mark" href={RUTAS.inicio} aria-label="allok, inicio">
           <WordmarkSvg />
-        </a>
+        </Link>
         <nav className="ag-nav" aria-label="Principal">
-          <a href={opcion ? "#trabajo" : `${BASE}/archivo#trabajo`}>Trabajo</a>
-          <a href={opcion ? "#historia" : `${BASE}/historia`}>Historia</a>
-          <a href={`${BASE}/ofertas`}>Productos</a>
+          <a href={local ? "#trabajo" : "/#trabajo"}>Trabajo</a>
+          <a href={local ? "#historia" : "/#historia"}>Historia</a>
+          <Link href={RUTAS.productos}>Productos</Link>
           <a className="ag-nav-cta" href={WA_HOLA} target="_blank" rel="noopener noreferrer">
             Hablemos
           </a>
@@ -41,13 +43,13 @@ export function Foot() {
       <div className="ag-foot-cols">
         <div>
           <p className="ag-foot-title">Agencia</p>
-          <a href={`${BASE}/ofertas/a-medida`}>Proyectos a medida</a>
-          <a href={`${BASE}/archivo#trabajo`}>Todo el trabajo</a>
+          <Link href={RUTAS.aMedida}>Proyectos a medida</Link>
+          <Link href="/#trabajo">Todo el trabajo</Link>
           <Link href="/casos">Casos</Link>
         </div>
         <div>
           <p className="ag-foot-title">Productos</p>
-          <a href={`${BASE}/ofertas/agente`}>Agente de IA para WhatsApp</a>
+          <Link href={RUTAS.agente}>Agente de IA para WhatsApp</Link>
           <Link href="/precio">Precio del agente</Link>
           <a href="https://reiprop.tech" target="_blank" rel="noopener noreferrer">
             Rei · edificios
@@ -139,9 +141,9 @@ export function Desde({ id = "empezar" }: { id?: string }) {
         <a className="pen-btn is-big" href={WA_MEDIDA} target="_blank" rel="noopener noreferrer">
           Cuéntame qué necesitas
         </a>
-        <a className="ag-link" href={`${BASE}/ofertas/a-medida`}>
+        <Link className="ag-link" href={RUTAS.aMedida}>
           Qué incluye →
-        </a>
+        </Link>
       </div>
     </section>
   );

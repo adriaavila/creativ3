@@ -11,8 +11,8 @@ import SiteHeader from "./SiteHeader";
  */
 
 const NAV = [
-  { href: "/agente-whatsapp#como", label: "Cómo funciona" },
-  { href: "/agente-whatsapp#precios", label: "Precios" },
+  { href: "/agente-whatsapp#producto", label: "Cómo funciona" },
+  { href: "/agente-whatsapp#precio", label: "Precios" },
   { href: "/rei", label: "Inmobiliarias" },
 ];
 

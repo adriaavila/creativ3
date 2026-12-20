@@ -8,7 +8,7 @@ import Escribeme from "./Escribeme";
 // Desde /work y las demás páginas. Sobre mí y Cómo empezamos salieron de la portada y viven en /work; el trabajo
 // de la portada ahora es #obras.
 const NAV = [
-  { href: "/#obras", label: "Work" },
+  { href: "/#trabajo", label: "Work" },
   { href: "/work#sobre-mi", label: "About" },
   { href: "/work#empezar", label: "How we start" },
 ];

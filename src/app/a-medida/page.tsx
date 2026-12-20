@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { Shell, Tarjeta } from "@/components/agencia-proto/parts";
-import { COMO, DESDE, PUERTAS, WA_MEDIDA, obra } from "@/lib/agencia-proto";
+import { Shell, Tarjeta } from "@/components/agencia-web/parts";
+import { COMO, DESDE, PUERTAS, WA_MEDIDA, obra } from "@/lib/agencia-web";
 
-// La oferta de proyectos a medida, «desde US$500» (frase de Adrián, 19 de diciembre). Prototipo, no se indexa.
+// La oferta de proyectos de allok (20 de diciembre de 2026).
 
 export const metadata: Metadata = {
-  title: { absolute: "Proyectos a medida · Prototipo agencia · allok" },
-  robots: { index: false, follow: false },
+  title: { absolute: "Proyectos a medida desde US$500 · allok" },
+  description: "Webs, sistemas y agentes de IA hechos para tu negocio, con precio cerrado antes de empezar. Hablas con Adrián de principio a fin.",
+  alternates: { canonical: "/a-medida" },
 };
 
 export default function AMedida() {

@@ -53,7 +53,8 @@ test("el sitio no promete cifras", () => {
 test("el único precio es el que decidió Adrián, y los cuadros de ejemplo no llevan plata", () => {
   const prices = [...ALL.matchAll(/US\$\s?([\d,.]+)/g)].map((m) => Number(m[1]!.replace(/[,.]$/, "").replace(/,/g, "")));
   assert.ok(prices.length > 0);
-  for (const p of prices) assert.equal(p, 99, `precio inesperado: US$${p}`);
+  // US$500 es el piso de los proyectos a medida (Adrián, 2026-12-19: «desde $500 proyectos a medida»).
+  for (const p of prices) assert.ok(p === 99 || p === 500, `precio inesperado: US$${p}`);
   assert.equal(PRICE.amount, 99);
   assert.ok(!/(?<!US)\$\s?\d/.test(ALL), "un monto sin US$ en el texto");
 });
@@ -89,7 +90,7 @@ test("cada enlace del menú, del pie y de las secciones lleva a una página o a 
 
 test("fuera de la portada, las secciones se buscan en la portada", () => {
   assert.equal(siteHref("#precio", true), "#precio");
-  assert.equal(siteHref("#precio", false), "/#precio");
+  assert.equal(siteHref("#precio", false), "/agente-whatsapp#precio");
   assert.equal(siteHref("/precio", false), "/precio");
 });
 

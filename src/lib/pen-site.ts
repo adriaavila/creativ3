@@ -25,8 +25,11 @@ export const SITE_AGENT_CONTACT = whatsappUrl("Hola, vengo de allok.fun. Quiero 
  * Un enlace del menú o del pie: «#seccion» vive en la portada, así que fuera
  * de ella se vuelve «/#seccion»; las rutas quedan como están.
  */
+/** Donde vive el sitio del agente: sus anclas («#precio») se arman desde aquí fuera de él. */
+export const PRODUCT_PATH = "/agente-whatsapp";
+
 export function siteHref(href: string, home: boolean): string {
-  return !home && href.startsWith("#") ? `/${href}` : href;
+  return !home && href.startsWith("#") ? `${PRODUCT_PATH}${href}` : href;
 }
 
 export const HERO = {
@@ -106,7 +109,7 @@ export const MENUS: Menu[] = [
           { label: "Contestar de noche y en fin de semana", href: "#momentos" },
           { label: "Anuncios que llegan a WhatsApp", href: "#conecta" },
           { label: "Un equipo en un solo número", href: "#bandeja" },
-          { label: "A medida para tu empresa", note: "Se conversa", href: "#a-medida" },
+          { label: "A medida para tu empresa", note: "Desde US$500", href: "/a-medida" },
         ],
       },
       {
@@ -123,7 +126,7 @@ export const MENUS: Menu[] = [
     feature: {
       title: "¿Necesitas algo a tu medida?",
       body: "El agente, conectado a tu sistema y tus datos. Empieza con un diagnóstico gratis.",
-      href: "#a-medida",
+      href: "/a-medida",
       cta: "Ver cómo funciona",
     },
   },
@@ -341,7 +344,7 @@ export const FOOT = {
         { label: "Vender por WhatsApp", href: "/agente-whatsapp" },
         { label: "Academias", href: "/whatsapp-para/academias" },
         { label: "Inmobiliarias", href: "/whatsapp-para/inmobiliarias" },
-        { label: "A medida", href: "#a-medida" },
+        { label: "A medida", href: "/a-medida" },
       ],
     },
     {

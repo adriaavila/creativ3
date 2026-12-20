@@ -125,7 +125,7 @@ export function trialNote(plan: Plan): string | null {
  * cuando el mensaje coincide exacto con una frase de activación.
  */
 export function planCta(plan: Plan): { href: string; label: string } {
-  if (isSelfServe() && plan.appPlan) {
+  if (isSelfServe() && plan.appPlan && soldPlans().includes(plan.appPlan)) {
     // Todos entran por la prueba; pagar ahora sigue en el registro del CRM.
     return { href: registerUrl(plan.appPlan), label: "Crear mi cuenta" };
   }
@@ -295,6 +295,17 @@ export const PLANS: Plan[] = [
       "Hola, vengo de allok.fun. Quiero un proyecto a medida.",
   },
 ];
+
+/**
+ * Los planes que el registro del CRM ya cobra solo. Espejo de `SAAS_PLANS` en
+ * vocero-crm (por defecto solo `pro`). Mientras Esencial y Equipo no estén
+ * encendidos allá, su botón lleva a WhatsApp y Adrian los activa a mano.
+ * Encender: `NEXT_PUBLIC_SOLD_PLANS=basic,pro,equipo` y redesplegar.
+ */
+export function soldPlans(): AppPlan[] {
+  const raw = process.env.NEXT_PUBLIC_SOLD_PLANS ?? "pro";
+  return raw.split(",").map((x) => x.trim()).filter((x): x is AppPlan => x === "basic" || x === "pro" || x === "equipo");
+}
 
 /** Los planes que muestra la web (`/`, `/rei`). */
 export const SHOWN_PLANS = PLANS.filter((p) => !p.hidden);

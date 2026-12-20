@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { whatsappUrl } from "@/lib/contact";
-import { PLANS, type Plan } from "@/lib/plans";
+import { PLANS, soldPlans, type Plan } from "@/lib/plans";
 import { registerFor, type VariantId } from "@/lib/pen-variants";
 
 // La escalera de planes de /precio, con el cambio mes / año. Adrián la aprobó el
@@ -23,6 +23,14 @@ function amount(n: number): string {
 function cta(plan: Plan, billing: Billing, variant: VariantId): { href: string; label: string; note: string | null } {
   if (!plan.appPlan) {
     return { href: whatsappUrl(plan.talkTo ?? "Hola, vengo de allok.fun."), label: "Hablemos", note: "Empieza con un diagnóstico gratis." };
+  }
+  if (!soldPlans().includes(plan.appPlan)) {
+    // El registro del CRM todavía no cobra este plan: se arranca por WhatsApp.
+    return {
+      href: whatsappUrl(`Hola, Adrián. Vengo de allok.fun. Quiero el plan ${plan.name}${billing === "año" ? " pagando el año" : ""}.`),
+      label: "Lo quiero",
+      note: "Lo dejamos listo por WhatsApp.",
+    };
   }
   if (billing === "año") {
     return {

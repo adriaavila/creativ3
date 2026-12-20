@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CRM_APP_URL, FROM_PRICE, PLANS, SETUP_SERVICE, closingOffer, headerCta, headerNav, heroCta, isSelfServe, metaMonthlyCost, planCta, priceLabel, registerUrl, trialNote, usd } from "./plans";
+import { soldPlans, CRM_APP_URL, FROM_PRICE, PLANS, SETUP_SERVICE, closingOffer, headerCta, headerNav, heroCta, isSelfServe, metaMonthlyCost, planCta, priceLabel, registerUrl, trialNote, usd } from "./plans";
 
 test("el tramo gratis de Meta deja el costo en cero", () => {
   // 200 consultas × 5 respuestas = 1.000 mensajes, justo el límite gratis.
@@ -62,6 +62,8 @@ test("la puesta en marcha cobra lo que dice la página", () => {
 
 /** Corre `fn` con el autoservicio encendido (`"true"`), apagado (`undefined`) o con otro valor. */
 function withSelfServe<T>(value: string | undefined, fn: () => T): T {
+  // Estas pruebas miran el autoservicio con toda la escalera encendida en el CRM.
+  process.env.NEXT_PUBLIC_SOLD_PLANS ??= "basic,pro,equipo";
   const before = process.env.NEXT_PUBLIC_SELF_SERVE;
   if (value === undefined) delete process.env.NEXT_PUBLIC_SELF_SERVE;
   else process.env.NEXT_PUBLIC_SELF_SERVE = value;
@@ -210,4 +212,33 @@ test("la escalera aprobada el 2026-12-19: precio, año, personas y respuestas co
   const equipo = PLANS.find((p) => p.key === "equipo")!;
   // Cobros y atribución de anuncios son banderas del despliegue, no del plan: no se prometen en Equipo.
   assert.ok(!equipo.features.some((f) => /cobro|anuncio|calendar/i.test(f)), equipo.features.join(" | "));
+});
+
+test("sin NEXT_PUBLIC_SOLD_PLANS el registro solo cobra Completo, como SAAS_PLANS del CRM", () => {
+  const before = process.env.NEXT_PUBLIC_SOLD_PLANS;
+  try {
+    delete process.env.NEXT_PUBLIC_SOLD_PLANS;
+    assert.deepEqual(soldPlans(), ["pro"]);
+    process.env.NEXT_PUBLIC_SOLD_PLANS = "basic, pro,equipo,otro";
+    assert.deepEqual(soldPlans(), ["basic", "pro", "equipo"]);
+  } finally {
+    if (before === undefined) delete process.env.NEXT_PUBLIC_SOLD_PLANS;
+    else process.env.NEXT_PUBLIC_SOLD_PLANS = before;
+  }
+});
+
+test("un plan que el CRM aún no cobra va a WhatsApp aunque el autoservicio esté encendido", () => {
+  const before = process.env.NEXT_PUBLIC_SOLD_PLANS;
+  const selfServe = process.env.NEXT_PUBLIC_SELF_SERVE;
+  try {
+    process.env.NEXT_PUBLIC_SOLD_PLANS = "pro";
+    process.env.NEXT_PUBLIC_SELF_SERVE = "true";
+    assert.ok(planCta(PLANS.find((p) => p.key === "equipo")!).href.startsWith("https://wa.me/"));
+    assert.equal(planCta(PLANS.find((p) => p.key === "completo")!).href, `${CRM_APP_URL}/register?plan=pro`);
+  } finally {
+    if (before === undefined) delete process.env.NEXT_PUBLIC_SOLD_PLANS;
+    else process.env.NEXT_PUBLIC_SOLD_PLANS = before;
+    if (selfServe === undefined) delete process.env.NEXT_PUBLIC_SELF_SERVE;
+    else process.env.NEXT_PUBLIC_SELF_SERVE = selfServe;
+  }
 });

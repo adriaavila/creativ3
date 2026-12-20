@@ -169,6 +169,12 @@ export const PLANES = [
 
 export const OPCIONES = [
   {
+    slug: "lanzar",
+    letra: "★",
+    nombre: "La recomendada",
+    idea: "La mezcla para lanzar: las manos de C arriba, la historia de B como columna, el índice de A como prueba, cómo opera una empresa de una persona, precio y preguntas.",
+  },
+  {
     slug: "archivo",
     letra: "A",
     nombre: "El archivo",
@@ -185,5 +191,48 @@ export const OPCIONES = [
     letra: "C",
     nombre: "El estudio",
     idea: "Las manos vuelven a la portada, ahora para la agencia. Tres puertas (webs, sistemas, agentes) con sus pruebas, cómo trabajo y el precio.",
+  },
+] as const;
+
+/** La parte AI-native: cómo opera una empresa de una persona. Solo lo que existe en los repos. */
+export const EMPRESA = [
+  {
+    n: "01",
+    titulo: "Los agentes escriben el código",
+    cuerpo: "Diseño, decido y reviso cada pantalla. Agentes de IA escriben buena parte del código, por eso una persona entrega lo que antes pedía un equipo.",
+  },
+  {
+    n: "02",
+    titulo: "Un agente contesta el WhatsApp",
+    cuerpo: "El mismo agente que vendo atiende a quien escribe a allok: responde, agenda y me pasa la conversación cuando hace falta una persona.",
+  },
+  {
+    n: "03",
+    titulo: "Una demo se arma sola",
+    cuerpo: "Pegas la web de tu negocio y en segundos hay un agente que contesta como tú. Sin llamada de ventas.",
+  },
+  {
+    n: "04",
+    titulo: "Todo se ve",
+    cuerpo: "Cada proyecto dice su estado real: en uso, creciendo, demo o prototipo. Lo que no está en uso no se vende como si lo estuviera.",
+  },
+] as const;
+
+export const PREGUNTAS = [
+  {
+    q: "¿Cuánto cuesta un proyecto a medida?",
+    a: "Desde US$500. Antes de empezar te doy un precio cerrado con lo que entrego y cuándo, para que no haya sorpresas.",
+  },
+  {
+    q: "¿Qué tipo de proyectos haces?",
+    a: "Webs y tiendas que venden, sistemas para el día a día del equipo (pagos, inventario, órdenes, asistencia) y agentes de IA que contestan, agendan o leen documentos.",
+  },
+  {
+    q: "¿Con quién hablo durante el proyecto?",
+    a: "Conmigo, Adrián, de la primera conversación a la entrega. allok es una empresa de una persona que trabaja con agentes de IA.",
+  },
+  {
+    q: "¿Y si solo quiero el agente de WhatsApp?",
+    a: "Es un producto aparte, listo para usar, desde US$49 al mes. Lo pruebas 7 días gratis, sin tarjeta.",
   },
 ] as const;

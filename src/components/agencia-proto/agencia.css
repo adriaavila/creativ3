@@ -706,3 +706,31 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Preguntas ─────────────────────────────────────────────── */
+.ag-faq {
+  border-top: 1px solid var(--pen-ink-15);
+}
+.ag-faq details {
+  border-bottom: 1px solid var(--pen-ink-15);
+  padding: 20px 0;
+}
+.ag-faq summary {
+  cursor: pointer;
+  font-size: clamp(18px, 1.6vw, 22px);
+  letter-spacing: -0.015em;
+  list-style: none;
+}
+.ag-faq summary::after {
+  content: " +";
+  color: var(--pen-blue);
+}
+.ag-faq details[open] summary::after {
+  content: " –";
+}
+.ag-faq p {
+  max-width: 60ch;
+  margin-top: 12px !important;
+  color: var(--pen-ink-60);
+  line-height: 1.55;
+}

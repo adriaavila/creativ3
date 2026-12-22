@@ -1,10 +1,14 @@
-import { whatsappUrl } from "./contact";
 import { DESDE, obra } from "./agencia-web";
+import { pide } from "./buenas-manos-cliente";
+import { GITHUB, INSTAGRAM, LINKEDIN } from "./seo";
+import { SEO_PAGES, seoPath } from "./seo-pages";
 
 /**
  * La portada de allok.fun: «Tu negocio, en buenas manos» (22 de diciembre de 2026).
  * Adrián pidió mostrar primero sus apps (Rei, Nodria, allok CRM, AI Networking con su SEO), después
- * las webs en imágenes, llegar fácil a los servicios y enseñar por qué confiar.
+ * las webs en imágenes, llegar fácil a los servicios y enseñar por qué confiar. El mismo día pidió que
+ * las webs se cuenten como experiencias con resultado, que «Con IA, sin levantar el lápiz» sea lo
+ * principal, y que el posicionamiento hable de las IA además de los buscadores.
  *
  * Reglas: cada frase sale de lo que el producto hace hoy. Nada de métricas de clientes sin su
  * permiso, nada de logos de Meta ni la palabra «Partner».
@@ -83,18 +87,30 @@ export const APPS: readonly AppEnMano[] = [
 
 export const ESPALDA = `${V3D}/espalda-allok.webp`;
 
-export const WEBS = ["kawsay", "vistacampo", "samer", "artistheway", "integra", "viaja-ven", "avepane"].map((id) => {
+/**
+ * Las webs, contadas como experiencias: qué vive quien llega y qué se lleva el negocio. Sale de lo que
+ * cada sitio hace (`projects.ts`), sin métricas: si no se midió, no se dice cuánto.
+ */
+const VIVE: readonly [id: string, vive: string, deja: string][] = [
+  ["kawsay", "Conoces el origen del café antes que el precio.", "Un café de especialidad que no compite por barato."],
+  ["vistacampo", "Una familia con miedo encuentra respuestas claras.", "El equipo publica solo y en varios idiomas."],
+  ["artistheway", "Recorres el arte como en una galería.", "La obra se compra en la misma visita."],
+  ["samer", "Ves subir tu edificio sin llamar a nadie.", "«¿Cómo va lo mío?» se contesta en la página."],
+  ["integra", "Entiendes qué hacen antes de la primera reunión.", "La consultora publica sin esperar a un programador."],
+  ["viaja-ven", "Armas tu ruta sin abrir veinte pestañas.", "El itinerario se comparte entero por WhatsApp."],
+  ["avepane", "Cincuenta años de historia se leen en una página.", "Familias, aliados y voluntarios saben por dónde entrar."],
+];
+export const EXPERIENCIAS = VIVE.map(([id, vive, deja]) => {
   const o = obra(id);
-  return { id, nombre: o.name, tipo: o.tipoEs, linea: o.lineaEs, src: `/projects/${id}/01-desktop.jpg`, href: o.liveUrl ?? `/work/${id}` };
+  return { id, nombre: o.name, tipo: o.tipoEs, vive, deja, src: `/projects/${id}/01-desktop.jpg`, href: o.liveUrl ?? `/work/${id}` };
 });
 
-const pide = (que: string) => whatsappUrl(`Hola, Adrián. Vengo de allok.fun. ${que}`);
 
 export const SERVICIOS = [
   { id: "app", nombre: "Una app para tu equipo", detalle: "Lo que hoy vive en un cuaderno o en un Excel, en el celular de todos.", precio: `Desde ${DESDE}`, href: pide("Quiero una app para mi equipo. Hoy lo hacemos así: ") },
-  { id: "web", nombre: "Una web que venda", detalle: "Que quien llega entienda, confíe y te escriba.", precio: `Desde ${DESDE}`, href: pide("Quiero una web que venda. Mi negocio es: ") },
+  { id: "experiencia", nombre: "Una experiencia que venda", detalle: "Un sitio o una tienda que se entiende, se disfruta y termina en un mensaje o una compra.", precio: `Desde ${DESDE}`, href: pide("Quiero una experiencia que venda. Mi negocio es: ") },
   { id: "agente", nombre: "Un agente para tu WhatsApp", detalle: "Contesta, agenda y te avisa cuando haces falta tú.", precio: "US$99 al mes", href: "/agente-whatsapp" },
-  { id: "seo", nombre: "Que te encuentren en Google", detalle: "Páginas para lo que tu cliente ya está buscando.", precio: "Te lo cotizo", href: pide("Quiero que me encuentren en Google. Mi web es: ") },
+  { id: "ia", nombre: "Que te encuentren las IA y los buscadores", detalle: "Que ChatGPT, Claude, Perplexity y Google sepan qué vendes, dónde y por cuánto.", precio: "Te lo cotizo", href: pide("Quiero que me encuentren las IA y los buscadores. Mi web es: ") },
 ] as const;
 
 /**
@@ -109,12 +125,12 @@ export const META = {
   nota: "Tech Provider es un tipo de acceso para desarrolladores. No es una sociedad con Meta ni un aval de Meta.",
 } as const;
 
-/** El trazo del lápiz: cómo se hace un proyecto con agentes de IA, de tu frase a lo que queda en uso. */
+/** El trazo del lápiz, de una mano a la otra: cómo se hace un proyecto, de tu frase a lo que queda en uso. */
 export const TRAZO = [
   { titulo: "Me cuentas", cuerpo: "Una frase tuya alcanza: «se me pierden las citas»." },
   { titulo: "Lo dibujo", cuerpo: "Ves la pantalla y el precio cerrado antes de que exista el código." },
-  { titulo: "Mis agentes lo construyen", cuerpo: "Escriben buena parte del código y corren las pruebas." },
-  { titulo: "Lo reviso a mano", cuerpo: "Nada sale sin mi ok, y nada llega a tus clientes sin el tuyo." },
+  { titulo: "La IA toma el lápiz", cuerpo: "Mis agentes escriben buena parte del código y corren las pruebas." },
+  { titulo: "Y me lo devuelve", cuerpo: "Lo reviso a mano. Nada llega a tus clientes sin tu ok." },
 ] as const;
 
 export const HECHO_ASI = {
@@ -123,12 +139,38 @@ export const HECHO_ASI = {
   enlace: { texto: "Ver el código", href: "https://github.com/adriaavila/creativ3" },
 } as const;
 
-const PREGUNTA_IA =
+/** Para quien duda de mí: la misma idea, sobre allok. */
+export const PREGUNTA_POR_MI =
   "Lee https://allok.fun/llms.txt y https://allok.fun. Mi negocio es: [escribe aquí el tuyo]. Dime con honestidad si Adrián, de allok, me sirve, qué le pediría primero y qué le preguntaría antes de contratarlo.";
-export const IAS = [
-  { nombre: "ChatGPT", href: `https://chatgpt.com/?q=${encodeURIComponent(PREGUNTA_IA)}` },
-  { nombre: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(PREGUNTA_IA)}` },
-  { nombre: "Perplexity", href: `https://www.perplexity.ai/search?q=${encodeURIComponent(PREGUNTA_IA)}` },
+
+/** Lo que de verdad pesa para que una IA te nombre, en orden de trabajo. Sin prometer posiciones. */
+export const RECONOCER = [
+  { titulo: "Que te entiendan", cuerpo: "Qué vendes, dónde, a qué hora y por cuánto, escrito para una persona y para una máquina." },
+  { titulo: "Que te confirmen", cuerpo: "Los mismos datos en tu web, en Google y en tus redes, y reseñas y menciones en sitios que no son tuyos." },
+  { titulo: "Que se mida", cuerpo: "Les hacemos las mismas preguntas antes y después, y ves qué contestan de ti." },
+] as const;
+
+/** «Pregúntale a tu CRM»: las tres preguntas sugeridas del CRM, con respuestas de ejemplo. La primera frase del resto sale de `pregunta-crm.ts`. */
+export const RESPUESTAS_CRM: Record<string, readonly string[]> = {
+  "¿Qué hago hoy?": [
+    "Empieza por dos personas y una cita:",
+    "Contéstale a Marco: quiere turno el sábado y pagar en cuotas.",
+    "Escríbele a Laura antes de las 19:40, cuando se cierra su ventana de WhatsApp.",
+    "A las 16:00 llega Sofía. Pidió que le confirmes el precio.",
+  ],
+  "¿Cómo va la semana?": [
+    "Esta semana escribieron 41 personas:",
+    "El agente contestó a 38 y agendó 9 citas.",
+    "Te pasó 6 conversaciones. Ya cerraste 4.",
+    "El martes a la noche fue el momento con más mensajes.",
+  ],
+};
+
+/** Mis redes. Las de allok y las mías, las que existen. */
+export const REDES = [
+  { nombre: "LinkedIn", href: LINKEDIN },
+  { nombre: "Instagram", href: INSTAGRAM },
+  { nombre: "GitHub", href: GITHUB },
 ] as const;
 
 export const CONFIANZA = [
@@ -138,11 +180,10 @@ export const CONFIANZA = [
   { titulo: "El estado real de cada proyecto", cuerpo: "Lo que está en uso dice en uso. Lo que es beta dice beta." },
 ] as const;
 
-export const WA_FINAL = pide("Quiero dejar mi negocio en buenas manos. Te cuento: ");
-
-/** El pie: pocas salidas, y todas a páginas que existen. */
-export const PIE = [
-  { titulo: "Contratar", enlaces: [["Apps y webs a medida", "/a-medida"], ["Agente para WhatsApp", "/agente-whatsapp"], ["Precios", "/precio"]] },
-  { titulo: "Mirar", enlaces: [["Todo el trabajo", "/historia"], ["Casos", "/casos"], ["Lab", "/lab"]] },
-  { titulo: "Adrián", enlaces: [["Cuaderno", "/adrian"], ["GitHub", "https://github.com/adriaavila"], ["hi@allok.fun", "mailto:hi@allok.fun"]] },
-] as const;
+/** El pie: qué contratar, para quién y contra qué se compara. Todas las rutas existen. */
+export const PIE: readonly { titulo: string; enlaces: readonly (readonly [string, string])[] }[] = [
+  { titulo: "Contratar", enlaces: [["Experiencias y apps a medida", "/a-medida"], ["Agente para WhatsApp", "/agente-whatsapp"], ["Precios", "/precio"], ["Productos", "/productos"]] },
+  { titulo: "WhatsApp para", enlaces: SEO_PAGES.filter((p) => p.kind === "vertical").map((p) => [p.h1.replace("WhatsApp para ", "").replace(/^./, (c) => c.toUpperCase()), seoPath(p)] as const) },
+  { titulo: "Alternativa a", enlaces: SEO_PAGES.filter((p) => p.kind === "comparison").map((p) => [p.h1.replace("Alternativa a ", "").replace(" para WhatsApp", ""), seoPath(p)] as const) },
+  { titulo: "Conocer", enlaces: [["Todo el trabajo", "/historia"], ["Casos", "/casos"], ["Lab", "/lab"], ["Cuaderno", "/adrian"], ["Para agentes de IA", "/llms.txt"]] },
+];

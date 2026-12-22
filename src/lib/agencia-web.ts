@@ -205,7 +205,11 @@ export const PREGUNTAS = [
   },
   {
     q: "¿Qué tipo de proyectos haces?",
-    a: "Webs y tiendas que venden, sistemas para el día a día del equipo (pagos, inventario, órdenes, asistencia) y agentes de IA que contestan, agendan o leen documentos.",
+    a: "Experiencias web que venden (sitios, tiendas y landings), apps para el día a día del equipo (pagos, inventario, órdenes, asistencia) y agentes de IA que contestan, agendan o leen documentos.",
+  },
+  {
+    q: "¿Puedes garantizar que ChatGPT o Google me recomienden?",
+    a: "No, y nadie puede prometer eso. Lo que hago es que tu información esté clara, sea la misma en todos lados y aparezca en sitios que las IA y los buscadores leen. Después les hacemos las mismas preguntas y ves qué cambió.",
   },
   {
     q: "¿Con quién hablo durante el proyecto?",

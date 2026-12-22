@@ -2,27 +2,34 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 
 export const SITE_URL = "https://allok.fun";
 export const SITE_NAME = "allok";
+/** Las redes que existen. El pie, el JSON-LD y /llms.txt salen de aquí. */
+export const LINKEDIN = "https://www.linkedin.com/in/adrian-avila-molina";
+export const INSTAGRAM = "https://www.instagram.com/allok.growth";
+export const GITHUB = "https://github.com/adriaavila";
 
 /**
- * Two entities on purpose: `allok` is the company that sells REI, Vocero and
- * the agency; Adrian is the person who builds them and whose portfolio lives
- * at /portfolio. Emitted once in the root layout.
+ * Dos entidades a propósito: `allok` es la empresa y Adrián la persona que la hace. Los `sameAs` le dicen
+ * a Google y a las IA qué perfiles son de cada uno, que es como confirman de quién se habla. Sale una
+ * vez, en el layout raíz.
  */
 export function siteJsonLd() {
   return [
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": `${SITE_URL}/#allok`,
       name: "allok",
       url: SITE_URL,
       email: CONTACT_EMAIL,
       description:
-        "allok es la empresa de una persona, Adrián Ávila, que trabaja con agentes de IA: apps, webs y agentes de WhatsApp a medida para negocios, desde US$500.",
+        "allok es la empresa de una persona, Adrián Ávila, que trabaja con agentes de IA: diseña experiencias web, apps y agentes de WhatsApp a medida para negocios, desde US$500.",
+      logo: `${SITE_URL}/icon.svg`,
+      sameAs: [INSTAGRAM, "https://www.linkedin.com/company/81666869"],
       brand: { "@type": "Brand", name: "allok" },
       founder: { "@id": `${SITE_URL}/#adrian` },
       knowsLanguage: ["es", "en"],
       makesOffer: [
-        { "@type": "Offer", name: "Apps y webs a medida", url: `${SITE_URL}/a-medida` },
+        { "@type": "Offer", name: "Experiencias web y apps a medida", url: `${SITE_URL}/a-medida` },
         { "@type": "Offer", name: "Agente de IA para WhatsApp", url: `${SITE_URL}/agente-whatsapp` },
         { "@type": "Offer", name: "Rei, administración de edificios", url: "https://reiprop.tech" },
       ],
@@ -31,21 +38,24 @@ export function siteJsonLd() {
       "@context": "https://schema.org",
       "@type": "Person",
       "@id": `${SITE_URL}/#adrian`,
-      name: "Adrian Avila Molina",
+      name: "Adrián Ávila Molina",
+      alternateName: ["Adrian Avila", "Adrian Avila Molina"],
       url: SITE_URL,
       email: CONTACT_EMAIL,
-      jobTitle: "Industrial engineer · design engineer",
+      jobTitle: "Ingeniero industrial, diseña y programa software con IA",
       description:
-        "Industrial engineer who designs and builds commercial software: storefronts, CRMs, property platforms, booking apps and AI agents.",
+        "Ingeniero industrial que diseña y construye software para negocios: experiencias web, tiendas, CRM, administración de edificios, reservas y agentes de IA.",
+      worksFor: { "@id": `${SITE_URL}/#allok` },
       knowsAbout: [
-        "Product design",
-        "Design engineering",
+        "Diseño de experiencias web",
+        "Agentes de IA",
+        "WhatsApp Business API",
+        "CRM para WhatsApp",
+        "Posicionamiento en buscadores y en IA",
         "Next.js",
         "TypeScript",
-        "AI agents",
-        "Stripe",
       ],
-      sameAs: ["https://github.com/adriaavila"],
+      sameAs: [LINKEDIN, GITHUB],
     },
     {
       "@context": "https://schema.org",

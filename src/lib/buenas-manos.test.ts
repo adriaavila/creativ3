@@ -1,13 +1,15 @@
-import { join } from "node:path";
-import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { ManoViva, REPOSO, SOSTIENE, caida } from "../components/buenas-manos/movimiento";
-import { APPS, CONFIANZA, ESPALDA, SERVICIOS, IAS, META, PIE, TRAZO, WEBS } from "./buenas-manos";
+import { TRAMOS, marco, punta, trazar } from "../components/buenas-manos/trazo";
+import { APPS, CONFIANZA, ESPALDA, EXPERIENCIAS, META, PIE, PREGUNTA_POR_MI, RECONOCER, RESPUESTAS_CRM, SERVICIOS, TRAZO } from "./buenas-manos";
+import { preguntaNegocio, waSoltar } from "./buenas-manos-cliente";
+import { PREGUNTA_CRM } from "./pregunta-crm";
+import { SEO_PAGES, seoPath } from "./seo-pages";
 
 test("cada imagen que se muestra existe en public", () => {
-  for (const src of [ESPALDA, ...APPS.map((a) => a.pantalla), ...WEBS.map((w) => w.src)]) {
+  for (const src of [ESPALDA, ...APPS.map((a) => a.pantalla), ...EXPERIENCIAS.map((w) => w.src)]) {
     assert.ok(existsSync(`public${src}`), src);
   }
 });
@@ -20,9 +22,10 @@ test("lo de Meta va en texto: Tech Provider, sin Partner ni aval", () => {
 
 test("las páginas del pie existen y la pregunta para la IA lleva llms.txt", () => {
   for (const [, href] of PIE.flatMap((c) => [...c.enlaces])) {
-    if (href.startsWith("/")) assert.ok(existsSync(`src/app${href}/page.tsx`), href);
+    if (!href.startsWith("/") || href === "/llms.txt") continue;
+    assert.ok(existsSync(`src/app${href}/page.tsx`) || SEO_PAGES.some((p) => seoPath(p) === href), href);
   }
-  for (const ia of IAS) assert.match(decodeURIComponent(ia.href), /allok\.fun\/llms\.txt/);
+  assert.match(PREGUNTA_POR_MI, /allok\.fun\/llms\.txt/);
 });
 
 test("el agente cuesta lo mismo que en /precio y tiene su página", () => {
@@ -32,7 +35,7 @@ test("el agente cuesta lo mismo que en /precio y tiene su página", () => {
 });
 
 test("todo enlace es interno o https", () => {
-  for (const h of [...SERVICIOS.map((s) => s.href), ...WEBS.map((w) => w.href), ...APPS.flatMap((a) => (a.enlace ? [a.enlace.href] : []))]) {
+  for (const h of [...SERVICIOS.map((s) => s.href), ...EXPERIENCIAS.map((w) => w.href), ...APPS.flatMap((a) => (a.enlace ? [a.enlace.href] : []))]) {
     assert.match(h, /^(\/|https:\/\/)/);
   }
 });
@@ -55,8 +58,39 @@ test("el celular cae de arriba y llega derecho a las yemas", () => {
   assert.equal(Math.abs(fin.y) + Math.abs(fin.giro) + Math.abs(fin.ladeo), 0);
 });
 
-test("el lápiz no se levanta: la línea es un solo tramo", () => {
-  const fuente = readFileSync(join(process.cwd(), "src/components/buenas-manos/Trazo.tsx"), "utf8");
-  const linea = fuente.split("const LINEA =")[1]!.split(";")[0]!;
-  assert.equal((linea.match(/M\d/g) ?? []).length, 1);
+test("el lápiz no se levanta: una sola línea, sin saltos, en computadora y en celular", () => {
+  for (const [w, h] of [[1440, 860], [390, 780], [820, 1180]] as const) {
+    const m = marco(w, h);
+    const T = trazar(m);
+    assert.equal(T.corte.length, TRAMOS.length);
+    assert.equal(T.corte.at(-1), T.x.length - 1);
+    for (let i = 1; i < T.x.length; i++) {
+      const salto = Math.hypot(T.x[i]! - T.x[i - 1]!, T.y[i]! - T.y[i - 1]!);
+      assert.ok(salto < 24, `${w}x${h}: salto de ${salto.toFixed(0)} px en el punto ${i}`);
+    }
+    // La punta también avanza sin saltar, y termina en el canto izquierdo del celular.
+    const fin = punta(T, m, 1);
+    assert.ok(Math.abs(fin.x - T.x.at(-1)!) < 1 && Math.abs(fin.camara - 5 * m.salto) < 1);
+  }
+});
+
+test("cada experiencia dice qué se vive y qué deja, sin cifras que nadie midió", () => {
+  assert.equal(EXPERIENCIAS.length, 7);
+  for (const e of EXPERIENCIAS) assert.doesNotMatch(e.vive + e.deja, /\d|%/);
+});
+
+test("posicionamiento: nombra a las IA y no promete posiciones", () => {
+  const ia = SERVICIOS.find((s) => s.id === "ia");
+  assert.match(ia?.nombre ?? "", /IA y los buscadores/);
+  assert.doesNotMatch(JSON.stringify([ia, RECONOCER]), /garantiz|primer lugar|número uno/i);
+  assert.match(preguntaNegocio("Café Sol, Tarija"), /«Café Sol, Tarija».*fuentes/);
+});
+
+test("cada pregunta sugerida del CRM tiene su respuesta de ejemplo", () => {
+  const { chips, question } = PREGUNTA_CRM.es.box;
+  for (const q of chips) assert.ok(q === question || RESPUESTAS_CRM[q]?.length, q);
+});
+
+test("lo que se suelta llega escrito al WhatsApp", () => {
+  assert.match(decodeURIComponent(waSoltar("Los cobros")), /Quiero soltar esto: Los cobros\./);
 });

@@ -1,7 +1,8 @@
 import { DESDE, OBRAS, RUTAS } from "./agencia-web";
+import { CONTACT_EMAIL, WHATSAPP_NUMBER } from "./contact";
 import { CRM_APP_URL } from "./crm-app";
 import { FEATURES, MOMENTS_SITE, PRICE, SITE_FAQS, SITE_AGENT_CONTACT, SITE_REGISTER, TRUST } from "./pen-site";
-import { SITE_URL } from "./seo";
+import { GITHUB, INSTAGRAM, LINKEDIN, SITE_URL } from "./seo";
 import { SEO_PAGES, seoPath } from "./seo-pages";
 
 /**
@@ -18,11 +19,12 @@ export function llmsTxt(): string {
   return [
     "# allok",
     "",
-    "> allok es una empresa de una persona, Adrián Avila, que trabaja con agentes de IA: hace webs, sistemas y agentes de IA a medida para negocios desde US$500, y vende un producto propio, un agente de IA para el WhatsApp de un negocio que contesta, agenda y anota cada venta, y le pasa la conversación a una persona cuando hace falta. US$99 al mes, hasta 3 personas del equipo.",
+    "> allok es una empresa de una persona, Adrián Ávila, que trabaja con agentes de IA: diseña experiencias web, apps y agentes de IA a medida para negocios desde US$500, y vende un producto propio, un agente de IA para el WhatsApp de un negocio que contesta, agenda y anota cada venta, y le pasa la conversación a una persona cuando hace falta. US$99 al mes, hasta 3 personas del equipo.",
     "",
     "## Proyectos a medida",
     "",
-    `- Desde ${DESDE}, con precio cerrado antes de empezar. Webs y tiendas, sistemas para el día a día del equipo y agentes de IA.`,
+    `- Desde ${DESDE}, con precio cerrado antes de empezar. Experiencias web que venden (sitios, tiendas y landings), apps para el día a día del equipo y agentes de IA.`,
+    "- Que te encuentren las IA y los buscadores: información clara, igual en todos lados y con menciones en sitios de terceros. Se mide antes y después, sin prometer posiciones.",
     "- Hablas con Adrián de la primera conversación a la entrega.",
     ...OBRAS.filter((o) => o.status === "launched").map((o) => `- ${o.name} (${o.tipoEs}): ${o.lineaEs}`),
     link("Proyectos a medida", RUTAS.aMedida),
@@ -60,9 +62,15 @@ export function llmsTxt(): string {
     `- [Entrar](${CRM_APP_URL}/login)`,
     `- [Hablar con un agente por WhatsApp](${SITE_AGENT_CONTACT})`,
     "",
+    "## Quién es",
+    "",
+    `- Adrián Ávila Molina, ingeniero industrial. Diseña, decide y entrega cada proyecto. [LinkedIn](${LINKEDIN}) · [GitHub](${GITHUB})`,
+    `- allok en Instagram: ${INSTAGRAM}`,
+    `- Contacto: ${CONTACT_EMAIL} o WhatsApp +${WHATSAPP_NUMBER}`,
+    "",
     "## Páginas",
     "",
-    link("Inicio", "/", "qué hace Adrián, sus productos, webs, servicios y precios"),
+    link("Inicio", "/", "qué hace Adrián, sus productos, experiencias, servicios y precios"),
     link("La historia y todo el trabajo", "/historia", "los proyectos uno por uno, con su estado real"),
     link("Agente de IA para WhatsApp", RUTAS.agente, "el producto completo"),
     link("Proyectos a medida", RUTAS.aMedida),

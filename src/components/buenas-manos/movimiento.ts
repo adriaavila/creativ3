@@ -26,6 +26,9 @@ export const SOSTIENE: Curvas = { base: 0.1, medio: 0.05, anular: 0.08, menique:
 /** El empujón que hace girar el celular. */
 export const GIRO: Curvas = { base: 0.3, medio: -0.2, anular: -0.26, menique: -0.3, pulgar: 0.12 };
 
+/** Señalando para dibujar: el índice estirado y los demás recogidos. */
+export const DIBUJA: Curvas = { base: 0.03, medio: 0.2, anular: 0.24, menique: 0.22, pulgar: 0.16 };
+
 const FLOJO: Record<Dedo, [number, number]> = { base: [210, 17], medio: [92, 7.4], anular: [74, 6.4], menique: [60, 5.6], pulgar: [120, 12] };
 
 export class ManoViva {

@@ -11,8 +11,10 @@ export const OFFER = {
   product: "Un agente de WhatsApp que contesta, califica y agenda, con el CRM detrás",
   setup: { name: "Puesta en marcha", price: 199 },
   plans: [
+    { name: "Esencial", price: 49, period: "mes" },
     { name: "Completo", price: 99, period: "mes" },
-    { name: "A tu medida", price: 499, period: "mes", from: true },
+    { name: "Equipo", price: 199, period: "mes" },
+    { name: "A tu medida", price: 500, period: "proyecto", from: true },
   ],
 } as const;
 

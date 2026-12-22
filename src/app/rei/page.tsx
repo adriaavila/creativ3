@@ -118,12 +118,11 @@ export default function ReiPage() {
             >
               <div className="flex items-center justify-between">
                 <h3 className="display-sm text-xl">{plan.name}</h3>
-                {plan.featured ? <span className="mono text-[var(--lit-dawn)]">Más elegido</span> : null}
               </div>
               <p className="display mt-4 text-[48px]">
                 ${plan.price}
                 <span className="align-baseline text-[15px] font-normal tracking-normal opacity-65">
-                  {plan.period ? " /mes" : " una vez"}
+                  {plan.period ? " /mes" : plan.appPlan ? " una vez" : " por proyecto"}
                 </span>
               </p>
               <p className="mt-2.5 mb-5 text-[14.5px] opacity-70">{plan.line}</p>
@@ -134,7 +133,7 @@ export default function ReiPage() {
                 href={whatsappUrl(
                   plan.appPlan
                     ? `Hola, vengo de allok.fun. Quiero el plan ${plan.name} para mi inmobiliaria.`
-                    : `Hola, vengo de allok.fun. Quiero la implementación de allok (US$${plan.price}) para mi inmobiliaria.`,
+                    : "Hola, vengo de allok.fun. Quiero un proyecto a medida para mi inmobiliaria.",
                 )}
                 className={`allok-btn w-full !py-3.5 !text-[15px] ${
                   plan.featured

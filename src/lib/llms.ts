@@ -87,6 +87,8 @@ export function llmsTxt(): string {
     link("Precio", "/precio", "con una calculadora de cuántos clientes lo pagan"),
     ...comparisons,
     ...sectors,
+    link("allok CRM: el agente de IA para WhatsApp", "/crm", "qué trae, cómo funciona, planes y preguntas, en una página"),
+    link("allok CRM in English", "/en/crm"),
     "",
     "## Optional",
     "",

@@ -7,7 +7,7 @@ import type { Idioma } from "./idioma";
  * La portada en inglés: lo mismo que `buenas-manos.ts`, dicho como se dice en inglés. Lo que no es texto
  * (pantallas, colores, enlaces) sale del español, para que las dos versiones no se separen.
  */
-const APPS_EN: Record<string, Pick<es.AppEnMano, "frase" | "hechos" | "estado" | "alt"> & { nombre?: string; enlace?: string }> = {
+const APPS_EN: Record<string, Pick<es.AppEnMano, "frase" | "hechos" | "estado" | "alt"> & { nombre?: string; enlace?: string; href?: string }> = {
   rei: {
     frase: "Run a whole building from your phone.",
     hechos: ["Fees, receipts and expenses in one place", "Reads the photo of a bill and proposes the entry", "Every neighbor sees their balance from a link, with nothing to install"],
@@ -25,7 +25,8 @@ const APPS_EN: Record<string, Pick<es.AppEnMano, "frase" | "hechos" | "estado" |
     frase: "An AI agent answers your WhatsApp and books.",
     hechos: ["Answers with your business's facts and makes nothing up", "Books the appointment and notes it on the client's file", "Hands you the chat when it takes a person"],
     estado: "My own product, 7 days free",
-    enlace: "Try it with my business",
+    enlace: "See allok CRM",
+    href: "/en/crm",
     alt: "allok CRM's home with a freshly booked appointment and the chats waiting for a person, with sample data",
   },
   ainetworking: {
@@ -47,7 +48,8 @@ const APPS_EN: Record<string, Pick<es.AppEnMano, "frase" | "hechos" | "estado" |
 
 const APPS: readonly es.AppEnMano[] = es.APPS.map((a) => {
   const t = APPS_EN[a.id]!;
-  return { ...a, ...t, nombre: t.nombre ?? a.nombre, enlace: a.enlace && t.enlace ? { texto: t.enlace, href: a.enlace.href } : undefined };
+  const { href, ...texto } = t;
+  return { ...a, ...texto, nombre: t.nombre ?? a.nombre, enlace: a.enlace && t.enlace ? { texto: t.enlace, href: href ?? a.enlace.href } : undefined };
 });
 
 const VIVE: Record<string, readonly [vive: string, deja: string]> = {

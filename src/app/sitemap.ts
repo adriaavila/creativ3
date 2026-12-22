@@ -3,6 +3,7 @@ import { CASOS } from "@/lib/casos";
 import { NOTAS } from "@/lib/cuaderno";
 import { OBRAS_ARTE } from "@/lib/galeria";
 import { IDIOMAS, PAGINAS, ruta, type EnDos, type Pagina } from "@/lib/idioma";
+import { PRODUCT_LOCALES, PRODUCT_PATH } from "@/lib/producto";
 import { SITE_URL } from "@/lib/seo";
 import { SEO_PAGES, seoPath } from "@/lib/seo-pages";
 
@@ -28,6 +29,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const core: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/precio`, lastModified: now, changeFrequency: "monthly", priority: 0.95 },
     { url: `${SITE_URL}/agente-whatsapp`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    // allok CRM, en sus dos idiomas (lib/producto.ts).
+    ...PRODUCT_LOCALES.map((l) => ({
+      url: `${SITE_URL}${PRODUCT_PATH[l]}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.95,
+      alternates: { languages: Object.fromEntries(PRODUCT_LOCALES.map((x) => [x, `${SITE_URL}${PRODUCT_PATH[x]}`])) },
+    })),
   ];
 
   const legal: MetadataRoute.Sitemap = [

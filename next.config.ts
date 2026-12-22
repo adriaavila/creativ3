@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { CRM_APP_URL } from "./src/lib/crm-app";
 
 /** Las fichas de /work que hoy se cuentan como historia. */
 const FICHAS = {
@@ -33,10 +34,16 @@ const nextConfig: NextConfig = {
       { source: "/trabajo", destination: "/casos", permanent: false },
       { source: "/portfolio", destination: "/casos", permanent: false },
       { source: "/whatsapp", destination: "/agente-whatsapp", permanent: true },
-      // `/crm` y la página del producto vendían lo mismo con dos rejillas de
-      // precio. Desde 2026-10 el producto vive en /agente-whatsapp y la
-      // portada vende proyectos; esto se queda por los enlaces vivos.
-      { source: "/crm", destination: "/agente-whatsapp", permanent: true },
+      // `/crm` llevaba a /agente-whatsapp desde 2026-10. El 2026-12-22 Adrián
+      // pidió que la página de producto sea allok CRM: /crm vuelve a ser una
+      // página (src/app/crm) y la dirección de prueba, /producto, lleva a ella.
+      { source: "/producto", destination: "/crm", permanent: false },
+      // Entrar y registrarse con direcciones propias de allok.fun (Adrián, 2026-12-22: «con mente en
+      // tener todo ordenado cuando tenga dominio propio»). Los botones del sitio apuntan aquí; si la app
+      // cambia de dominio, solo cambia CRM_APP_URL. La consulta (?plan=, utm…) pasa tal cual.
+      { source: "/login", destination: `${CRM_APP_URL}/login`, permanent: false },
+      { source: "/signup", destination: `${CRM_APP_URL}/register`, permanent: false },
+      { source: "/en/product", destination: "/en/crm", permanent: false },
       { source: "/cotizar", destination: "/#contacto", permanent: false },
       // allok Desk fue el producto anterior; /desk daba 404 y /es/desk seguía vivo.
       { source: "/desk", destination: "/agente-whatsapp", permanent: true },

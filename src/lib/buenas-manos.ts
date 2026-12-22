@@ -31,6 +31,17 @@ export type AppEnMano = {
 
 export const APPS: readonly AppEnMano[] = [
   {
+    id: "allok-crm",
+    nombre: "allok CRM",
+    frase: "Un agente de IA contesta tu WhatsApp y agenda.",
+    hechos: ["Responde con los datos de tu negocio y no inventa", "Agenda la cita y la anota en la ficha del cliente", "Te pasa la conversación cuando hace falta una persona"],
+    estado: "Producto propio, 7 días gratis",
+    enlace: { texto: "Probar con mi negocio", href: "/agente-whatsapp#tu-demo" },
+    pantalla: `${V3D}/pantalla-allok.webp`,
+    alt: "Inicio de allok CRM con una cita recién agendada y las conversaciones que esperan a una persona, con datos de ejemplo",
+    color: [0.5, 0.64, 1],
+  },
+  {
     id: "rei",
     nombre: "Rei",
     frase: "Administra un edificio completo desde el celular.",
@@ -50,17 +61,6 @@ export const APPS: readonly AppEnMano[] = [
     pantalla: `${V3D}/pantalla-nodria.webp`,
     alt: "Pantalla de Nodria con los pendientes del día y el botón para grabar una nota de voz, con datos de ejemplo",
     color: [0.86, 0.36, 1],
-  },
-  {
-    id: "allok-crm",
-    nombre: "allok CRM",
-    frase: "Un agente de IA contesta tu WhatsApp y agenda.",
-    hechos: ["Responde con los datos de tu negocio y no inventa", "Agenda la cita y la anota en la ficha del cliente", "Te pasa la conversación cuando hace falta una persona"],
-    estado: "Producto propio, 7 días gratis",
-    enlace: { texto: "Probar con mi negocio", href: "/agente-whatsapp#tu-demo" },
-    pantalla: `${V3D}/pantalla-allok.webp`,
-    alt: "Inicio de allok CRM con una cita recién agendada y las conversaciones que esperan a una persona, con datos de ejemplo",
-    color: [0.5, 0.64, 1],
   },
   {
     id: "ainetworking",

@@ -1,14 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Idioma } from "@/lib/idioma";
 
 /**
  * «Pregúntale a tu CRM», para tocar: las tres preguntas sugeridas del CRM con respuestas de ejemplo que
  * se escriben solas. Si alguien escribe la suya, se le dice la verdad: eso se contesta con sus datos.
  */
-type Props = { respuestas: Record<string, readonly string[]>; primera: string; probar: { texto: string; href: string } };
+const T = {
+  es: { ejemplos: "Preguntas de ejemplo", propia: "Escribe tu propia pregunta", tuya: "O escribe la tuya", preguntar: "Preguntar", nota: "Ejemplo con datos inventados. En tu cuenta contesta con los tuyos, y solo con los tuyos.", honesta: ["Esa la contesta tu CRM, con tus chats, tus citas y tus ventas.", "Aquí todavía no conozco tu negocio."] },
+  en: { ejemplos: "Sample questions", propia: "Write your own question", tuya: "Or write your own", preguntar: "Ask", nota: "A sample with made-up data. In your account it answers with yours, and only yours.", honesta: ["Your CRM answers that one, with your chats, your appointments and your sales.", "Here I don't know your business yet."] },
+};
+type Props = { idioma: Idioma; respuestas: Record<string, readonly string[]>; primera: string; probar: { texto: string; href: string } };
 
-export default function Pregunta({ respuestas, primera, probar }: Props) {
+export default function Pregunta({ idioma, respuestas, primera, probar }: Props) {
+  const t = T[idioma];
   const preguntas = Object.keys(respuestas);
   const [sel, setSel] = useState(primera);
   const [propia, setPropia] = useState("");
@@ -51,7 +57,7 @@ export default function Pregunta({ respuestas, primera, probar }: Props) {
   const antes = (i: number) => lineas!.slice(0, i).join("").length;
   return (
     <div className="bm-preg" ref={caja}>
-      <div className="bm-preg-botones" role="group" aria-label="Preguntas de ejemplo">
+      <div className="bm-preg-botones" role="group" aria-label={t.ejemplos}>
         {preguntas.map((q) => (
           <button key={q} type="button" aria-pressed={q === sel} onClick={() => elegir(q)}>
             {q}
@@ -64,10 +70,10 @@ export default function Pregunta({ respuestas, primera, probar }: Props) {
           }}
         >
           <label className="bm-oculto" htmlFor="bm-propia">
-            Escribe tu propia pregunta
+            {t.propia}
           </label>
-          <input id="bm-propia" value={propia} maxLength={90} placeholder="O escribe la tuya" onChange={(e) => setPropia(e.target.value)} />
-          <button type="submit">Preguntar</button>
+          <input id="bm-propia" value={propia} maxLength={90} placeholder={t.tuya} onChange={(e) => setPropia(e.target.value)} />
+          <button type="submit">{t.preguntar}</button>
         </form>
       </div>
       <div className="bm-preg-resp" aria-live="polite">
@@ -88,13 +94,14 @@ export default function Pregunta({ respuestas, primera, probar }: Props) {
                 );
               })}
             </ul>
-            <p className="bm-preg-nota">Ejemplo con datos inventados. En tu cuenta contesta con los tuyos, y solo con los tuyos.</p>
+            <p className="bm-preg-nota">{t.nota}</p>
           </>
         ) : (
           <>
             <ul>
-              <li>Esa la contesta tu CRM, con tus chats, tus citas y tus ventas.</li>
-              <li>Aquí todavía no conozco tu negocio.</li>
+              {t.honesta.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
             </ul>
             <p>
               <a className="bm-enlace" href={probar.href}>

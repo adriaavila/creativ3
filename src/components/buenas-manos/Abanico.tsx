@@ -6,7 +6,7 @@ import Image from "next/image";
 type Carta = { id: string; nombre: string; tipo: string; vive: string; deja: string; src: string; href: string };
 
 /** «Una buena mano»: las experiencias como cartas. Al llegar se reparten; la que señalas sube y cuenta qué se vive y qué deja. */
-export default function Abanico({ cartas }: { cartas: Carta[] }) {
+export default function Abanico({ cartas, llega, negocio }: { cartas: Carta[]; llega: string; negocio: string }) {
   const ref = useRef<HTMLUListElement>(null);
   const medio = (cartas.length - 1) / 2;
   const [i, setI] = useState(Math.floor(medio));
@@ -39,7 +39,7 @@ export default function Abanico({ cartas }: { cartas: Carta[] }) {
       </ul>
       <div className="bm-mano-pie" aria-live="polite">
         <p>
-          <span>Quien llega</span>
+          <span>{llega}</span>
           {w.vive}
         </p>
         <p className="bm-mano-nombre">
@@ -47,7 +47,7 @@ export default function Abanico({ cartas }: { cartas: Carta[] }) {
           <span>{w.tipo}</span>
         </p>
         <p>
-          <span>El negocio</span>
+          <span>{negocio}</span>
           {w.deja}
         </p>
       </div>

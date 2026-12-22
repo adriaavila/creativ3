@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Otras } from "@/components/buenas-manos/paginas/Agente";
 import PenDemo from "@/components/pen/PenDemo";
 import { FEATURE_FRAMES } from "@/components/pen/site/Frames";
 import Moments from "@/components/pen/site/Moments";
@@ -25,14 +26,8 @@ import {
 import { KOMMO } from "@/lib/pen-variants";
 import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
 
-// El sitio de producto del agente de WhatsApp. Fue la portada del 9 al 20 de diciembre de 2026;
-// desde entonces la portada es la agencia (Adrián: «la web enfocada en la agencia y los productos
-// en otras páginas como ofertas individuales») y este sitio vive aquí entero.
-// Historia original: la portada era el sitio de producto de allok (9 de diciembre de 2026). Adrián
-// eligió «La factura» y pidió un sitio completo y AI-native con sentry.io/welcome
-// de inspiración y las manos de vuelta en la portada; vio el prototipo y dijo
-// «me gusta, constrúyelo». Su trabajo freelance se va a otra web; su cuaderno
-// sigue en /adrian.
+// El sitio de producto del agente de WhatsApp. Fue la portada del 9 al 20 de diciembre de 2026; desde
+// entonces la portada es la agencia y los productos tienen su propia página.
 
 const TITLE = "allok · Un agente de IA para tu WhatsApp";
 const DESCRIPTION =
@@ -83,7 +78,6 @@ export default function AgenteWhatsApp() {
           return (
             <article key={f.id} id={f.id} className={i % 2 ? "site-feature is-flip" : "site-feature"} aria-labelledby={`${f.id}-title`}>
               <div className="site-feature-text">
-                <p className="pen-label">{f.label}</p>
                 <h3 id={`${f.id}-title`} className="site-feature-title">
                   {f.title}
                 </h3>
@@ -183,7 +177,6 @@ export default function AgenteWhatsApp() {
 
       <section className="pen-section site-bill" id="factura" aria-labelledby="factura-title">
         <div className="site-bill-text">
-          <p className="pen-label">{FACTURA.label}</p>
           <h2 id="factura-title" className="pen-h2">
             {FACTURA.title}{" "}
             <em>
@@ -229,6 +222,8 @@ export default function AgenteWhatsApp() {
           ))}
         </dl>
       </section>
+
+      <Otras titulo="Míralo en tu negocio." />
 
       <section className="site-end" id="final" aria-labelledby="final-title">
         <h2 id="final-title" className="site-end-word">

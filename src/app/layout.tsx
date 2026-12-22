@@ -97,48 +97,21 @@ export const metadata: Metadata = {
   },
 };
 
-// allok.fun habla inglés (Adrián, 2026-11-27: «todo en inglés»). Las páginas de producto y de
-// búsqueda en español siguen aquí hasta mudarse a whatsapp.allok.fun; mientras, este script les
-// pone `lang="es"`.
-const SPANISH_SECTIONS = [
-  // La portada: en español desde el 2026-12-06; desde el 2026-12-20 es la web de agencia.
-  "",
-  // Las variantes de la portada en prueba (2026-12-08), en español como la portada.
-  "prototipos",
-  // El precio del sitio de producto (2026-12-09).
-  "precio",
-  // La web de agencia (2026-12-20): sus dos páginas de oferta, en español como la portada.
-  "a-medida",
-  "productos",
-  "es",
-  "casos",
-  "agente-whatsapp",
-  "rei",
-  "vocero",
-  "agencia",
-  "alternativa-a",
-  "whatsapp-para",
-  "para",
-  "conectar-whatsapp",
-  "eliminacion-de-datos",
-  "embedded-whatsapp",
-  "pago",
-  "ops",
-  "ops-login",
-];
+// allok.fun está en español en la raíz y en inglés bajo /en (Adrián, 2026-12-22). El HTML sale en
+// español, que es lo que Google lee en casi todas las páginas, y este script pone `lang="en"` en las
+// secciones que están en inglés.
+const SECCIONES_EN_INGLES = ["en", "projects", "sign-in"];
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Leer la petición aquí (headers/cookies) vuelve dinámico todo el sitio:
-  // cada visita sería una función en Vercel. El HTML sale en inglés, que es lo
-  // que Google lee en la portada y el portafolio, y este script corrige `lang`
-  // antes de pintar en las secciones en español.
-  const setLang = `if(${JSON.stringify(SPANISH_SECTIONS)}.includes(location.pathname.split("/")[1]))document.documentElement.lang="es"`;
+  // Leer la petición aquí (headers/cookies) vuelve dinámico todo el sitio: cada visita sería una función
+  // en Vercel. Por eso el idioma se corrige en el navegador, antes de pintar.
+  const setLang = `if(${JSON.stringify(SECCIONES_EN_INGLES)}.includes(location.pathname.split("/")[1]))document.documentElement.lang="en"`;
   return (
-    <html lang="en" suppressHydrationWarning className={`${jetbrains.variable} ${geist.variable} ${archivo.variable}`}>
+    <html lang="es" suppressHydrationWarning className={`${jetbrains.variable} ${geist.variable} ${archivo.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: setLang }} />
       </head>

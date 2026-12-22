@@ -2,10 +2,17 @@
 
 import { useRef, useState } from "react";
 import { SOLTAR, waSoltar } from "@/lib/buenas-manos-cliente";
+import type { Idioma } from "@/lib/idioma";
 import { DESCARGA } from "./Manos3D";
 
+const T = {
+  es: { otra: "Otra cosa que quieras soltar", corta: "Otra cosa", contar: "Contarlo por WhatsApp", hola: "Cuéntame tu negocio", listo: (c: string) => `«${c}» ya está en buenas manos. El mensaje va escrito, solo falta que me cuentes cómo lo haces hoy.` },
+  en: { otra: "Something else you want to let go of", corta: "Something else", contar: "Tell me on WhatsApp", hola: "Tell me about your business", listo: (c: string) => `“${c}” is in good hands now. The message is written; just tell me how you do it today.` },
+};
+
 /** «Suéltalo»: eliges algo, cae entre las dos manos y ellas lo atajan. Lo que sigue es un mensaje ya escrito. */
-export default function Soltar({ pista }: { pista: string }) {
+export default function Soltar({ pista, idioma }: { pista: string; idioma: Idioma }) {
+  const t = T[idioma];
   const [cosa, setCosa] = useState("");
   const [otra, setOtra] = useState("");
   const caja = useRef<HTMLDivElement>(null);
@@ -41,7 +48,7 @@ export default function Soltar({ pista }: { pista: string }) {
   return (
     <div className="bm-soltar" ref={caja}>
       <div className="bm-soltar-cosas" role="group" aria-labelledby="bm-pie-t">
-        {SOLTAR.map((c) => (
+        {SOLTAR[idioma].map((c) => (
           <button key={c} type="button" aria-pressed={c === cosa} onClick={(e) => soltar(c, e.currentTarget)}>
             {c}
           </button>
@@ -54,16 +61,16 @@ export default function Soltar({ pista }: { pista: string }) {
           }}
         >
           <label className="bm-oculto" htmlFor="bm-otra">
-            Otra cosa que quieras soltar
+            {t.otra}
           </label>
-          <input id="bm-otra" value={otra} maxLength={60} placeholder="Otra cosa" onChange={(e) => setOtra(e.target.value)} />
+          <input id="bm-otra" value={otra} maxLength={60} placeholder={t.corta} onChange={(e) => setOtra(e.target.value)} />
         </form>
       </div>
-      <a className="bm-btn" href={waSoltar(cosa)} target="_blank" rel="noopener noreferrer">
-        {cosa ? "Contarlo por WhatsApp" : "Cuéntame tu negocio"}
+      <a className="bm-btn" href={waSoltar(cosa, idioma)} target="_blank" rel="noopener noreferrer">
+        {cosa ? t.contar : t.hola}
       </a>
       <p className="bm-soltar-nota" aria-live="polite">
-        {cosa ? `«${cosa}» ya está en buenas manos. El mensaje va escrito, solo falta que me cuentes cómo lo haces hoy.` : ""}
+        {cosa ? t.listo(cosa) : ""}
       </p>
     </div>
   );

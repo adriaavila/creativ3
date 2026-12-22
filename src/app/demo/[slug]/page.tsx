@@ -4,8 +4,7 @@ import { notFound } from "next/navigation";
 import DemoChat from "@/components/allok/DemoChat";
 import DemoCta from "@/components/allok/DemoCta";
 import { Lockup } from "@/components/allok/Marks";
-import { Dot } from "@/components/allok/SeoBlocks";
-import SiteFooter from "@/components/allok/SiteFooter";
+import Pie from "@/components/buenas-manos/Pie";
 import { demoCta, greeting, sectorKind, suggestedQuestions } from "@/lib/demo-agent";
 import { getDemoAgent } from "@/lib/demo-db";
 import { FROM_PRICE } from "@/lib/plans";
@@ -112,7 +111,7 @@ export default async function DemoPage({ params, searchParams }: PageProps<"/dem
                   ]
               ).map((line) => (
                 <li key={line} className="flex gap-3">
-                  <Dot />
+                  <span className="mt-[8px] size-[5px] shrink-0 rounded-full bg-[#1f4bff]" aria-hidden="true" />
                   <span className="text-pretty">{line}</span>
                 </li>
               ))}
@@ -158,7 +157,7 @@ export default async function DemoPage({ params, searchParams }: PageProps<"/dem
         )}
       </section>
 
-      <SiteFooter />
+      <Pie manos={false} />
     </div>
   );
 }

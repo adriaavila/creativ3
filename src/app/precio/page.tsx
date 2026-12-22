@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CostoMeta from "@/components/pen/variants/CostoMeta";
 import PayoffSentence from "@/components/pen/variants/PayoffSentence";
 import PlanLadder from "@/components/pen/variants/PlanLadder";
 import SiteShell from "@/components/pen/site/SiteShell";
@@ -24,14 +25,13 @@ export default function Page() {
     <SiteShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(COST_FAQS.map((f) => ({ q: f.q, a: f.a })))) }} />
 
-      <section className="pen-hero is-product is-answer" data-pen-pad data-pen-column aria-labelledby="pen-title">
-        <p className="pen-label">Precio de un agente de IA para WhatsApp</p>
-        <h1 id="pen-title" className="pen-display" data-pen="start">
+      <section className="pen-hero is-product is-answer" data-pen-pad data-pen-column aria-labelledby="pen-title" data-noche>
+        <h1 id="pen-title" className="pen-display">
           ¿Cuánto cuesta un agente de IA para <em>WhatsApp?</em>
         </h1>
         <div className="pen-answer">
           <p className="pen-answer-price">
-            <span data-pen="underline">Desde US${FROM_PRICE} al mes.</span>
+            <span data-pen="start">Desde US${FROM_PRICE} al mes.</span>
           </p>
           <p className="pen-answer-note">
             Tres planes que contratas tú y proyectos a medida desde US$500. US$99 con hasta 3 personas y la configuración gratis; US$199 para
@@ -50,7 +50,6 @@ export default function Page() {
 
       <section className="pen-section" id="planes" aria-labelledby="pen-plans-title">
         <header className="pen-head">
-          <p className="pen-label">Los planes</p>
           <h2 id="pen-plans-title" className="pen-h2">
             Paga por tu equipo, no por cada <em>persona.</em>
           </h2>
@@ -60,7 +59,6 @@ export default function Page() {
 
       <section className="pen-section" id="cuenta" aria-labelledby="pen-payoff-title">
         <header className="pen-head">
-          <p className="pen-label">Haz la cuenta</p>
           <h2 id="pen-payoff-title" className="pen-h2">
             ¿Con cuántos clientes se <em>paga?</em>
           </h2>
@@ -70,7 +68,6 @@ export default function Page() {
 
       <section className="pen-section" aria-labelledby="pen-bill-title">
         <header className="pen-head">
-          <p className="pen-label">Todo a la vista</p>
           <h2 id="pen-bill-title" className="pen-h2">
             Lo que pagas, y a <em>quién.</em>
           </h2>
@@ -86,9 +83,21 @@ export default function Page() {
         </dl>
       </section>
 
+      <section className="pen-section" id="mensajes" aria-labelledby="pen-meta-title">
+        <header className="pen-head">
+          <h2 id="pen-meta-title" className="pen-h2">
+            Lo que Meta te cobraría aparte.
+          </h2>
+          <p className="pen-sub">
+            Los primeros 1.000 mensajes de servicio de cada mes son gratis por número. Lo que llega desde un anuncio de clic a WhatsApp no paga
+            mensajes durante 72 horas.
+          </p>
+        </header>
+        <CostoMeta />
+      </section>
+
       <section className="pen-section" aria-labelledby="pen-others-title">
         <header className="pen-head">
-          <p className="pen-label">Las otras formas</p>
           <h2 id="pen-others-title" className="pen-h2">
             Lo que cuesta resolverlo de otra <em>manera.</em>
           </h2>
@@ -114,7 +123,6 @@ export default function Page() {
 
       <section className="pen-section" id="preguntas" aria-labelledby="pen-faq-title">
         <header className="pen-head">
-          <p className="pen-label">Sobre el precio</p>
           <h2 id="pen-faq-title" className="pen-h2">
             Lo que todos <em>preguntan.</em>
           </h2>
@@ -130,7 +138,6 @@ export default function Page() {
       </section>
 
       <section className="pen-end" aria-labelledby="pen-end-title">
-        <p className="pen-label">Desde US${FROM_PRICE} al mes, después</p>
         <h2 id="pen-end-title" className="pen-h2 is-big">
           La primera semana va por mi <em>cuenta.</em>
         </h2>

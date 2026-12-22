@@ -1,6 +1,6 @@
 import { DESDE, obra } from "./agencia-web";
 import { pide } from "./buenas-manos-cliente";
-import { SEO_PAGES, seoPath } from "./seo-pages";
+import type { EnDos, Pagina } from "./idioma";
 
 /**
  * La portada de allok.fun: «Suéltalo. Está en buenas manos.» (22 de diciembre de 2026).
@@ -8,6 +8,8 @@ import { SEO_PAGES, seoPath } from "./seo-pages";
  * las webs en imágenes, llegar fácil a los servicios y enseñar por qué confiar. El mismo día pidió que
  * las webs se cuenten como experiencias con resultado, que «Con IA, sin levantar el lápiz» sea lo
  * principal, y que el posicionamiento hable de las IA además de los buscadores.
+ *
+ * Aquí está el español; `buenas-manos.en.ts` dice lo mismo en inglés y las pruebas revisan que no falte nada.
  *
  * Reglas: cada frase sale de lo que el producto hace hoy. Nada de métricas de clientes sin su
  * permiso, nada de logos de Meta ni la palabra «Partner».
@@ -101,9 +103,8 @@ const VIVE: readonly [id: string, vive: string, deja: string][] = [
 ];
 export const EXPERIENCIAS = VIVE.map(([id, vive, deja]) => {
   const o = obra(id);
-  return { id, nombre: o.name, tipo: o.tipoEs, vive, deja, src: `/projects/${id}/01-desktop.jpg`, href: o.liveUrl ?? `/work/${id}` };
+  return { id, nombre: o.name, tipo: o.tipoEs, vive, deja, src: `/projects/${id}/01-desktop.jpg`, href: o.liveUrl! };
 });
-
 
 export const SERVICIOS = [
   { id: "app", nombre: "Una app para tu operación", detalle: "Entro como un ingeniero más de tu equipo, conecto los sistemas que ya usas y construyo el que falta.", precio: `Desde ${DESDE}`, href: pide("Quiero una app para mi operación. Hoy lo hacemos así: ") },
@@ -165,12 +166,17 @@ export const RESPUESTAS_CRM: Record<string, readonly string[]> = {
   ],
 };
 
-/** La cabecera: primero las historias, después cómo se trabaja y lo que ya está listo para usar. */
-export const MENU = [
-  { nombre: "Historias", href: "/casos" },
-  { nombre: "Cómo trabajo", href: "/a-medida" },
-  { nombre: "Productos", href: "/productos" },
-] as const;
+/**
+ * El menú (Adrián, 22 de diciembre de 2026): «del header deja solo productos y añade conocer». Conocer abre
+ * las tres páginas que cuentan quién hace esto. El pie lleva las mismas y nada más: las páginas por sector y
+ * las comparaciones se enlazan desde /agente-whatsapp y viven en el mapa del sitio.
+ */
+export const CONOCER: readonly { pagina: Pagina; nombre: EnDos<string>; que: EnDos<string> }[] = [
+  { pagina: "historias", nombre: { es: "Historias", en: "Stories" }, que: { es: "Negocios contados desde adentro", en: "Businesses, told from the inside" } },
+  { pagina: "galeria", nombre: { es: "Galería", en: "Gallery" }, que: { es: "Obras para tocar", en: "Art you can touch" } },
+  { pagina: "cuaderno", nombre: { es: "Cuaderno", en: "Notebook" }, que: { es: "Lo que aprendo construyendo", en: "What building teaches me" } },
+];
+export const PRODUCTOS_MENU: EnDos<string> = { es: "Productos", en: "Products" };
 
 export const CONFIANZA = [
   { titulo: "Hablas con quien lo construye", cuerpo: "La misma persona diseña, decide y entrega. No hay un vendedor en el medio." },
@@ -178,11 +184,3 @@ export const CONFIANZA = [
   { titulo: "Tus claves van cifradas", cuerpo: "Las credenciales de tu WhatsApp se guardan cifradas y nunca se muestran completas." },
   { titulo: "El estado real de cada proyecto", cuerpo: "Lo que está en uso dice en uso. Lo que es beta dice beta." },
 ] as const;
-
-/** El pie: qué contratar, para quién y contra qué se compara. Todas las rutas existen. */
-export const PIE: readonly { titulo: string; enlaces: readonly (readonly [string, string])[] }[] = [
-  { titulo: "Contratar", enlaces: [["Cómo trabajo", "/a-medida"], ["Agente para WhatsApp", "/agente-whatsapp"], ["Precios", "/precio"], ["Productos", "/productos"]] },
-  { titulo: "WhatsApp para", enlaces: SEO_PAGES.filter((p) => p.kind === "vertical").map((p) => [p.h1.replace("WhatsApp para ", "").replace(/^./, (c) => c.toUpperCase()), seoPath(p)] as const) },
-  { titulo: "Alternativa a", enlaces: SEO_PAGES.filter((p) => p.kind === "comparison").map((p) => [p.h1.replace("Alternativa a ", "").replace(" para WhatsApp", ""), seoPath(p)] as const) },
-  { titulo: "Conocer", enlaces: [["Historias", "/casos"], ["Todo el trabajo", "/historia"], ["Lab", "/lab"], ["Cuaderno", "/adrian"], ["Para agentes de IA", "/llms.txt"]] },
-];

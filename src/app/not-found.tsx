@@ -1,53 +1,35 @@
 import type { Metadata } from "next";
-import Shell from "@/components/ak/Shell";
-import CabeceraPortada from "@/components/vitrina/CabeceraPortada";
-import { Pie } from "@/components/vitrina/Cierre";
-import CierreLazo from "@/components/vitrina/CierreLazo";
-import ManosTrazo from "@/components/vitrina/ManosTrazo";
-import { prefill, whatsappUrl } from "@/lib/contact";
+import Link from "next/link";
+import Marco from "@/components/buenas-manos/Marco";
+import { ruta } from "@/lib/idioma";
 
 export const metadata: Metadata = {
-  title: { absolute: "Nothing here · allok" },
+  title: { absolute: "Aquí no hay nada · allok" },
   robots: { index: false },
 };
 
-/**
- * La página que no existe, con la misma mano que la portada: el dibujo de las
- * manos con el lazo abierto (un toque lo cierra, como en el cierre de la
- * portada) y tres salidas. Antes era el 404 blanco de Next, en inglés.
- */
+/** La página que no existe, en los dos idiomas a la vez: aquí no se sabe de cuál venía. */
 export default function NotFound() {
   return (
-    <Shell>
-      <CabeceraPortada />
-      <main id="contenido" className="no-existe">
-        <section className="closer cierre" data-theme="ink" aria-labelledby="no-existe-titulo">
-          <CierreLazo>
-            <ManosTrazo />
-          </CierreLazo>
-          <div className="cierre-cuerpo">
-            <p className="label">404</p>
-            <h1 id="no-existe-titulo" className="headline cierre-titulo">
-              Nothing here.
-            </h1>
-            <p className="cierre-bio">This page doesn&apos;t exist or has moved.</p>
-            <nav className="no-existe-salidas" aria-label="Ways out">
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple: next/link aquí sumaba JS a la portada */}
-              <a className="btn btn-primary" href="/">
-                Back home
-              </a>
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- ídem */}
-              <a className="btn btn-outline" href="/work">
-                All the work
-              </a>
-              <a className="btn btn-link" href={whatsappUrl(prefill())} target="_blank" rel="noopener noreferrer">
-                Message me on WhatsApp
-              </a>
-            </nav>
-          </div>
-        </section>
-      </main>
-      <Pie />
-    </Shell>
+    <Marco idioma="es" pagina="inicio">
+      <section className="bm-abre bm-nada" aria-labelledby="bm-nada-t">
+        <h1 id="bm-nada-t" className="bm-h1">
+          Aquí no hay nada.
+        </h1>
+        <p>Esta página no existe o se mudó.</p>
+        <p lang="en">This page doesn&apos;t exist or has moved.</p>
+        <nav aria-label="Salidas">
+          <Link className="bm-btn" href={ruta("inicio", "es")}>
+            Ir al inicio
+          </Link>
+          <Link className="bm-enlace" href={ruta("galeria", "es")}>
+            Tocar las obras
+          </Link>
+          <Link className="bm-enlace" href={ruta("inicio", "en")} hrefLang="en" lang="en">
+            Go home in English
+          </Link>
+        </nav>
+      </section>
+    </Marco>
   );
 }

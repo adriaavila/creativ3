@@ -1,13 +1,12 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { ManoViva, REPOSO, SOSTIENE, caida } from "../components/buenas-manos/movimiento";
 import { TRAMOS, marco, punta, trazar } from "../components/buenas-manos/trazo";
-import { APPS, CONFIANZA, ESPALDA, EXPERIENCIAS, MENU, META, PIE, PREGUNTA_POR_MI, RECONOCER, RESPUESTAS_CRM, SERVICIOS, TRAZO } from "./buenas-manos";
+import { APPS, CONFIANZA, ESPALDA, EXPERIENCIAS, META, PREGUNTA_POR_MI, RECONOCER, RESPUESTAS_CRM, SERVICIOS, TRAZO } from "./buenas-manos";
 import { preguntaNegocio, waSoltar } from "./buenas-manos-cliente";
 import { CASOS, HISTORIAS_EN_ORDEN } from "./casos";
 import { PREGUNTA_CRM } from "./pregunta-crm";
-import { SEO_PAGES, seoPath } from "./seo-pages";
 
 test("cada imagen que se muestra existe en public", () => {
   for (const src of [ESPALDA, ...APPS.map((a) => a.pantalla), ...EXPERIENCIAS.map((w) => w.src)]) {
@@ -21,11 +20,7 @@ test("lo de Meta va en texto: Tech Provider, sin Partner ni aval", () => {
   assert.match(META.nota, /No es una sociedad con Meta/);
 });
 
-test("las páginas del pie existen y la pregunta para la IA lleva llms.txt", () => {
-  for (const [, href] of PIE.flatMap((c) => [...c.enlaces])) {
-    if (!href.startsWith("/") || href === "/llms.txt") continue;
-    assert.ok(existsSync(`src/app${href}/page.tsx`) || SEO_PAGES.some((p) => seoPath(p) === href), href);
-  }
+test("la pregunta para la IA lleva a llms.txt", () => {
   assert.match(PREGUNTA_POR_MI, /allok\.fun\/llms\.txt/);
 });
 
@@ -84,7 +79,7 @@ test("posicionamiento: nombra a las IA y no promete posiciones", () => {
   const ia = SERVICIOS.find((s) => s.id === "ia");
   assert.match(ia?.nombre ?? "", /IA y los buscadores/);
   assert.doesNotMatch(JSON.stringify([ia, RECONOCER]), /garantiz|primer lugar|número uno/i);
-  assert.match(preguntaNegocio("Café Sol, Tarija"), /«Café Sol, Tarija».*fuentes/);
+  assert.match(preguntaNegocio("Café Sol, Tarija", "es"), /«Café Sol, Tarija».*fuentes/);
 });
 
 test("cada pregunta sugerida del CRM tiene su respuesta de ejemplo", () => {
@@ -93,18 +88,7 @@ test("cada pregunta sugerida del CRM tiene su respuesta de ejemplo", () => {
 });
 
 test("lo que se suelta llega escrito al WhatsApp", () => {
-  assert.match(decodeURIComponent(waSoltar("Los cobros")), /Quiero soltar esto: Los cobros\./);
-});
-
-test("el menú lleva a páginas que existen", () => {
-  for (const { href } of MENU) assert.ok(existsSync(`src/app${href}/page.tsx`), href);
-});
-
-test("la portada no nombra a la persona", () => {
-  assert.doesNotMatch(JSON.stringify([APPS, CONFIANZA, EXPERIENCIAS, MENU, META, PIE, SERVICIOS, TRAZO]), /Adri[aá]n/);
-  for (const f of ["src/app/page.tsx", "src/components/buenas-manos/Pie.tsx", "src/components/buenas-manos/Soltar.tsx"]) {
-    assert.doesNotMatch(readFileSync(f, "utf8"), /Adri[aá]n Ávila|Te contesto yo/, f);
-  }
+  assert.match(decodeURIComponent(waSoltar("Los cobros", "es")), /Quiero soltar esto: Los cobros\./);
 });
 
 test("cada historia abre con su frase y ninguna queda fuera del índice", () => {

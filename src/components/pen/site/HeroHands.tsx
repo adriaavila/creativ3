@@ -19,7 +19,7 @@ const LIENZO =
  */
 export default function HeroHands() {
   return (
-    <section id="inicio" className="site-hero" aria-labelledby="site-title">
+    <section id="inicio" className="site-hero" data-noche aria-labelledby="site-title">
       <script dangerouslySetInnerHTML={{ __html: LIENZO }} />
       <div className="site-hero-in">
         <h1 id="site-title" className="site-display">

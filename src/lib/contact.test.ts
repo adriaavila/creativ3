@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { HOME_WHATSAPP_MESSAGE, WHATSAPP_NUMBER, prefill, whatsappUrl, type Origen } from "./contact";
-import { HISTORIAS } from "./historias";
+import { CASOS } from "./casos";
 
 const TODOS: [Origen, { nombre: string } | undefined][] = [
   ["portada", undefined],
   ["cierre", undefined],
   ["agente", undefined],
-  ...HISTORIAS.map((h): [Origen, { nombre: string }] => ["pieza", { nombre: h.nombre }]),
+  ...CASOS.map((c): [Origen, { nombre: string }] => ["pieza", { nombre: c.client }]),
 ];
 
 test("cada primera frase contesta al «Hi, I'm Adrián.» y queda abierta para que el dueño siga", () => {
@@ -28,7 +28,7 @@ test("la portada, el cierre y lo que no se reconoce usan la frase de siempre", (
 });
 
 test("cada trabajo y el agente se nombran en su frase", () => {
-  for (const h of HISTORIAS) assert.ok(prefill("pieza", { nombre: h.nombre }).includes(`I saw ${h.nombre} on allok.fun`), h.id);
+  for (const c of CASOS) assert.ok(prefill("pieza", { nombre: c.client }).includes(`I saw ${c.client} on allok.fun`), c.slug);
   assert.ok(prefill("agente").includes("the WhatsApp agent"));
 });
 

@@ -1,6 +1,10 @@
 import AllokLogo from "@/components/brand/AllokLogo";
+import { WordmarkSvg } from "@/components/ak/Brand";
 import { penFonts } from "@/components/pen/fonts";
+import HeroManos from "@/components/producto/HeroManos";
+import ProductNav from "@/components/producto/ProductNav";
 import ProductTabs from "@/components/producto/ProductTabs";
+import PreguntaCrm from "@/components/pregunta-crm/PreguntaCrm";
 import { whatsappUrl } from "@/lib/contact";
 import { CRM_APP_URL } from "@/lib/crm-app";
 import { isSelfServe, registerUrl, soldPlans, type Plan } from "@/lib/plans";
@@ -10,11 +14,14 @@ import {
   PRODUCT_COPY,
   PRODUCT_LOCALES,
   PRODUCT_PATH,
+  askAiLinks,
   money,
+  productJsonLd,
   productPlans,
   type ProductCopy,
   type ProductLocale,
   type TabId,
+  type TrustIcon,
 } from "@/lib/producto";
 import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
 import "./producto.css";
@@ -50,6 +57,12 @@ function planHref(plan: Plan, t: ProductCopy, locale: ProductLocale): string {
   return whatsappUrl(t.whatsapp.plan(PLAN_NAMES[locale][plan.key] ?? plan.name));
 }
 
+/** Desde /en/product, las páginas del sitio que solo existen en español. */
+function hrefLang(href: string, locale: ProductLocale): string | undefined {
+  if (locale !== "en" || !href.startsWith("/") || href.startsWith("/en/") || href.endsWith(".txt")) return undefined;
+  return "es";
+}
+
 function Check() {
   return (
     <svg className="pd-check" viewBox="0 0 20 20" aria-hidden="true">
@@ -59,18 +72,77 @@ function Check() {
   );
 }
 
-function Icon({ name }: { name: "clock" | "repeat" | "lost" | "shield" | "key" | "undo" }) {
-  const paths: Record<typeof name, string> = {
-    clock: "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
-    repeat: "M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3",
-    lost: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z M9 9h.01M15 9h.01M9 13c1.5-1 4.5-1 6 0",
+type IconName = TrustIcon | "chat" | "arrow";
+
+function Icon({ name }: { name: IconName }) {
+  const paths: Record<IconName, string> = {
     shield: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6Z M8.5 12l2.5 2.5 4.5-5",
     key: "M15 7a4 4 0 1 1-3.9 4.9L4 19v-3h3v-3h3l1.1-1.1A4 4 0 0 1 15 7Z M16 8h.01",
     undo: "M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3",
+    lock: "M6 11h12v9H6Z M8.5 11V8a3.5 3.5 0 0 1 7 0v3 M12 15v2",
+    chat: "M4.5 19.5l1.2-3.9A8 8 0 1 1 8.6 18.5Z M8.5 11h.01M12 11h.01M15.5 11h.01",
+    arrow: "M5 12h14M13 6l6 6-6 6",
   };
   return (
     <svg className="pd-icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d={paths[name]} />
+    </svg>
+  );
+}
+
+/**
+ * Los tres dolores, dibujados aquí en dos tonos (tinta y un fondo suave) para
+ * que se lean de un vistazo: el mensaje que espera, la misma pregunta repetida
+ * y el cliente que se pierde en la lista.
+ */
+function PainArt({ kind }: { kind: 0 | 1 | 2 }) {
+  if (kind === 0)
+    return (
+      <svg className="pd-art" viewBox="0 0 64 64" aria-hidden="true">
+        <path className="t" d="M10 16a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H25l-10 8v-8.6A8 8 0 0 1 10 30Z" />
+        <path className="s" d="M10 16a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H25l-10 8v-8.6A8 8 0 0 1 10 30Z" />
+        <circle className="d" cx="21" cy="23" r="2.2" />
+        <circle className="d" cx="29" cy="23" r="2.2" />
+        <circle className="d" cx="37" cy="23" r="2.2" />
+        <circle className="a" cx="47" cy="43" r="11" />
+        <path className="w" d="M47 37.5V43l3.6 2.4" />
+      </svg>
+    );
+  if (kind === 1)
+    return (
+      <svg className="pd-art" viewBox="0 0 64 64" aria-hidden="true">
+        <rect className="t" x="20" y="6" width="36" height="20" rx="8" />
+        <rect className="t is-2" x="14" y="20" width="36" height="20" rx="8" />
+        <rect className="f" x="8" y="34" width="38" height="22" rx="9" />
+        <rect className="s" x="8" y="34" width="38" height="22" rx="9" />
+        <path className="s" d="M23.5 41.5a3.6 3.6 0 1 1 5 3.3c-.9.4-1.5 1.1-1.5 2.1v.6" />
+        <circle className="d" cx="27" cy="51.2" r="1.5" />
+        <path className="s is-soft" d="M30 14h18M24 28h18" />
+      </svg>
+    );
+  return (
+    <svg className="pd-art" viewBox="0 0 64 64" aria-hidden="true">
+      <rect className="f" x="6" y="8" width="40" height="44" rx="9" />
+      <rect className="s" x="6" y="8" width="40" height="44" rx="9" />
+      <circle className="t is-ink" cx="16" cy="19" r="4" />
+      <path className="s is-soft" d="M24 19h14" />
+      <circle className="ghost" cx="16" cy="30" r="4" />
+      <path className="ghost" d="M24 30h14" />
+      <circle className="t is-ink" cx="16" cy="41" r="4" />
+      <path className="s is-soft" d="M24 41h10" />
+      <circle className="a" cx="45" cy="44" r="10" />
+      <path className="w" d="M41.8 40.8a3.2 3.2 0 1 1 4.6 2.9c-.8.4-1.3 1-1.3 1.8v.5" />
+      <circle className="wd" cx="45.1" cy="49" r="1.3" />
+    </svg>
+  );
+}
+
+/** El sello de la tarjeta de Meta: nuestro, no el logo de Meta. */
+function Seal() {
+  return (
+    <svg className="pd-seal" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1L2.7 15.5l1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3Z" />
+      <path className="pd-seal-tick" d="M8.3 12.2l2.5 2.4 4.9-5.2" />
     </svg>
   );
 }
@@ -106,8 +178,6 @@ function HeroChat({ t }: { t: ProductCopy }) {
   const c = t.hero.chat;
   return (
     <div className="pd-hero-art" aria-hidden="true">
-      <div className="pd-orb is-a" />
-      <div className="pd-orb is-b" />
       <div className="pd-phone">
         <div className="pd-phone-top">
           <span className="pd-avatar">
@@ -279,44 +349,33 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
   const t = PRODUCT_COPY[locale];
   const plans = productPlans();
   const talk = whatsappUrl(t.whatsapp.talk);
+  const agent = whatsappUrl(t.whatsapp.agent);
   const trial = trialHref(locale);
+  const login = `${CRM_APP_URL}/login`;
+  const jsonLd = [...productJsonLd(locale), faqJsonLd(t.faq.items.map((f) => ({ q: f.q, a: f.a })))];
 
   return (
     <div className={`pd ${penFonts}`} lang={locale}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(t.faq.items.map((f) => ({ q: f.q, a: f.a })))) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <a className="pd-skip" href="#pd-main">
-        {locale === "es" ? "Saltar al contenido" : "Skip to content"}
+        {t.nav.skip}
       </a>
 
-      <header className="pd-header">
-        <div className="pd-wrap pd-header-row">
-          <a href={PRODUCT_PATH[locale]} className="pd-brand" aria-label="allok">
-            <AllokLogo state="activo" size={22} />
-          </a>
-          <nav className="pd-nav" aria-label={t.nav.product}>
-            <a href="#que-trae">{t.nav.product}</a>
-            <a href="#como-funciona">{t.nav.how}</a>
-            <a href="#planes">{t.nav.plans}</a>
-            <a href="#preguntas">{t.nav.faq}</a>
-          </nav>
-          <div className="pd-header-actions">
-            <a className="pd-signin" href={`${CRM_APP_URL}/login`}>
-              {t.nav.signIn}
-            </a>
-            <LangSwitch locale={locale} label={t.nav.language} />
-            <a className="pd-btn is-small" href="#planes">
-              {t.nav.cta}
-            </a>
-          </div>
-        </div>
-      </header>
+      <ProductNav
+        menus={t.nav.menus}
+        labels={t.nav}
+        home="/"
+        login={login}
+        agent={agent}
+        start={trial}
+        locale={locale}
+        lang={<LangSwitch locale={locale} label={t.nav.language} />}
+      />
 
       <main id="pd-main">
-        {/* Portada */}
-        <section className="pd-hero" aria-labelledby="pd-title">
+        {/* Portada, con las manos de fondo */}
+        <section className="pd-hero" id="pd-hero" aria-labelledby="pd-title">
+          <HeroManos pista="pd-hero" />
           <div className="pd-wrap pd-hero-grid">
             <div className="pd-hero-text">
               <p className="pd-eyebrow">
@@ -345,37 +404,52 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
         </section>
 
         {/* Por qué confiar */}
-        <section className="pd-trust" aria-labelledby="pd-trust-title">
+        <section className="pd-section pd-trust" id="confianza" aria-labelledby="pd-trust-title">
           <div className="pd-wrap">
-            <p id="pd-trust-title" className="pd-kicker is-center">
-              {t.trust.label}
-            </p>
+            <header className="pd-head">
+              <p className="pd-kicker">{t.trust.label}</p>
+              <h2 id="pd-trust-title" className="pd-h2">
+                <Lead parts={t.trust.title} />
+              </h2>
+              <p className="pd-sub">{t.trust.sub}</p>
+            </header>
             <div className="pd-trust-grid">
-              <div className="pd-badge">
-                <span className="pd-badge-seal" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1.1 3 1.1 3-2.8 1.6-.9 3.1-3.2-.3L12 22l-2.4-2.1-3.2.3-.9-3.1L2.7 15.5l1.1-3-1.1-3 2.8-1.6.9-3.1 3.2.3Z" />
-                    <path className="pd-badge-tick" d="M8.3 12.2l2.5 2.4 4.9-5.2" />
-                  </svg>
-                </span>
-                <span>
-                  <strong>{t.trust.badgeTop}</strong>
-                  <small>{t.trust.badgeBottom}</small>
-                </span>
-              </div>
-              {t.trust.items.map((item, i) => (
-                <div key={item.title} className="pd-trust-item">
-                  <Icon name={(["key", "undo", "shield"] as const)[i] ?? "shield"} />
-                  <strong>{item.title}</strong>
-                  <p>{item.body}</p>
+              <article className="pd-meta" aria-labelledby="pd-meta-title">
+                <div className="pd-meta-top">
+                  <Seal />
+                  <p className="pd-meta-kicker">{t.trust.meta.kicker}</p>
                 </div>
-              ))}
+                <h3 id="pd-meta-title">{t.trust.meta.title}</h3>
+                <dl className="pd-meta-rows">
+                  {t.trust.meta.rows.map((r) => (
+                    <div key={r.label}>
+                      <dt>{r.label}</dt>
+                      <dd>
+                        <Check />
+                        {r.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="pd-meta-note">{t.trust.meta.note}</p>
+              </article>
+              <ul className="pd-trust-items">
+                {t.trust.items.map((item) => (
+                  <li key={item.title} className="pd-trust-item">
+                    <span className="pd-trust-icon">
+                      <Icon name={item.icon} />
+                    </span>
+                    <strong>{item.title}</strong>
+                    <p>{item.body}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
         {/* 01 Lo que está pasando */}
-        <section className="pd-section" aria-labelledby="pd-now-title">
+        <section className="pd-section is-wash" id="lo-que-pasa" aria-labelledby="pd-now-title">
           <div className="pd-wrap">
             <header className="pd-head">
               <p className="pd-kicker">{t.now.label}</p>
@@ -403,7 +477,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
         </section>
 
         {/* 02 El problema */}
-        <section className="pd-section is-wash" aria-labelledby="pd-pain-title">
+        <section className="pd-section" aria-labelledby="pd-pain-title">
           <div className="pd-wrap">
             <header className="pd-head">
               <p className="pd-kicker">{t.pain.label}</p>
@@ -415,7 +489,9 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
             <div className="pd-pains">
               {t.pain.cards.map((c, i) => (
                 <article key={c.title} className={`pd-card pd-pain is-${i}`}>
-                  <Icon name={(["clock", "repeat", "lost"] as const)[i] ?? "clock"} />
+                  <span className="pd-pain-art">
+                    <PainArt kind={(i % 3) as 0 | 1 | 2} />
+                  </span>
                   <h3>{c.title}</h3>
                   <p>{c.body}</p>
                 </article>
@@ -425,7 +501,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
         </section>
 
         {/* 03 La solución */}
-        <section className="pd-section" aria-labelledby="pd-solution-title">
+        <section className="pd-section is-tight" aria-labelledby="pd-solution-title">
           <div className="pd-wrap">
             <div className="pd-solution">
               <p className="pd-kicker is-light">{t.solution.label}</p>
@@ -465,8 +541,13 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
               ))}
             </ol>
             <p className="pd-note">
-              <Icon name="shield" />
-              {t.how.note}
+              <Icon name="chat" />
+              <span>
+                {t.how.note.text}
+                <a href={agent} target="_blank" rel="noopener noreferrer">
+                  {t.how.note.link}
+                </a>
+              </span>
             </p>
           </div>
         </section>
@@ -508,8 +589,15 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           </div>
         </section>
 
-        {/* 06 Planes */}
-        <section className="pd-section" id="planes" aria-labelledby="pd-plans-title">
+        {/* 06 Pregúntale a tu CRM (pieza compartida con la portada) */}
+        <section className="pd-section" id="pregunta" aria-labelledby="pd-ask-title">
+          <div className="pd-wrap">
+            <PreguntaCrm locale={locale} kicker={t.ask.label} headingId="pd-ask-title" />
+          </div>
+        </section>
+
+        {/* 07 Planes */}
+        <section className="pd-section is-wash" id="planes" aria-labelledby="pd-plans-title">
           <div className="pd-wrap">
             <header className="pd-head">
               <p className="pd-kicker">{t.plans.label}</p>
@@ -576,8 +664,8 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           </div>
         </section>
 
-        {/* 07 Preguntas */}
-        <section className="pd-section is-wash" id="preguntas" aria-labelledby="pd-faq-title">
+        {/* 08 Preguntas, y la pregunta a tu IA */}
+        <section className="pd-section" id="preguntas" aria-labelledby="pd-faq-title">
           <div className="pd-wrap pd-faq-grid">
             <header className="pd-head is-left">
               <p className="pd-kicker">{t.faq.label}</p>
@@ -596,6 +684,25 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
                 </details>
               ))}
             </div>
+          </div>
+          <div className="pd-wrap">
+            <aside className="pd-ai" id="tu-ia" aria-labelledby="pd-ai-title">
+              <div>
+                <p className="pd-kicker">{t.ai.label}</p>
+                <h2 id="pd-ai-title">{t.ai.title}</h2>
+                <p>{t.ai.body}</p>
+              </div>
+              <ul>
+                {askAiLinks(t.ai.prompt).map((l) => (
+                  <li key={l.name}>
+                    <a href={l.href} target="_blank" rel="noopener noreferrer">
+                      {l.name}
+                      <Icon name="arrow" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
         </section>
 
@@ -620,24 +727,63 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
       </main>
 
       <footer className="pd-foot">
-        <div className="pd-wrap pd-foot-row">
-          <div>
-            <AllokLogo state="activo" size={20} />
-            <p>{t.foot.tagline}</p>
-          </div>
-          <nav aria-label="allok">
-            {t.foot.links.map((l) => (
-              <a key={l.href} href={l.href}>
-                {l.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-        <div className="pd-wrap pd-foot-base">
-          <p>
-            © {new Date().getFullYear()} allok · {t.foot.rights}
+        <div className="pd-wrap">
+          <p className="pd-foot-closing">
+            <Lead parts={t.foot.closing} />
           </p>
-          <p>{t.foot.made}</p>
+          <div className="pd-foot-grid">
+            <div className="pd-foot-brand">
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
+              <a href="/" aria-label="allok" className="pd-foot-mark">
+                <WordmarkSvg />
+              </a>
+              <p>{t.foot.tagline}</p>
+              <div className="pd-foot-cta">
+                <a className="pd-btn is-light is-small" href={trial}>
+                  {t.nav.start}
+                </a>
+                <a className="pd-foot-wa" href={agent} target="_blank" rel="noopener noreferrer">
+                  {t.nav.human}
+                </a>
+              </div>
+            </div>
+            {t.foot.columns.map((col) => (
+              <nav key={col.title} className="pd-foot-col" aria-label={col.title}>
+                <p>{col.title}</p>
+                <ul>
+                  {col.links.map((l) => (
+                    <li key={l.href + l.label}>
+                      <a href={l.href} hrefLang={hrefLang(l.href, locale)}>
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
+          <div className="pd-foot-base">
+            <p>
+              © {new Date().getFullYear()} allok · {t.foot.rights}
+            </p>
+            <ul>
+              {t.foot.legal.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} hrefLang={hrefLang(l.href, locale)}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+              {PRODUCT_LOCALES.filter((l) => l !== locale).map((l) => (
+                <li key={l}>
+                  <a href={PRODUCT_PATH[l]} hrefLang={l} lang={l}>
+                    {LANG_NAMES[l]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p>{t.foot.made}</p>
+          </div>
         </div>
       </footer>
     </div>

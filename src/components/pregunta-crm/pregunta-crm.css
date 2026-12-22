@@ -1,0 +1,290 @@
+/* «Pregúntale a tu CRM» (components/pregunta-crm). Pieza independiente: no
+   depende del CSS de la página que la usa. Todo vive bajo `.pc`. */
+
+.pc {
+  --pc-accent: var(--acento, #1f4bff);
+  --pc-accent-soft: color-mix(in srgb, var(--pc-accent) 10%, #fff);
+  --pc-accent-ink: color-mix(in srgb, var(--pc-accent) 80%, #000);
+  --pc-ink: #0b0d0e;
+  --pc-ink-70: #3d4247;
+  --pc-ink-55: #5b6167;
+  --pc-ink-40: #8a9097;
+  --pc-line: rgb(11 13 14 / 0.09);
+  --pc-line-2: rgb(11 13 14 / 0.14);
+  --pc-wash: #f4f5f7;
+  --pc-ok: #20e58d;
+  --pc-serif: var(--font-pen-serif), "Iowan Old Style", Georgia, serif;
+  --pc-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --pc-text: var(--pc-ink);
+  --pc-text-soft: var(--pc-ink-55);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+  color: var(--pc-text);
+  text-align: left;
+}
+.pc[data-tone="dark"] {
+  --pc-text: #fff;
+  --pc-text-soft: rgb(255 255 255 / 0.66);
+}
+.pc *,
+.pc *::before,
+.pc *::after {
+  box-sizing: border-box;
+}
+.pc p,
+.pc h2,
+.pc ol,
+.pc ul {
+  margin: 0;
+}
+
+.pc-kicker {
+  margin-bottom: 14px !important;
+  font-family: var(--pc-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pc-accent);
+}
+.pc[data-tone="dark"] .pc-kicker {
+  color: color-mix(in srgb, var(--pc-accent) 45%, #fff);
+}
+.pc-title {
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.pc-title em {
+  font-family: var(--pc-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--pc-accent);
+}
+.pc[data-tone="dark"] .pc-title em {
+  color: color-mix(in srgb, var(--pc-accent) 45%, #fff);
+}
+.pc-sub {
+  margin-top: 18px !important;
+  max-width: 560px;
+  font-size: clamp(17px, 1.4vw, 19px);
+  line-height: 1.55;
+  color: var(--pc-text-soft);
+  text-wrap: pretty;
+}
+.pc-points {
+  display: grid;
+  gap: 18px;
+  margin-top: 30px !important;
+  padding: 0;
+  list-style: none;
+}
+.pc-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--pc-text-soft);
+}
+.pc-points strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 16.5px;
+  color: var(--pc-text);
+}
+.pc-check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+}
+.pc-check circle {
+  fill: var(--pc-accent);
+}
+.pc-check path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pc-glyph {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* La caja, como se ve en Inicio del CRM: siempre clara, también sobre fondo oscuro. */
+.pc-box {
+  position: relative;
+  isolation: isolate;
+  padding: 22px;
+  border-radius: 24px;
+  background: #fff;
+  color: var(--pc-ink);
+  border: 1px solid var(--pc-line);
+  box-shadow: 0 2px 4px rgb(11 13 14 / 0.04), 0 30px 70px rgb(22 40 120 / 0.14);
+}
+.pc-box::before {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  z-index: -1;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pc-accent) 20%, transparent), transparent);
+  pointer-events: none;
+}
+.pc-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pc-top strong {
+  font-size: 16px;
+}
+.pc-spark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--pc-accent);
+  color: #fff;
+}
+.pc-example {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--pc-wash);
+  border: 1px solid var(--pc-line);
+  font-family: var(--pc-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pc-ink-55);
+}
+.pc-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 50px;
+  margin-top: 16px !important;
+  padding: 0 6px 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--pc-line-2);
+  background: var(--pc-wash);
+  font-size: 15px;
+  color: var(--pc-ink-40);
+}
+.pc-send {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--pc-ink);
+  color: #fff;
+}
+.pc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px !important;
+}
+.pc-chips span {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--pc-line-2);
+  background: #fff;
+  font-size: 13.5px;
+  color: var(--pc-ink-70);
+}
+.pc-chips span.is-on {
+  border-color: color-mix(in srgb, var(--pc-accent) 35%, transparent);
+  background: var(--pc-accent-soft);
+  color: var(--pc-accent-ink);
+  font-weight: 600;
+}
+.pc-answer {
+  margin-top: 16px;
+  padding: 18px 18px 14px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--pc-accent) 15%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pc-accent) 5%, #fff), #fff);
+}
+.pc-lead {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.pc-answer ol {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px !important;
+  padding: 0;
+  list-style: none;
+  counter-reset: pc-a;
+}
+.pc-answer li {
+  counter-increment: pc-a;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--pc-ink-70);
+}
+.pc-answer li::before {
+  content: counter(pc-a);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--pc-line-2);
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--pc-ink);
+}
+.pc-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px !important;
+  font-size: 12.5px;
+  color: var(--pc-ink-40);
+}
+.pc-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pc-ok);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc-ok) 22%, transparent);
+}
+
+@media (max-width: 900px) {
+  .pc {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .pc-box {
+    padding: 16px;
+  }
+}

@@ -253,7 +253,7 @@ export const HUB = {
       id: "agente",
       title: "El agente de allok",
       price: "US$99 al mes",
-      body: "Listo hoy. Lo pruebas con tu web en 30 segundos y lo enciendes cuando te guste cómo contesta.",
+      body: "Listo hoy. Lo pruebas con tu web y lo enciendes cuando te guste cómo contesta.",
       cta: "Empieza gratis",
     },
     {

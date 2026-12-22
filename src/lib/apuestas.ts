@@ -74,7 +74,7 @@ export const APUESTAS: Apuesta[] = [
       texto: [
         "El agente ya existe y ya contesta. Escribe el nombre de tu negocio y tu web, y en un minuto tienes una demo que habla como tú, con lo que encontró en tu página.",
       ],
-      enlace: { href: "/agente-whatsapp#precio", texto: "Armar mi demo" },
+      enlace: { href: "/agente-whatsapp#tu-demo", texto: "Armar mi demo" },
     },
     pasos: [
       { n: "01", titulo: "Me cuentas tu negocio.", texto: "Servicios, precios, horarios y lo que más te preguntan. O me pasas tu web y tus chats y yo lo saco de ahí." },

@@ -153,7 +153,7 @@ export const COMPLAINTS = [
 
 /** Cambiarse de a poco, como el «mueve un número primero» de Zernio. */
 export const SWITCH = [
-  { when: "Hoy", title: "Habla con tu agente", body: "Pega tu web aquí abajo y en unos 30 segundos le escribes como si fueras un cliente. Sin cuenta." },
+  { when: "Hoy", title: "Habla con tu agente", body: "Pega tu web aquí abajo y escríbele como si fueras un cliente. Sin cuenta." },
   {
     when: "Esta semana",
     title: "Pruébalo 7 días gratis",

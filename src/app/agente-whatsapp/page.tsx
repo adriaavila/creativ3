@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PenDemo from "@/components/pen/PenDemo";
 import { FEATURE_FRAMES } from "@/components/pen/site/Frames";
 import Moments from "@/components/pen/site/Moments";
 import ClosingQuestion from "@/components/pen/site/ClosingQuestion";
@@ -14,6 +15,7 @@ import {
   FOOT,
   HUB,
   PRICE,
+  SITE_CAMPAIGN,
   SITE_FAQS,
   SITE_AGENT_CONTACT,
   SITE_REGISTER,
@@ -51,6 +53,19 @@ export default function AgenteWhatsApp() {
       <HeroHands />
       <section className="pen-section site-moments-section" id="momentos" data-pen-column aria-labelledby="momentos-title">
         <Moments />
+      </section>
+
+      {/* «Arma tu demo»: el dueño ve a SU agente antes de crear cuenta. Entrada principal de venta. */}
+      <section className="pen-section" id="tu-demo" aria-labelledby="tu-demo-title">
+        <header className="pen-head">
+          <h2 id="tu-demo-title" className="pen-h2">
+            Mira cómo le contestaría <em>a tus clientes.</em>
+          </h2>
+          <p className="pen-sub">
+            Pega tu web: tu agente la lee y le escribes como si fueras un cliente. Si te gusta, al crear tu cuenta ya viene con lo que aprendió.
+          </p>
+        </header>
+        <PenDemo campaign={SITE_CAMPAIGN} registerHref={SITE_REGISTER} />
       </section>
 
       <section className="pen-section" id="producto" aria-labelledby="producto-title">

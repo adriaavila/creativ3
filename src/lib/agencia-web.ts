@@ -166,7 +166,7 @@ export const PLANES = [
   {
     nombre: "Completo",
     precio: 99,
-    nota: "El más elegido",
+    nota: "Con todo instalado",
     destacado: true,
     items: ["Contesta todo el día", "Hasta 3 personas", "3.000 respuestas de IA al mes", "Lo dejo instalado gratis", "Garantía de 30 días"],
   },
@@ -183,13 +183,13 @@ export const EMPRESA = [
   },
   {
     n: "02",
-    titulo: "Un agente contesta el WhatsApp",
-    cuerpo: "El mismo agente que vendo atiende a quien escribe a allok: responde, agenda y me pasa la conversación cuando hace falta una persona.",
+    titulo: "Un agente atiende el WhatsApp de un negocio",
+    cuerpo: "El agente que vendo responde, agenda y le pasa la conversación al dueño cuando hace falta una persona.",
   },
   {
     n: "03",
     titulo: "Una demo se arma sola",
-    cuerpo: "Pegas la web de tu negocio y en segundos hay un agente que contesta como tú. Sin llamada de ventas.",
+    cuerpo: "Pegas la web de tu negocio y le escribes a un agente que ya la leyó. Sin llamada de ventas.",
   },
   {
     n: "04",

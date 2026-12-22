@@ -38,7 +38,7 @@
 @media (max-width: 760px) {
   .bm-pie-cierre { padding: 60px 20px 20px; min-height: 680px; }
   .bm-pie .bm-riel { min-height: 680px; }
-  .bm-pie-cierre h2 { font-size: clamp(40px, 11.8vw, 58px); }
+  .bm-pie-cierre h2 { font-size: clamp(38px, 11.4vw, 56px); text-wrap: wrap; }
   .bm-soltar-cosas { gap: 7px; margin: 12px 0 14px; }
   .bm-soltar button, .bm-soltar input { min-height: 44px; padding: 0 15px; }
   .bm-soltar input { width: 7.6em; }

@@ -22,7 +22,7 @@ export default function Soltar({ pista }: { pista: string }) {
     raiz.append(vuela);
     const r = raiz.getBoundingClientRect();
     const [x0, y0] = [de.left + de.width / 2 - r.left, de.top + de.height / 2 - r.top];
-    const [x1, y1] = [lienzo.left + lienzo.width / 2 - r.left, lienzo.top - r.top + lienzo.height * (lienzo.width < 760 ? 0.47 : 0.53)];
+    const [x1, y1] = [lienzo.left + lienzo.width / 2 - r.left, lienzo.top - r.top + lienzo.height * (lienzo.width < 760 ? 0.495 : 0.53)];
     const en = (x: number, y: number, e: number, g = 0) => `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${e}) rotate(${g}deg)`;
     vuela
       .animate(

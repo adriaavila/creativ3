@@ -8,7 +8,6 @@ import SocialIcons from "@/components/producto/SocialIcons";
 import WhatsAppCorner from "@/components/producto/WhatsAppCorner";
 import PreguntaCrm from "@/components/pregunta-crm/PreguntaCrm";
 import { whatsappUrl } from "@/lib/contact";
-import { CRM_APP_URL } from "@/lib/crm-app";
 import { soldPlans, type Plan } from "@/lib/plans";
 import {
   HBR_SOURCE,
@@ -25,7 +24,7 @@ import {
   type TabId,
   type TrustIcon,
 } from "@/lib/producto";
-import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
+import { SITE_URL, faqJsonLd, jsonLdHtml } from "@/lib/seo";
 import "./producto.css";
 
 // La página de producto de allok, a la altura de evolutionfoundation.com.br
@@ -46,12 +45,13 @@ function Lead({ parts }: { parts: [string, string, string] }) {
 }
 
 function trialHref(locale: ProductLocale, appPlan?: string): string {
-  const url = new URL(`${CRM_APP_URL}/register`);
+  // allok.fun/signup lleva al registro de la app (next.config.ts); aquí, la dirección propia.
+  const url = new URL(`${SITE_URL}/signup`);
   if (appPlan) url.searchParams.set("plan", appPlan);
   url.searchParams.set("utm_source", "web");
   url.searchParams.set("utm_medium", "crm");
   url.searchParams.set("utm_campaign", `crm-${locale}`);
-  return url.toString();
+  return `${url.pathname}${url.search}`;
 }
 
 /**
@@ -306,7 +306,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
   const plans = productPlans();
   const agent = whatsappUrl(t.whatsapp.agent);
   const trial = trialHref(locale);
-  const login = `${CRM_APP_URL}/login`;
+  const login = "/login";
   const jsonLd = [...productJsonLd(locale), faqJsonLd(t.faq.items.map((f) => ({ q: f.q, a: f.a })))];
 
   return (

@@ -161,3 +161,11 @@ test("sin rótulos ni promesas que el CRM aún no confirma en producción", () =
     assert.ok(!/80 ?%/.test(text), `${l}: el aviso al 80 % está apagado en producción`);
   }
 });
+
+test("entrar y registrarse pasan por allok.fun/login y /signup, listas para un dominio propio", () => {
+  const config = readFileSync(join(process.cwd(), "next.config.ts"), "utf8");
+  assert.ok(config.includes('{ source: "/login", destination: `${CRM_APP_URL}/login`'));
+  assert.ok(config.includes('{ source: "/signup", destination: `${CRM_APP_URL}/register`'));
+  const page = readFileSync(join(process.cwd(), "src", "components", "producto", "ProductPage.tsx"), "utf8");
+  assert.ok(!page.includes("CRM_APP_URL"), "la página no enlaza directo a la app");
+});

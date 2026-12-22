@@ -44,10 +44,12 @@ function Lead({ parts }: { parts: [string, string, string] }) {
   );
 }
 
-function trialHref(locale: ProductLocale, appPlan?: string): string {
+function trialHref(locale: ProductLocale, appPlan?: string, payNow = false): string {
   // allok.fun/signup lleva al registro de la app (next.config.ts); aquí, la dirección propia.
   const url = new URL(`${SITE_URL}/signup`);
   if (appPlan) url.searchParams.set("plan", appPlan);
+  // `pagar=1`: el registro de la app pasa directo al checkout de ese plan.
+  if (payNow) url.searchParams.set("pagar", "1");
   url.searchParams.set("utm_source", "web");
   url.searchParams.set("utm_medium", "crm");
   url.searchParams.set("utm_campaign", `crm-${locale}`);
@@ -62,7 +64,11 @@ function trialHref(locale: ProductLocale, appPlan?: string): string {
  */
 function planCta(plan: Plan, copy: { cta: string }, t: ProductCopy, locale: ProductLocale): { href: string; label: string } {
   if (plan.appPlan && soldPlans().includes(plan.appPlan))
-    return { href: trialHref(locale, plan.appPlan), label: plan.trialDays ? t.plans.trialCta : copy.cta };
+    // Completo abre la prueba sin tarjeta; un plan vendido sin prueba (Esencial, Equipo, cuando
+    // NEXT_PUBLIC_SOLD_PLANS los incluya) va directo al pago.
+    return plan.trialDays
+      ? { href: trialHref(locale, plan.appPlan), label: t.plans.trialCta }
+      : { href: trialHref(locale, plan.appPlan, true), label: copy.cta };
   if (!plan.appPlan) return { href: whatsappUrl(t.whatsapp.custom), label: copy.cta };
   return { href: whatsappUrl(t.whatsapp.plan(PLAN_NAMES[locale][plan.key] ?? plan.name)), label: t.plans.askCta };
 }

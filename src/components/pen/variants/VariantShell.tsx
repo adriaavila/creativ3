@@ -38,8 +38,8 @@ export default function VariantShell({ variant, children }: { variant: VariantId
         <p>allok · hecho por Adrián Ávila</p>
         <nav aria-label="Más de allok">
           {/* eslint-disable @next/next/no-html-link-for-pages -- <a> simples, sin JS de next/link */}
-          <a href="/adrian">El cuaderno de Adrián</a>
-          <a href="/work">Trabajo</a>
+          <a href="/cuaderno">Cuaderno</a>
+          <a href="/casos">Historias</a>
           <a href="/es/privacidad">Privacidad</a>
           <a href="/es/terminos">Términos</a>
           {/* eslint-enable @next/next/no-html-link-for-pages */}

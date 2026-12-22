@@ -1,7 +1,7 @@
 import { PORTFOLIO_PROJECTS, type PortfolioProject } from "./projects";
 
 /**
- * Los casos que enseña la portada y `/casos`: el portafolio contado para quien
+ * Las historias de `/casos`: el portafolio contado para quien
  * compra, en español y por lo que cambió en el negocio, no por la tecnología.
  *
  * Regla de la casa (docs/design/README.md): un dato inventado es un error. Por
@@ -62,6 +62,10 @@ export type Caso = {
   slug: string;
   client: string;
   sector: string;
+  /** Lo que se trababa, en una frase: así abre la historia. Sale de `problem`. */
+  voz: string;
+  /** Lo que se aprendió estando adentro, si se estuvo. */
+  adentro?: string;
   solutions: SolutionId[];
   /** El titular: lo que cambió en el negocio. */
   headline: string;
@@ -79,6 +83,7 @@ export const CASOS: Caso[] = [
     slug: "vistacampo",
     client: "Vistacampo",
     sector: "Centro de tratamiento de adicciones",
+    voz: "Nadie veía el stock hasta que faltaba algo.",
     solutions: ["web", "operacion"],
     headline: "Un tema delicado contado con confianza, y una operación interna que ya no pierde inventario.",
     problem:
@@ -103,6 +108,7 @@ export const CASOS: Caso[] = [
     slug: "soapy",
     client: "Soapy",
     sector: "Lavandería con varias sucursales",
+    voz: "Cada pedido vivía entre un cuaderno y un chat.",
     solutions: ["operacion", "ventas"],
     headline: "Cada pedido trazado de la recepción a la entrega, sin que se pierda en el camino.",
     problem: "En una lavandería cada traspaso es un lugar donde un pedido puede perderse: recepción, lavado, ruta y entrega vivían en cuadernos y chats.",
@@ -125,6 +131,7 @@ export const CASOS: Caso[] = [
     slug: "mistica",
     client: "Mística",
     sector: "Escuela de natación",
+    voz: "Saber quién debía era una tarde de revisar listas.",
     solutions: ["operacion"],
     headline: "Alumnos, asistencia y cobros contando la misma historia.",
     problem: "Clases, asistencia y pagos estaban en lugares distintos, y saber quién debía qué era una tarde de revisar listas.",
@@ -136,16 +143,17 @@ export const CASOS: Caso[] = [
     ],
     outcome: "El equipo pasa de alumnos a horarios y cobros sin perder el contexto, y la cobranza pendiente se ve en una pantalla.",
     projectIds: ["mistica"],
-    cover: { src: "/projects/mistica/dashboard.png", alt: "Tablero de Mística con alumnos, cobranza e ingresos", label: "Tablero", kind: "mobile" },
-    gallery: [
-      { src: "/projects/mistica/cobros-sin-nombres.png", alt: "Módulo de cobros de Mística", label: "Cobros", kind: "mobile" },
-      { src: "/projects/mistica/home.png", alt: "Inicio de Mística con las clases del día", label: "Las clases de hoy", kind: "mobile" },
-    ],
+    // Solo las capturas sin nombres de alumnos ni ingresos de la escuela.
+    cover: { src: "/projects/mistica/alumnos-sin-nombres.png", alt: "Alumnos de Mística con su clase y el estado de su pago, sin nombres", label: "Alumnos", kind: "mobile" },
+    gallery: [{ src: "/projects/mistica/cobros-sin-nombres.png", alt: "Cobros de Mística con sus vencimientos, sin nombres", label: "Cobros", kind: "mobile" }],
   },
   {
     slug: "samer",
     client: "SAMER",
     sector: "Constructora",
+    voz: "«¿Cómo va lo mío?», todo el día, por teléfono.",
+    adentro:
+      "Trabajé tres años dentro de la constructora, haciendo visibles con datos las compras, los costos y el avance de cada obra. Ahí vi dónde se atasca un negocio y por dónde se va la plata. El software vino después.",
     solutions: ["web", "plataformas", "operacion"],
     headline: "Los compradores ven su edificio crecer sin llamar a nadie.",
     problem: "Entre la firma y la entrega pasan años, y el equipo de ventas se iba el día contestando «¿cómo va lo mío?».",
@@ -167,6 +175,7 @@ export const CASOS: Caso[] = [
     slug: "rei",
     client: "REI",
     sector: "Administración de edificios",
+    voz: "Un edificio, cinco herramientas y ninguna se hablaba.",
     solutions: ["plataformas", "ventas", "operacion"],
     headline: "Todo el edificio en un solo lugar: cobranzas, gastos, residentes y documentos.",
     problem: "Un edificio es una sola operación, pero su información vivía en cinco herramientas que no se hablaban.",
@@ -188,6 +197,7 @@ export const CASOS: Caso[] = [
     slug: "ainetworking-canada",
     client: "AiNetworking Canada",
     sector: "Comunidad de IA en Canadá",
+    voz: "Una comunidad nueva, sin un lugar adonde llegar.",
     solutions: ["plataformas", "web"],
     headline: "Lanzaron con la plataforma adentro, no con una lista de espera.",
     problem: "Una comunidad nueva necesita un lugar útil al que ir después de registrarse, no un correo de bienvenida.",
@@ -209,6 +219,7 @@ export const CASOS: Caso[] = [
     slug: "integra",
     client: "Integra",
     sector: "Consultora de transformación digital",
+    voz: "El criterio vivía en la cabeza de los socios.",
     solutions: ["web"],
     headline: "Una consultora que se explica sola antes de la primera reunión.",
     problem: "El criterio de la consultora estaba en la cabeza de sus socios; el prospecto llegaba a la reunión sin saber qué compraba.",
@@ -225,6 +236,7 @@ export const CASOS: Caso[] = [
     slug: "shopea",
     client: "Shopea",
     sector: "Comercio por WhatsApp",
+    voz: "El catálogo por un lado, la venta por otro.",
     solutions: ["ventas", "web"],
     headline: "Del catálogo a la conversación donde de verdad se vende.",
     problem: "El catálogo estaba por un lado y la conversación donde la gente compra, por otro.",
@@ -238,6 +250,10 @@ export const CASOS: Caso[] = [
     ],
   },
 ];
+
+/** El orden en que se cuentan en /casos: primero donde se estuvo adentro y los productos propios. */
+const ORDEN = ["samer", "rei", "ainetworking-canada", "soapy", "vistacampo", "mistica", "integra", "shopea"];
+export const HISTORIAS_EN_ORDEN: Caso[] = ORDEN.map((slug) => CASOS.find((c) => c.slug === slug)!);
 
 /** Los que abren la portada, en este orden. */
 export const FEATURED_CASOS = ["vistacampo", "soapy", "samer", "mistica"] as const;

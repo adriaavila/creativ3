@@ -494,16 +494,6 @@
   color: var(--pen-ink-60);
 }
 
-.pen-head-glyph {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(20px, 3vw, 40px);
-  max-width: none;
-}
-.pen-head-glyph .pen-glyph {
-  flex: none;
-}
-
 .pen-ledger {
   margin: clamp(40px, 5vw, 72px) 0 0;
   border-top: 1px solid var(--pen-ink-15);

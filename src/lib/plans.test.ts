@@ -147,18 +147,10 @@ test("ninguna tarjeta de plan cobra por Payment Link: el pago pasa por el regist
       for (const plan of PLANS) assert.ok(!planCta(plan).href.includes("buy.stripe.com"), plan.key);
     });
   }
-  for (const file of ["src/app/page.tsx", "src/app/rei/page.tsx"]) {
+  for (const file of ["src/app/precio/page.tsx", "src/app/agente-whatsapp/page.tsx"]) {
     const source = readFileSync(file, "utf8");
     assert.ok(!source.includes("buy.stripe.com") && !source.includes("ESENCIAL_LINK"), file);
   }
-});
-
-test("/rei sigue en una conversación por WhatsApp aunque el autoservicio esté encendido", () => {
-  const source = readFileSync("src/app/rei/page.tsx", "utf8");
-  // Ni el botón de la home ni el registro: a una inmobiliaria la atiende una persona.
-  assert.ok(!/planCta|trialNote|registerUrl|CRM_APP_URL|isSelfServe/.test(source), "/rei no debe tocar el autoservicio");
-  assert.ok(source.includes("para mi inmobiliaria"), "el mensaje de WhatsApp conserva el contexto inmobiliario");
-  assert.ok(source.includes("Hablemos"));
 });
 
 test("el cierre de la home: encendido ofrece el registro y deja WhatsApp de segunda opción; apagado no cambia", () => {

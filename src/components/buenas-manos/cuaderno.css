@@ -1,0 +1,32 @@
+/* El cuaderno: lo que se cree va tachado, lo que se aprendió va subrayado. La línea es la misma de todo el sitio. */
+.bm s { text-decoration: line-through; text-decoration-color: var(--acento); text-decoration-thickness: 2.5px; }
+.cua-lista { list-style: none; margin: 0 auto; padding: clamp(40px, 5vw, 80px) var(--pen-gutter) clamp(72px, 9vw, 140px); max-width: 1560px; }
+.cua-lista a { display: grid; grid-template-columns: 1fr 2.1fr; gap: 10px 40px; padding-block: clamp(26px, 3vw, 46px); }
+.cua-lista li + li { border-top: 1.5px solid var(--noche); }
+.cua-lista s { color: var(--pen-ink-60); font-size: clamp(17px, 1.35vw, 20px); line-height: 1.4; padding-top: 0.35em; max-width: 24ch; }
+.cua-lista h2 { font-size: clamp(29px, 3.5vw, 54px); line-height: 1.08; letter-spacing: -0.045em; font-weight: 500; text-wrap: balance; }
+.cua-lista h2 span, .cua-abre h1 span { background: linear-gradient(var(--acento), var(--acento)) 0 96% / 0 0.055em no-repeat; transition: background-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); padding-bottom: 0.04em; }
+.cua-lista a:is(:hover, :focus-visible) h2 span { background-size: 100% 0.055em; }
+.cua-abre > p { margin: 0 auto clamp(20px, 2.4vw, 36px) !important; color: var(--humo); }
+.cua-abre .bm-h1 { font-size: clamp(42px, 6.6vw, 108px); line-height: 1.02; }
+.cua-abre h1 span { display: inline; background-size: 100% 0.055em; animation: cua-raya 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) 0.35s backwards; }
+@keyframes cua-raya { from { background-size: 0 0.055em; } }
+/* El texto cae en la misma columna que los títulos de la lista. */
+.cua-texto { display: grid; grid-template-columns: 1fr 2.1fr; column-gap: 40px; justify-items: start; max-width: 1560px; margin-inline: auto; padding: clamp(56px, 7vw, 110px) var(--pen-gutter); }
+.cua-texto > * { grid-column: 2; max-width: 34em; }
+.cua-texto > p { font-size: clamp(20px, 1.65vw, 25px); line-height: 1.5; letter-spacing: -0.012em; text-wrap: pretty; }
+.cua-texto > p:first-child { font-size: clamp(23px, 2.1vw, 32px); line-height: 1.36; letter-spacing: -0.022em; }
+.cua-texto > p + p { margin-top: 1.1em; }
+.cua-texto > .bm-enlace { margin-top: 26px; }
+.cua-manda { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 44px; }
+.cua-manda button { background: none; border: 0; padding-inline: 0; color: inherit; font: inherit; font-size: 16.5px; font-weight: 500; cursor: pointer; }
+@media (max-width: 760px) {
+  .cua-lista a { grid-template-columns: minmax(0, 1fr); }
+  .cua-lista s { padding: 0; max-width: none; }
+  .cua-texto { grid-template-columns: minmax(0, 1fr); }
+  .cua-texto > * { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cua-lista h2 span { transition: none; }
+  .cua-abre h1 span { animation: none; }
+}

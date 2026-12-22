@@ -178,7 +178,7 @@ export default function PenDemo({ campaign, registerHref = REGISTER_URL, size }:
           <button className="pen-btn" type="submit" disabled={phase === "building" || site.trim().length < 3}>
             {phase === "building" ? "Armando…" : phase === "ready" ? "Armar con otra web" : "Armar mi agente"}
           </button>
-          <p className="pen-fine">Gratis, sin cuenta. Tarda unos 30 segundos. Solo lee lo que tu web ya dice en público.</p>
+          <p className="pen-fine">Gratis, sin cuenta. Solo lee lo que tu web ya dice en público.</p>
         </div>
       </form>
 

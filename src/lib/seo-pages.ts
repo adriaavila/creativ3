@@ -12,8 +12,9 @@
  *   Lo de allok sale de `plans.ts` y de la portada; lo de la competencia, sólo
  *   de la fuente citada al lado de cada dato. Si un dato no se puede sostener
  *   con precisión, no va.
- * - **Los precios de allok no se escriben a mano**: salen de `PLANS` y de
- *   `SETUP_SERVICE`, para que no se queden viejos cuando cambien.
+ * - **Los precios de allok no se escriben a mano**: salen de `PLANS`, para que
+ *   no se queden viejos cuando cambien. Completo es para 3 personas y trae la
+ *   configuración; decir otra cosa aquí contradice a /precio.
  * - **No se promete un tiempo de respuesta fijo.**
  * - **La prueba gratis no se menciona** mientras la web no la ofrezca
  *   (Adrian, 2026-10-05: `trialDays` fuera de Completo). Si vuelve, la nota
@@ -22,19 +23,16 @@
  */
 
 import type { Metadata } from "next";
-import { PLANS, SETUP_SERVICE, planCta, trialNote } from "@/lib/plans";
+import { PLANS, registerUrl } from "@/lib/plans";
 
 /** La fecha que se muestra junto a los precios de terceros. */
 export const COMPETITOR_PRICES_CHECKED = "Precios consultados en octubre de 2026";
 
 const COMPLETO = PLANS.find((p) => p.appPlan === "pro")!;
 const PRICE = `US$${COMPLETO.price}`;
-const SETUP = `US$${SETUP_SERVICE.price}`;
+const EQUIPO = PLANS.find((p) => p.appPlan === "equipo")!;
 
 export type Faq = { q: string; a: string };
-
-/** A dónde manda el botón principal: el registro (o WhatsApp sin autoservicio) o REI. */
-export type CtaKind = "signup" | "rei";
 
 type PageBase = {
   slug: string;
@@ -45,7 +43,6 @@ type PageBase = {
   kicker: string;
   lede: string;
   faqs: Faq[];
-  cta: CtaKind;
 };
 
 export type ComparisonRow = { label: string; allok: string; them: string };
@@ -80,7 +77,7 @@ export const ALLOK_INCLUDES: string[] = [
   "Tus ventas en etapas, de la consulta al cliente",
   "Tu número de siempre: sigues usando la app de WhatsApp Business",
   "Tú decides cuándo se activa el agente, y se apaga igual de fácil",
-  `${PRICE} al mes, precio fijo. Mensual: cancelas cuando quieras`,
+  `${PRICE} al mes con hasta ${COMPLETO.seats} personas. Mes a mes: cancelas cuando quieras`,
 ];
 
 const SHARED_PRICE_FAQ: Faq = {
@@ -90,7 +87,7 @@ const SHARED_PRICE_FAQ: Faq = {
 
 const SHARED_SETUP_FAQ: Faq = {
   q: "¿Lo puedo dejar andando sin hacerlo yo?",
-  a: `Sí. La puesta en marcha cuesta desde ${SETUP}, una sola vez: cargamos tu agente con tus precios y servicios, armamos tus etapas de venta y conectamos WhatsApp con Meta de punta a punta.`,
+  a: "Sí. En Completo la configuración va incluida: cargo tu agente con tus precios y servicios, armo tus etapas de venta y conecto WhatsApp con Meta de punta a punta.",
 };
 
 /**
@@ -136,29 +133,29 @@ export const COMPARISONS: ComparisonPage[] = [
     description: `allok frente a Kommo: un agente de IA que contesta y agenda en tu WhatsApp, por ${PRICE} al mes fijos, sin cobro por usuario ni pagos por seis meses.`,
     h1: "Alternativa a Kommo para WhatsApp",
     kicker: "Comparación · allok y Kommo",
-    lede: "Kommo es un CRM que se cobra por usuario. allok es un agente de IA y una bandeja para WhatsApp, con un solo precio para todo el equipo. Aquí está la diferencia en números.",
+    lede: "Kommo es un CRM que se cobra por usuario. allok es un agente de IA y una bandeja para WhatsApp, con un solo precio para hasta 3 personas. Aquí está la diferencia en números.",
     // Fuente: https://www.kommo.com/blog/kommo-pricing/ (consultada en octubre de 2026):
     // desde US$25 por usuario al mes, facturado en periodos mínimos de 6 meses, 14 días de prueba.
     source: { label: "kommo.com", url: "https://www.kommo.com/blog/kommo-pricing/" },
     rows: [
       { label: "Precio publicado", allok: `${PRICE} al mes, fijo`, them: "Desde US$25 por usuario al mes" },
       { label: "Con 3 personas", allok: `${PRICE} al mes`, them: "Desde US$75 al mes" },
-      { label: "Con 5 personas", allok: `${PRICE} al mes`, them: "Desde US$125 al mes" },
+      { label: "Con 5 personas", allok: `US$${EQUIPO.price} al mes, plan Equipo`, them: "Desde US$125 al mes" },
       { label: "Cómo se paga", allok: "Mes a mes. Cancelas cuando quieras", them: "Por periodos de 6 meses como mínimo" },
       // support.kommo.com (actualizado el 25 nov 2026): desde el 1 jun 2026 el plan Base ya no trae agente de IA para cuentas
       // nuevas; Advanced y Pro lo traen, con un número fijo de créditos que se compran aparte al acabarse.
       { label: "Agente de IA", allok: "Incluido, sin cobro por respuesta", them: "No en el plan Base para cuentas nuevas; en los demás, con créditos" },
     ],
     pickThem: [
-      "Tienes una o dos personas vendiendo: a US$25 por usuario, Kommo sale más barato que allok, siempre que te sirva pagar seis meses por adelantado.",
-      "Quieres probar antes de pagar: Kommo da 14 días de prueba.",
+      "Tienes una o dos personas vendiendo: a US$25 por usuario, Kommo sale más barato que Completo, siempre que te sirva pagar seis meses por adelantado.",
+      "Quieres una prueba más larga: Kommo da 14 días; la de allok es de 7.",
       "Ya trabajas en Kommo y tu equipo lo usa a diario. Cambiar a mitad de un periodo pagado rara vez compensa.",
       "Necesitas más que WhatsApp. allok se dedica a WhatsApp y no pretende ser un CRM para todo.",
     ],
     faqs: [
       {
         q: "¿Cuánto cuesta allok frente a Kommo?",
-        a: `allok cuesta ${PRICE} al mes, sin importar cuántas personas usen la bandeja. Kommo publica precios desde US$25 por usuario al mes, cobrados en periodos de seis meses como mínimo. Con cuatro personas o más, allok sale igual o más barato.`,
+        a: `allok cuesta ${PRICE} al mes con hasta ${COMPLETO.seats} personas y US$${EQUIPO.price} con hasta ${EQUIPO.seats}. Kommo publica precios desde US$25 por usuario al mes, cobrados en periodos de seis meses como mínimo. Con ocho personas las dos cuentas quedan casi iguales; con menos, mira también si tu plan de Kommo trae el agente de IA.`,
       },
       {
         q: "¿Tengo que pagar seis meses por adelantado en allok?",
@@ -171,7 +168,6 @@ export const COMPARISONS: ComparisonPage[] = [
       SHARED_PRICE_FAQ,
       SHARED_SETUP_FAQ,
     ],
-    cta: "signup",
   },
   {
     kind: "comparison",
@@ -191,7 +187,7 @@ export const COMPARISONS: ComparisonPage[] = [
     ],
     pickThem: [
       `No necesitas la API oficial de WhatsApp y te alcanza su plan de entrada: cerca de US$84 al mes es menos que ${PRICE}.`,
-      "Quieres probar 14 días antes de comprometerte: Leadsales ofrece una prueba por US$7.",
+      "Quieres una prueba más larga: Leadsales da 14 días por US$7; la de allok es de 7 días.",
       "Tu equipo ya trabaja en Leadsales y está contento. Mudarse tiene un costo aunque el software sea más barato.",
     ],
     faqs: [
@@ -210,7 +206,6 @@ export const COMPARISONS: ComparisonPage[] = [
       SHARED_PRICE_FAQ,
       SHARED_SETUP_FAQ,
     ],
-    cta: "signup",
   },
   {
     kind: "comparison",
@@ -233,7 +228,6 @@ export const COMPARISONS: ComparisonPage[] = [
     ],
     pickThem: [
       `No quieres un agente de IA, sólo una bandeja: US$69 al mes es menos que ${PRICE}.`,
-      "Quieres probar antes de pagar: Wati da 7 días de prueba.",
       "Ya tienes tus flujos armados en Wati y te funcionan. Rehacerlos lleva tiempo.",
     ],
     faqs: [
@@ -251,7 +245,6 @@ export const COMPARISONS: ComparisonPage[] = [
       },
       SHARED_SETUP_FAQ,
     ],
-    cta: "signup",
   },
 ];
 
@@ -295,7 +288,7 @@ export const VERTICALS: VerticalPage[] = [
       { title: "Contesta con tus precios", body: "Le cargas tus tratamientos, precios y duraciones. Responde con eso, no con lo que se imagina." },
       { title: "Agenda la hora", body: "Ofrece los horarios libres y deja la cita confirmada en la agenda." },
       { title: "Te pasa lo delicado", body: "Lo que pide criterio de un profesional queda marcado para que entres tú." },
-      { title: "Todo en una bandeja", body: "Cada conversación, con la ficha de la clienta y su historial, para todo tu equipo." },
+      { title: "Todo en una bandeja", body: "Cada conversación, con la ficha de la clienta y su historial, a la vista de tu equipo." },
     ],
     faqs: [
       {
@@ -308,7 +301,6 @@ export const VERTICALS: VerticalPage[] = [
       LEARNS_FAQ,
       VALUE_FAQ,
     ],
-    cta: "signup",
   },
   {
     kind: "vertical",
@@ -338,7 +330,7 @@ export const VERTICALS: VerticalPage[] = [
       { title: "Contesta lo de siempre", body: "Servicios, precios de consulta, horarios, formas de pago y cómo llegar, con lo que tú le cargas." },
       { title: "Agenda la hora", body: "Ofrece los horarios libres y confirma la cita sin que nadie tenga que estar en el teléfono." },
       { title: "Lo clínico, a una persona", body: "Le indicas que un dolor o una urgencia los vea alguien de tu equipo, y quedan marcados en la bandeja." },
-      { title: "Todo en una bandeja", body: "Cada paciente con su conversación y su ficha, a la vista de todo el equipo." },
+      { title: "Todo en una bandeja", body: "Cada paciente con su conversación y su ficha, a la vista de tu equipo." },
     ],
     faqs: [
       {
@@ -351,7 +343,6 @@ export const VERTICALS: VerticalPage[] = [
       LEARNS_FAQ,
       VALUE_FAQ,
     ],
-    cta: "signup",
   },
   {
     kind: "vertical",
@@ -392,7 +383,6 @@ export const VERTICALS: VerticalPage[] = [
       LEARNS_FAQ,
       VALUE_FAQ,
     ],
-    cta: "signup",
   },
   {
     kind: "vertical",
@@ -433,17 +423,16 @@ export const VERTICALS: VerticalPage[] = [
       LEARNS_FAQ,
       VALUE_FAQ,
     ],
-    cta: "signup",
   },
   {
     kind: "vertical",
     slug: "inmobiliarias",
     sector: "Inmobiliarias",
     title: "WhatsApp para inmobiliarias con agente de IA",
-    description: "REI es allok para inmobiliarias: un agente de IA que contesta por cada propiedad, califica al interesado y agenda la visita en tu WhatsApp.",
+    description: "Un agente de IA para inmobiliarias: contesta por cada propiedad, califica al interesado y agenda la visita en tu WhatsApp.",
     h1: "WhatsApp para inmobiliarias",
     kicker: "allok para inmobiliarias",
-    lede: "¿Sigue disponible, cuánto sale y cuándo la puedo ver? Para corredoras, allok tiene su propia edición: REI, el mismo producto con el vocabulario de una inmobiliaria.",
+    lede: "¿Sigue disponible, cuánto sale y cuándo la puedo ver? allok lo contesta con los datos de cada propiedad y agenda la visita con el asesor.",
     questions: [
       "¿Sigue disponible la propiedad?",
       "¿Cuánto es el mantenimiento y qué incluye?",
@@ -461,20 +450,15 @@ export const VERTICALS: VerticalPage[] = [
       { title: "Contesta por cada propiedad", body: "Con la ficha real de la propiedad: precio, superficie, gastos, condiciones." },
       { title: "Califica", body: "Presupuesto, zona, plazo y crédito. Sabes a quién llamar hoy." },
       { title: "Agenda la visita", body: "Con los horarios del asesor a cargo de esa propiedad." },
-      { title: "Etapas de una corredora", body: "De la consulta a la visita, la propuesta y el cierre." },
+      { title: "Cada interesado en su etapa", body: "De la consulta a la visita, la propuesta y el cierre." },
     ],
     faqs: [
-      {
-        q: "¿Qué es REI?",
-        a: "Es allok con el vocabulario y las etapas de una inmobiliaria: captaciones, visitas, propuestas y cierres. Mismo producto, mismos planes.",
-      },
       ACTIVATE_FAQ,
       HANDOFF_FAQ,
       SHARED_PRICE_FAQ,
       LEARNS_FAQ,
       VALUE_FAQ,
     ],
-    cta: "rei",
   },
   {
     kind: "vertical",
@@ -502,7 +486,7 @@ export const VERTICALS: VerticalPage[] = [
       { title: "Contesta con tu información", body: "Tallas, colores, precios, envíos, cambios y formas de pago, con lo que tú le cargas." },
       { title: "Pregunta para cerrar", body: "Ciudad, talla, cómo quiere pagar. La conversación avanza hacia la compra." },
       { title: "Te pasa lo que no sabe", body: "Un reclamo o un pedido especial queda marcado para que entres tú." },
-      { title: "Cada comprador en su etapa", body: "De la consulta al pago, a la vista de todo tu equipo." },
+      { title: "Cada comprador en su etapa", body: "De la consulta al pago, a la vista de tu equipo." },
     ],
     faqs: [
       {
@@ -515,7 +499,6 @@ export const VERTICALS: VerticalPage[] = [
       LEARNS_FAQ,
       VALUE_FAQ,
     ],
-    cta: "signup",
   },
 ];
 
@@ -531,22 +514,14 @@ export function fullTitle(page: SeoPage): string {
   return `${page.title} | allok`;
 }
 
-/**
- * El botón principal. El registro sale de `planCta` (con autoservicio apagado
- * es la conversación de WhatsApp, igual que en la portada); inmobiliarias va a
- * REI, que es donde se vende a corredoras.
- */
-export function seoCta(page: SeoPage): { href: string; label: string; note: string | null } {
-  if (page.cta === "rei") {
-    return { href: "/rei", label: "Ver REI para inmobiliarias", note: null };
-  }
-  const cta = planCta(COMPLETO);
-  return { ...cta, note: trialNote(COMPLETO) };
+/** El botón principal, el mismo en todas: la prueba del plan Completo. */
+export function seoCta(): { href: string; label: string } {
+  return { href: registerUrl("pro"), label: "Empieza gratis, sin tarjeta" };
 }
 
-/** La línea de precio que va junto al botón, derivada de los planes. */
+/** La línea de precio que cierra cada página, derivada de los planes. */
 export function priceLine(): string {
-  return `${PRICE} al mes, precio fijo. Meta te cobra los mensajes a su tarifa. Puesta en marcha opcional desde ${SETUP}, una vez.`;
+  return `${PRICE} al mes, con hasta ${COMPLETO.seats} personas de tu equipo.`;
 }
 
 /** Título, descripción, canónica y OG de una página. */

@@ -566,8 +566,7 @@ const ES: ProductCopy = {
         title: "allok",
         links: [
           { label: "Casos", href: "/casos" },
-          { label: "Proyectos a medida", href: "/agencia" },
-          { label: "Quién lo hace", href: "/adrian" },
+          { label: "Proyectos a medida", href: "/a-medida" },
           { label: "allok para IAs (llms.txt)", href: "/llms.txt" },
         ],
       },
@@ -654,7 +653,7 @@ const EN: ProductCopy = {
         feature: {
           title: "Real cases",
           body: "Systems that real businesses use today, told one by one.",
-          href: "/casos",
+          href: "/en/stories",
           cta: "See the cases",
         },
       },
@@ -986,9 +985,8 @@ const EN: ProductCopy = {
       {
         title: "allok",
         links: [
-          { label: "Cases", href: "/casos" },
-          { label: "Custom projects", href: "/agencia" },
-          { label: "Who builds it", href: "/adrian" },
+          { label: "Cases", href: "/en/stories" },
+          { label: "Custom projects", href: "/en/how-i-work" },
           { label: "allok for AIs (llms.txt)", href: "/llms.txt" },
         ],
       },

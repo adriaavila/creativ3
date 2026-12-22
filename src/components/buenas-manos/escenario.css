@@ -1,0 +1,13 @@
+/* El escenario de las manos: el lienzo fijo y su versión quieta. Lo usan la portada y el pie. */
+.bm-riel { position: absolute; inset: 0; pointer-events: none; }
+.bm-escenario { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.bm-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bm-halo { position: absolute; left: 50%; top: 55.5%; width: min(88vw, 1100px); aspect-ratio: 1.5; transform: translate(-50%, -50%); background: radial-gradient(closest-side, var(--luz), transparent); opacity: 0; transition: opacity 0.8s ease; }
+[data-modo="vivo"][data-celular] .bm-halo { opacity: 0.12; }
+.bm-quieta { display: none; position: absolute; inset: 0 0 auto; width: 100%; height: 100svh; object-fit: cover; z-index: -1; }
+[data-modo="quieto"] .bm-quieta.bm-ancha { display: block; }
+@media (max-width: 760px) {
+  .bm-halo { top: 66%; width: 150vw; }
+  [data-modo="quieto"] .bm-quieta.bm-ancha { display: none; }
+  [data-modo="quieto"] .bm-quieta.bm-alta { display: block; }
+}

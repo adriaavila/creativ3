@@ -20,7 +20,27 @@ const fonts = Promise.all(
 
 export const SITE_CARD_ALT = "allok. Suéltalo. Está en buenas manos. Un agente de IA para tu WhatsApp, US$99 al mes, hasta 3 personas de tu equipo.";
 
-export async function siteHomeCard(): Promise<ImageResponse> {
+export type CardText = { l1: string; l2: string; em: string; sub: string; foot: string };
+
+const PRODUCTO: CardText = {
+  l1: "Suéltalo. Está en",
+  l2: "buenas",
+  em: "manos.",
+  sub: "Un agente de IA para tu WhatsApp. US$99 al mes, hasta 3 personas.",
+  foot: "7 días gratis, sin tarjeta",
+};
+
+export const AGENCIA_CARD: CardText = {
+  l1: "Una persona, sus agentes",
+  l2: "de IA y tu",
+  em: "software.",
+  sub: "Webs, sistemas y agentes de IA a medida, desde US$500.",
+  foot: "Adrián Avila · allok",
+};
+
+export const AGENCIA_CARD_ALT = "allok. Una persona, sus agentes de IA y tu software. Webs, sistemas y agentes de IA a medida, desde US$500.";
+
+export async function siteHomeCard(t: CardText = PRODUCTO): Promise<ImageResponse> {
   const [medium, serif] = await fonts;
   return new ImageResponse(
     (
@@ -50,18 +70,18 @@ export async function siteHomeCard(): Promise<ImageResponse> {
         </svg>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 100, lineHeight: 1.04, letterSpacing: "-0.04em", fontWeight: 500 }}>Suéltalo. Está en</div>
+          <div style={{ display: "flex", fontSize: 100, lineHeight: 1.04, letterSpacing: "-0.04em", fontWeight: 500 }}>{t.l1}</div>
           <div style={{ display: "flex", alignItems: "baseline", fontSize: 100, lineHeight: 1.04, letterSpacing: "-0.04em", fontWeight: 500 }}>
-            <span>buenas</span>
-            <span style={{ marginLeft: 26, fontFamily: "Instrument Serif", fontStyle: "italic", fontSize: 116, letterSpacing: "-0.01em" }}>manos.</span>
+            <span>{t.l2}</span>
+            <span style={{ marginLeft: 26, fontFamily: "Instrument Serif", fontStyle: "italic", fontSize: 116, letterSpacing: "-0.01em" }}>{t.em}</span>
           </div>
           <div style={{ display: "flex", marginTop: 30, fontSize: 30, lineHeight: 1.3, color: SOFT }}>
-            Un agente de IA para tu WhatsApp. US$99 al mes, hasta 3 personas.
+            {t.sub}
           </div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: FAINT }}>
-          <span>7 días gratis, sin tarjeta</span>
+          <span>{t.foot}</span>
           <span>allok.fun</span>
         </div>
       </div>

@@ -4,7 +4,6 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ALL_PORTFOLIO_PROJECTS, HIDDEN_PROJECT_IDS, PORTFOLIO_PROJECTS, type PortfolioProject } from './projects';
 import { chronologicalProjects, projectDate, dateLabel, projectStory, CURATED_IMAGES } from './project-editorial';
-import { WRITING } from './writing';
 
 test('chronology is stable, newest-first, and independent of later GitHub pushes', () => {
   const projects = chronologicalProjects(PORTFOLIO_PROJECTS);
@@ -41,7 +40,6 @@ test('curated stories, media and source credit remain distinct from sync data', 
   }
   assert.equal(PORTFOLIO_PROJECTS.find(p => p.id === 'soapy')?.images.length, 5);
   assert.ok(PORTFOLIO_PROJECTS.find(p => p.id === 'vocero-crm')?.attribution?.url.includes('kevinrivm'));
-  for (const note of WRITING) if (note.project) assert.ok(ids.has(note.project));
   const sync = readFileSync(join(process.cwd(), 'scripts/sync-projects.ts'), 'utf8');
   assert.ok(sync.includes('!(project.id in CURATED_IMAGES)'));
 });

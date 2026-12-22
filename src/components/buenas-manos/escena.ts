@@ -88,7 +88,7 @@ export async function crearEscena(canvas: HTMLCanvasElement, op: Opciones) {
       canvas.width = W;
       canvas.height = A;
       m = marco(w, h);
-      if (op.pie) m.logo = { x: w / 2, y: h * (m.alto ? 0.47 : 0.53), escala: m.logo.escala };
+      if (op.pie) m.logo = { x: w / 2, y: h * (m.alto ? 0.495 : 0.53), escala: m.logo.escala };
       T = trazar(m);
       lapiz = punta(T, m, hecho);
     }

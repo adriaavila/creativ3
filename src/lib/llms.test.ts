@@ -12,7 +12,8 @@ test("llms.txt tiene la forma que leen los agentes: título, resumen y secciones
 test("llms.txt solo da el precio que decidió Adrián", () => {
   const prices = [...TXT.matchAll(/US\$\s?([\d,.]+)/g)].map((m) => Number(m[1]!.replace(/[,.]$/, "")));
   assert.ok(prices.length > 0);
-  for (const p of prices) assert.equal(p, 99, `precio inesperado: US$${p}`);
+  // US$99 es el agente; US$500 es el piso de los proyectos a medida de la agencia (Adrián, 2026-12-19).
+  for (const p of prices) assert.ok(p === 99 || p === 500, `precio inesperado: US$${p}`);
   assert.ok(TXT.includes("Los primeros 7 días son gratis, sin tarjeta."));
   assert.ok(TXT.includes("30 días de garantía"));
   assert.ok(TXT.includes("hasta 3 personas del equipo"));

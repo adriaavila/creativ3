@@ -2,65 +2,61 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 
 export const SITE_URL = "https://allok.fun";
 export const SITE_NAME = "allok";
+/** Las redes que existen. El pie, el JSON-LD y /llms.txt salen de aquí. */
+export const LINKEDIN = "https://www.linkedin.com/in/adrian-avila-molina";
+export const INSTAGRAM = "https://www.instagram.com/allok.growth";
+export const GITHUB = "https://github.com/adriaavila";
 
 /**
- * Two entities on purpose: `allok` is the company that sells REI, Vocero and
- * the agency; Adrian is the person who builds them and whose portfolio lives
- * at /portfolio. Emitted once in the root layout.
+ * Dos entidades a propósito: `allok` es la empresa y Adrián la persona que la hace. Los `sameAs` le dicen
+ * a Google y a las IA qué perfiles son de cada uno, que es como confirman de quién se habla. Sale una
+ * vez, en el layout raíz.
  */
 export function siteJsonLd() {
   return [
     {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": `${SITE_URL}/#allok`,
       name: "allok",
       url: SITE_URL,
       email: CONTACT_EMAIL,
       description:
-        "Software comercial: REI (CRM de WhatsApp para inmobiliarias), Vocero (agentes de WhatsApp a medida) y desarrollo web y de producto.",
+        "allok hace software con IA dentro de cada negocio: entra en la operación, conecta los sistemas que ya se usan y construye apps, experiencias web y agentes de IA a medida, desde US$500.",
+      logo: `${SITE_URL}/icon.svg`,
+      sameAs: [INSTAGRAM, "https://www.linkedin.com/company/81666869"],
       brand: { "@type": "Brand", name: "allok" },
-      founder: { "@type": "Person", name: "Adrian Avila Molina" },
+      founder: { "@id": `${SITE_URL}/#adrian` },
+      knowsLanguage: ["es", "en"],
       makesOffer: [
-        {
-          "@type": "Offer",
-          name: "allok — CRM de WhatsApp para negocios de servicios",
-          url: SITE_URL,
-        },
-        {
-          "@type": "Offer",
-          name: "REI — CRM de WhatsApp para inmobiliarias",
-          url: `${SITE_URL}/rei`,
-        },
-        {
-          "@type": "Offer",
-          name: "Vocero — agente de WhatsApp a medida",
-          url: `${SITE_URL}/vocero`,
-        },
-        {
-          "@type": "Offer",
-          name: "Agencia — web, automatización y producto a medida",
-          url: `${SITE_URL}/agencia`,
-        },
+        { "@type": "Offer", name: "Experiencias web y apps a medida", url: `${SITE_URL}/a-medida` },
+        { "@type": "Offer", name: "Agente de IA para WhatsApp", url: `${SITE_URL}/agente-whatsapp` },
+        { "@type": "Offer", name: "Rei, administración de edificios", url: "https://reiprop.tech" },
       ],
     },
     {
       "@context": "https://schema.org",
       "@type": "Person",
-      name: "Adrian Avila Molina",
+      "@id": `${SITE_URL}/#adrian`,
+      name: "Adrián Ávila Molina",
+      alternateName: ["Adrian Avila", "Adrian Avila Molina"],
       url: SITE_URL,
       email: CONTACT_EMAIL,
-      jobTitle: "Industrial engineer · design engineer",
+      jobTitle: "Forward deployed engineer, ingeniero industrial",
       description:
-        "Industrial engineer who designs and builds commercial software: storefronts, CRMs, property platforms, booking apps and AI agents.",
+        "Ingeniero industrial que trabaja como forward deployed engineer: entra en la operación de un negocio y construye ahí su software: experiencias web, tiendas, CRM, administración de edificios, reservas y agentes de IA.",
+      worksFor: { "@id": `${SITE_URL}/#allok` },
       knowsAbout: [
-        "Product design",
-        "Design engineering",
+        "Forward deployed engineering",
+        "Diseño de experiencias web",
+        "Agentes de IA",
+        "WhatsApp Business API",
+        "CRM para WhatsApp",
+        "Posicionamiento en buscadores y en IA",
         "Next.js",
         "TypeScript",
-        "AI agents",
-        "Stripe",
       ],
-      sameAs: ["https://github.com/adriaavila"],
+      sameAs: [LINKEDIN, GITHUB],
     },
     {
       "@context": "https://schema.org",

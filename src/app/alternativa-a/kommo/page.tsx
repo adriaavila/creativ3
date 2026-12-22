@@ -22,11 +22,10 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <SiteShell>
-      <section className="pen-hero is-product is-split" data-pen-pad aria-labelledby="pen-title">
+      <section className="pen-hero is-product is-split" data-pen-pad aria-labelledby="pen-title" data-noche>
         <div className="pen-hero-top">
-          <p className="pen-label">Alternativa a Kommo</p>
           <h1 id="pen-title" className="pen-display" data-pen="start">
-            Tu WhatsApp con IA, sin pagar por cada <em>persona.</em>
+            La alternativa a Kommo que no cobra por <em>persona.</em>
           </h1>
         </div>
         <KommoReceipt />
@@ -61,7 +60,6 @@ export default function Page() {
 
       <section className="pen-section" data-pen-column aria-labelledby="pen-said-title">
         <header className="pen-head">
-          <p className="pen-label">Lo que dicen sus propios usuarios</p>
           <h2 id="pen-said-title" className="pen-h2">
             Por qué la gente busca otra <em>cosa.</em>
           </h2>
@@ -86,7 +84,6 @@ export default function Page() {
 
       <section className="pen-section" id="cambiate" aria-labelledby="pen-switch-title">
         <header className="pen-head">
-          <p className="pen-label">Cámbiate de a poco</p>
           <h2 id="pen-switch-title" className="pen-h2">
             Prueba primero. Kommo sigue <em>andando.</em>
           </h2>
@@ -105,7 +102,6 @@ export default function Page() {
 
       <section className="pen-section" aria-labelledby="pen-stay-title">
         <header className="pen-head">
-          <p className="pen-label">Dicho de frente</p>
           <h2 id="pen-stay-title" className="pen-h2">
             Quédate con Kommo <em>si…</em>
           </h2>
@@ -118,7 +114,6 @@ export default function Page() {
       </section>
 
       <section className="pen-end" aria-labelledby="pen-end-title">
-        <p className="pen-label">Hasta 3 personas, un precio</p>
         <h2 id="pen-end-title" className="pen-h2 is-big">
           Deja de pagar por cada <em>persona.</em>
         </h2>

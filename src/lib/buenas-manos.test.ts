@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import { ManoViva, REPOSO, SOSTIENE, caida } from "../components/buenas-manos/movimiento";
-import { APPS, CONFIANZA, ESPALDA, SERVICIOS, STICKER, WEBS } from "./buenas-manos";
+import { APPS, CONFIANZA, ESPALDA, SERVICIOS, IAS, META, PIE, TRAZO, WEBS } from "./buenas-manos";
 
 test("cada imagen que se muestra existe en public", () => {
   for (const src of [ESPALDA, ...APPS.map((a) => a.pantalla), ...WEBS.map((w) => w.src)]) {
@@ -10,11 +10,17 @@ test("cada imagen que se muestra existe en public", () => {
   }
 });
 
-test("el sticker dice Tech Provider y nunca Partner", () => {
-  const todo = JSON.stringify([STICKER, CONFIANZA, SERVICIOS, APPS]);
-  assert.equal(STICKER.texto, "Meta Tech Provider");
-  assert.doesNotMatch(todo, /partner/i);
-  assert.match(STICKER.nota, /No es una sociedad con Meta/);
+test("lo de Meta va en texto: Tech Provider, sin Partner ni aval", () => {
+  assert.match(META.titulo, /Tech Provider/);
+  assert.doesNotMatch(JSON.stringify([META, CONFIANZA, SERVICIOS, APPS, TRAZO]), /partner/i);
+  assert.match(META.nota, /No es una sociedad con Meta/);
+});
+
+test("las páginas del pie existen y la pregunta para la IA lleva llms.txt", () => {
+  for (const [, href] of PIE.flatMap((c) => [...c.enlaces])) {
+    if (href.startsWith("/")) assert.ok(existsSync(`src/app${href}/page.tsx`), href);
+  }
+  for (const ia of IAS) assert.match(decodeURIComponent(ia.href), /allok\.fun\/llms\.txt/);
 });
 
 test("el agente cuesta lo mismo que en /precio y tiene su página", () => {

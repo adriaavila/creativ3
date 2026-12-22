@@ -1,195 +1,222 @@
 import type { Metadata } from "next";
-import { Desde, Estado, Ofertas, Shell, Tarjeta } from "@/components/agencia-web/parts";
-import Manos from "@/components/vitrina/Manos";
-import ManosTrazo from "@/components/vitrina/ManosTrazo";
-import { RUTAS, CAPITULOS, COMO, CUENTA, DESDE, EMPRESA, OBRAS, PREGUNTAS, WA_MEDIDA, obra } from "@/lib/agencia-web";
+import Image from "next/image";
+import Link from "next/link";
+import { WordmarkSvg } from "@/components/ak/Brand";
+import Abanico from "@/components/buenas-manos/Abanico";
+import Manos3D from "@/components/buenas-manos/Manos3D";
+import Trazo from "@/components/buenas-manos/Trazo";
+import { penFonts } from "@/components/pen/fonts";
+import { PREGUNTAS, WA_HOLA } from "@/lib/agencia-web";
+import { APPS, CONFIANZA, ESPALDA, HECHO_ASI, IAS, META, PIE, SERVICIOS, TRAZO, WA_FINAL, WEBS } from "@/lib/buenas-manos";
 import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
-import "@/styles/allok/tokens.css";
-import "@/styles/allok/allok.css";
-import "@/styles/allok/site.css";
-import "@/components/pen/site.css";
+import "@/components/pen/pen.css";
+import "@/components/buenas-manos/buenas-manos.css";
 
-// La portada de allok.fun desde el 20 de diciembre de 2026: la agencia al frente. Adrián
-// pidió la web enfocada en la agencia, con sus proyectos contando una historia, y los
-// productos en su página; eligió lanzar la mezcla recomendada: las manos arriba, la
-// historia como columna, el índice como prueba y cómo opera una empresa de una persona.
-// El sitio del agente de WhatsApp que fue portada vive entero en /agente-whatsapp.
+// La portada de allok.fun: «Tu negocio, en buenas manos» (Adrián, 22 de diciembre de 2026).
+const TITULO = "allok · Tu negocio, en buenas manos";
+const DESCRIPCION = "Adrián Ávila hace apps, webs y agentes de IA para negocios, desde US$500 con precio cerrado. Mira Rei, Nodria, allok CRM y AI Networking.";
 
 export const metadata: Metadata = {
-  title: { absolute: "allok · Software y agentes de IA a medida, desde US$500" },
-  description:
-    "allok es una empresa de una persona y sus agentes de IA: webs, sistemas y agentes a medida para negocios, desde US$500 con precio cerrado.",
+  title: { absolute: TITULO },
+  description: DESCRIPCION,
   alternates: { canonical: "/" },
-  openGraph: {
-    title: "allok · Software y agentes de IA a medida, desde US$500",
-    description: "Una persona, sus agentes de IA y tu software. Webs, sistemas y agentes a medida para negocios.",
-    url: "/",
-    siteName: "allok",
-    type: "website",
-    locale: "es",
-  },
+  openGraph: { title: TITULO, description: DESCRIPCION, url: "/", siteName: "allok", type: "website", locale: "es", images: [{ url: "/hero/3d/compartir.jpg", width: 1200, height: 630, alt: "Dos manos, una humana y una de robot, sostienen el logo de allok" }] },
   twitter: { card: "summary_large_image" },
 };
 
-const LIENZO =
-  "(function(w,h){var n=navigator,c=n.connection,m=n.deviceMemory,k=n.hardwareConcurrency;h.classList.add(w.WebGL2RenderingContext&&!(c&&c.saveData)&&!(m<=2&&k<=4)?'lienzo-3d':'lienzo-trazo')})(window,document.documentElement)";
+const fuera = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
-export default function Home() {
+const LUCES = APPS.map((a) => ({ pantalla: a.pantalla, color: a.color }));
+const SIN_APPS: typeof LUCES = [];
+
+export default function Portada() {
   return (
-    <Shell home dark>
+    <div className={`pen bm ${penFonts}`} lang="es">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(PREGUNTAS.map((p) => ({ q: p.q, a: p.a })))) }} />
-      <section id="inicio" className="site-hero ag-ink-hero" aria-labelledby="ag-title">
-        <script dangerouslySetInnerHTML={{ __html: LIENZO }} />
-        <div className="site-hero-in">
-          <h1 id="ag-title" className="site-display">
-            Una persona, sus agentes de IA y <em>tu software.</em>
-          </h1>
-          <div className="site-hero-row">
-            <p className="site-lead">
-              allok es una empresa de una persona. Construyo webs, sistemas y agentes de IA a medida para negocios, desde {DESDE} con
-              precio cerrado.
-            </p>
-            <div className="site-hero-ctas">
-              <a className="pen-btn is-big site-btn-paper" href={WA_MEDIDA} target="_blank" rel="noopener noreferrer">
-                Cuéntame tu proyecto
-              </a>
-              <a className="site-ghost" href="#trabajo">
-                Ver {CUENTA.piezas} proyectos
-              </a>
+      <header className="bm-top">
+        <Link className="bm-marca" href="/" aria-label="allok, inicio">
+          <WordmarkSvg />
+        </Link>
+        <nav aria-label="Principal">
+          <a href="#apps">Apps</a>
+          <a href="#webs">Webs</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#como">Cómo trabajo</a>
+          <a className="bm-top-cta" href={WA_HOLA} target="_blank" rel="noopener noreferrer">
+            Hablemos
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <div className="bm-pista" id="bm-pista">
+          <Manos3D apps={LUCES} espalda={ESPALDA} pista="bm-pista" />
+
+          <section className="bm-panel bm-hero" data-panel data-activo aria-labelledby="bm-titulo">
+            {/* Solo se descargan cuando no hay 3D: movimiento reducido, ahorro de datos o sin WebGL. */}
+            <Image className="bm-quieta bm-ancha" src="/hero/3d/quieta-ancha.webp" alt="" width={1920} height={1147} sizes="100vw" />
+            <Image className="bm-quieta bm-alta" src="/hero/3d/quieta-alta.webp" alt="" width={780} height={1560} sizes="100vw" />
+            <div className="bm-fijo">
+              <h1 id="bm-titulo" className="bm-h1">
+                Tu negocio, en buenas manos.
+              </h1>
+              <div className="bm-hero-pie">
+                <p>Hago las apps, las webs y los agentes de IA que tu negocio usa todos los días.</p>
+                <a className="bm-btn" href={WA_HOLA} target="_blank" rel="noopener noreferrer">
+                  Cuéntame tu negocio
+                </a>
+              </div>
             </div>
+          </section>
+
+          <div id="apps">
+            {APPS.map((a) => (
+              <section key={a.id} id={a.id} className="bm-panel bm-app" data-panel aria-labelledby={`${a.id}-t`}>
+                <div className="bm-fijo">
+                  <div className="bm-app-izq">
+                    <h2 id={`${a.id}-t`} className="bm-app-nombre">
+                      {a.nombre}
+                    </h2>
+                    <p className="bm-app-frase">{a.frase}</p>
+                  </div>
+                  <Image className="bm-app-foto" src={a.pantalla} alt={a.alt} width={747} height={1602} sizes="280px" />
+                  <div className="bm-app-der">
+                    <ul>
+                      {a.hechos.map((h) => (
+                        <li key={h}>{h}</li>
+                      ))}
+                    </ul>
+                    <p className="bm-app-estado">{a.estado}</p>
+                    {a.enlace ? (
+                      <a className="bm-enlace" href={a.enlace.href} {...(a.enlace.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                        {a.enlace.texto}
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </section>
+            ))}
           </div>
         </div>
-        <div className="ak site-hands" data-theme="ink">
-          <Manos pista="Toca las manos">
-            <ManosTrazo fotos />
-          </Manos>
-          <p className="respuesta">Te toca.</p>
+
+        <section id="webs" className="bm-webs" aria-labelledby="bm-webs-t">
+          <div className="bm-ancho bm-cabeza">
+            <h2 id="bm-webs-t" className="bm-h2">
+              Y una buena mano de webs.
+            </h2>
+            <p>Siete sitios que hice. Toca una carta y se abre.</p>
+          </div>
+          <Abanico webs={WEBS} />
+        </section>
+
+        <section id="como" className="bm-como" aria-labelledby="bm-como-t">
+          <div className="bm-ancho">
+            <h2 id="bm-como-t" className="bm-h2">
+              Con IA, sin levantar el lápiz.
+            </h2>
+            <Trazo pasos={TRAZO} />
+            <div className="bm-hecho">
+              <p>
+                {HECHO_ASI.texto}{" "}
+                <a className="bm-enlace" href={HECHO_ASI.enlace.href} {...fuera(HECHO_ASI.enlace.href)}>
+                  {HECHO_ASI.enlace.texto}
+                </a>
+              </p>
+              <div className="bm-ias">
+                <p>¿Dudas de mí? Pregúntale a tu IA.</p>
+                <ul>
+                  {IAS.map((ia) => (
+                    <li key={ia.nombre}>
+                      <a href={ia.href} {...fuera(ia.href)}>
+                        {ia.nombre}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="servicios" className="bm-servicios" aria-labelledby="bm-serv-t">
+          <div className="bm-ancho">
+            <h2 id="bm-serv-t" className="bm-h2">
+              ¿En qué te doy una mano?
+            </h2>
+            <ul>
+              {SERVICIOS.map((s) => (
+                <li key={s.id}>
+                  <a href={s.href} {...(s.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                    <span className="bm-serv-nombre">{s.nombre}</span>
+                    <span className="bm-serv-det">{s.detalle}</span>
+                    <span className="bm-serv-precio">{s.precio}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="bm-fina">Tocas uno y se abre WhatsApp con el mensaje listo. El agente tiene su propia página.</p>
+          </div>
+        </section>
+
+        <section id="confianza" className="bm-confianza" aria-labelledby="bm-conf-t">
+          <div className="bm-ancho bm-conf">
+            <div>
+              <h2 id="bm-conf-t" className="bm-h2">
+                {META.titulo}
+              </h2>
+              <p className="bm-conf-cuerpo">{META.cuerpo}</p>
+              <p className="bm-fina">{META.nota}</p>
+            </div>
+            <dl>
+              {CONFIANZA.map((c) => (
+                <div key={c.titulo}>
+                  <dt>{c.titulo}</dt>
+                  <dd>{c.cuerpo}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="bm-preguntas">
+              {PREGUNTAS.map((p) => (
+                <details key={p.q}>
+                  <summary>{p.q}</summary>
+                  <p>{p.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bm-pie" id="bm-pie">
+        <Manos3D apps={SIN_APPS} espalda={ESPALDA} pista="bm-pie" alVer />
+        <div className="bm-pie-cierre" data-panel data-activo>
+          <h2>Déjalo en buenas manos.</h2>
+          <a className="bm-btn" href={WA_FINAL} target="_blank" rel="noopener noreferrer">
+            Cuéntame tu negocio
+          </a>
         </div>
-        <div className="site-hero-in site-hero-base">
-          <p className="site-hero-note">
-            {CUENTA.piezas} proyectos · {CUENTA.enUso} en uso hoy
+        <div className="bm-pie-base">
+          <p>
+            allok es la empresa de una persona, Adrián Ávila, y sus agentes de IA.
+          </p>
+          <nav aria-label="Pie de página">
+            {PIE.map((c) => (
+              <div key={c.titulo}>
+                <p>{c.titulo}</p>
+                {c.enlaces.map(([texto, href]) => (
+                  <a key={href} href={href} {...fuera(href)}>
+                    {texto}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </nav>
+          <p className="bm-pie-legal">
+            <Link href="/es/privacidad">Privacidad</Link>
+            <Link href="/es/terminos">Términos</Link>
           </p>
         </div>
-      </section>
-
-      <div id="historia">
-        {CAPITULOS.map((c, i) => (
-          <section key={c.n} className={`ag-section ag-chapter ${c.obras.length === 0 ? "is-text" : ""}`} aria-labelledby={`cap-${c.n}`}>
-            <header className="ag-chapter-head">
-              <span className="ag-chapter-n" data-pen={i === 0 ? "start" : undefined}>
-                {c.n}
-              </span>
-              <h2 id={`cap-${c.n}`} className="ag-h2">
-                {c.titulo}
-              </h2>
-              <p className="ag-chapter-body">{c.cuerpo}</p>
-            </header>
-            {c.obras.length > 0 ? (
-              <div className={`ag-grid ${c.obras.length === 1 ? "is-one" : c.obras.length === 2 ? "is-two" : c.obras.length === 4 ? "is-four" : ""}`}>
-                {c.obras.map((id) => (
-                  <Tarjeta key={id} o={obra(id)} grande={c.obras.length <= 2} />
-                ))}
-                {c.n === "05" ? (
-                  <a className="ag-card ag-card-agent" href={RUTAS.agente}>
-                    <span className="ag-chat" aria-hidden="true">
-                      <span className="ag-bubble is-in">Hola, ¿tienen turno el sábado?</span>
-                      <span className="ag-bubble is-out">Sí, a las 10:00 o a las 12:30. ¿Cuál te anoto?</span>
-                      <span className="ag-bubble is-in">10:00</span>
-                      <span className="ag-bubble is-out">Listo, quedó agendado.</span>
-                    </span>
-                    <span className="ag-card-meta">
-                      <span className="ag-card-top">
-                        <span>Producto propio · ejemplo</span>
-                      </span>
-                      <span className="ag-card-name">allok Agente</span>
-                      <span className="ag-card-line">Un agente de IA que contesta tu WhatsApp. Desde US$49 al mes →</span>
-                    </span>
-                  </a>
-                ) : null}
-              </div>
-            ) : null}
-          </section>
-        ))}
-      </div>
-
-      <section className="ag-section" aria-labelledby="empresa-title">
-        <header className="ag-head">
-          <p className="pen-label">AI-native</p>
-          <h2 id="empresa-title" className="ag-h2">
-            Cómo funciona una empresa <em data-pen="underline">de una persona.</em>
-          </h2>
-        </header>
-        <ol className="ag-steps">
-          {EMPRESA.map((s) => (
-            <li key={s.n}>
-              <span className="ag-step-n">{s.n}</span>
-              <h3>{s.titulo}</h3>
-              <p>{s.cuerpo}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="ag-section" id="trabajo" aria-labelledby="indice-title">
-        <header className="ag-head is-row">
-          <h2 id="indice-title" className="ag-h2">
-            Todo el <em>trabajo.</em>
-          </h2>
-          <p className="ag-muted">Con su estado real.</p>
-        </header>
-        <ol className="ag-index">
-          {OBRAS.map((o, i) => {
-            const href = o.casoHref ?? o.liveUrl;
-            return (
-              <li key={o.id}>
-                <a href={href} {...(o.casoHref ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
-                  <span className="ag-index-n">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="ag-index-name">{o.name}</span>
-                  <span className="ag-index-tipo">{o.tipoEs}</span>
-                  <span className="ag-index-line">{o.lineaEs}</span>
-                  <Estado status={o.status} />
-                </a>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-
-      <section className="ag-section" aria-labelledby="como-title">
-        <header className="ag-head">
-          <h2 id="como-title" className="ag-h2">
-            Cómo <em>trabajo.</em>
-          </h2>
-        </header>
-        <ol className="ag-steps">
-          {COMO.map((s) => (
-            <li key={s.n}>
-              <span className="ag-step-n">{s.n}</span>
-              <h3>{s.titulo}</h3>
-              <p>{s.cuerpo}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <Desde />
-      <Ofertas />
-
-      <section className="ag-section" id="preguntas" aria-labelledby="preguntas-title">
-        <header className="ag-head">
-          <h2 id="preguntas-title" className="ag-h2">
-            Preguntas.
-          </h2>
-        </header>
-        <div className="ag-faq">
-          {PREGUNTAS.map((p) => (
-            <details key={p.q}>
-              <summary>{p.q}</summary>
-              <p>{p.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-    </Shell>
+      </footer>
+    </div>
   );
 }

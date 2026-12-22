@@ -17,35 +17,20 @@ export function siteJsonLd() {
       url: SITE_URL,
       email: CONTACT_EMAIL,
       description:
-        "Software comercial: REI (CRM de WhatsApp para inmobiliarias), Vocero (agentes de WhatsApp a medida) y desarrollo web y de producto.",
+        "allok es la empresa de una persona, Adrián Ávila, que trabaja con agentes de IA: apps, webs y agentes de WhatsApp a medida para negocios, desde US$500.",
       brand: { "@type": "Brand", name: "allok" },
-      founder: { "@type": "Person", name: "Adrian Avila Molina" },
+      founder: { "@id": `${SITE_URL}/#adrian` },
+      knowsLanguage: ["es", "en"],
       makesOffer: [
-        {
-          "@type": "Offer",
-          name: "allok — CRM de WhatsApp para negocios de servicios",
-          url: SITE_URL,
-        },
-        {
-          "@type": "Offer",
-          name: "REI — CRM de WhatsApp para inmobiliarias",
-          url: `${SITE_URL}/rei`,
-        },
-        {
-          "@type": "Offer",
-          name: "Vocero — agente de WhatsApp a medida",
-          url: `${SITE_URL}/vocero`,
-        },
-        {
-          "@type": "Offer",
-          name: "Agencia — web, automatización y producto a medida",
-          url: `${SITE_URL}/agencia`,
-        },
+        { "@type": "Offer", name: "Apps y webs a medida", url: `${SITE_URL}/a-medida` },
+        { "@type": "Offer", name: "Agente de IA para WhatsApp", url: `${SITE_URL}/agente-whatsapp` },
+        { "@type": "Offer", name: "Rei, administración de edificios", url: "https://reiprop.tech" },
       ],
     },
     {
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": `${SITE_URL}/#adrian`,
       name: "Adrian Avila Molina",
       url: SITE_URL,
       email: CONTACT_EMAIL,

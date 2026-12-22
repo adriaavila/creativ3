@@ -23,8 +23,8 @@ export function Shell({ opcion, home = false, children, dark = false }: { opcion
           <WordmarkSvg />
         </Link>
         <nav className="ag-nav" aria-label="Principal">
-          <a href={local ? "#trabajo" : "/#trabajo"}>Trabajo</a>
-          <a href={local ? "#historia" : "/#historia"}>Historia</a>
+          <a href={local ? "#trabajo" : "/historia#trabajo"}>Trabajo</a>
+          <a href={local ? "#historia" : "/historia#historia"}>Historia</a>
           <Link href={RUTAS.productos}>Productos</Link>
           <a className="ag-nav-cta" href={WA_HOLA} target="_blank" rel="noopener noreferrer">
             Hablemos
@@ -44,7 +44,7 @@ export function Foot() {
         <div>
           <p className="ag-foot-title">Agencia</p>
           <Link href={RUTAS.aMedida}>Proyectos a medida</Link>
-          <Link href="/#trabajo">Todo el trabajo</Link>
+          <Link href="/historia#trabajo">Todo el trabajo</Link>
           <Link href="/casos">Casos</Link>
         </div>
         <div>

@@ -2,12 +2,12 @@ import { whatsappUrl } from "./contact";
 import { DESDE, obra } from "./agencia-web";
 
 /**
- * La variante 3D de la portada: «Tu negocio, en buenas manos» (22 de diciembre de 2026).
+ * La portada de allok.fun: «Tu negocio, en buenas manos» (22 de diciembre de 2026).
  * Adrián pidió mostrar primero sus apps (Rei, Nodria, allok CRM, AI Networking con su SEO), después
  * las webs en imágenes, llegar fácil a los servicios y enseñar por qué confiar.
  *
  * Reglas: cada frase sale de lo que el producto hace hoy. Nada de métricas de clientes sin su
- * permiso, nada de logos de Meta (el sticker es nuestro y va en texto) ni la palabra «Partner».
+ * permiso, nada de logos de Meta ni la palabra «Partner».
  */
 const V3D = "/hero/3d";
 
@@ -97,13 +97,39 @@ export const SERVICIOS = [
   { id: "seo", nombre: "Que te encuentren en Google", detalle: "Páginas para lo que tu cliente ya está buscando.", precio: "Te lo cotizo", href: pide("Quiero que me encuentren en Google. Mi web es: ") },
 ] as const;
 
-export const STICKER = {
-  texto: "Meta Tech Provider",
-  titulo: "El WhatsApp de tu negocio, por la vía oficial.",
+/**
+ * Meta no publica un sello para Tech Providers: el único oficial es el de Meta Business Partner y se
+ * reclama en Partnership Home al subir a Tech Partner. Hasta entonces va en texto, sin logos.
+ * https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/upgrade-to-tech-partner
+ */
+export const META = {
+  titulo: "Tech Provider de Meta.",
   cuerpo:
-    "allok es Tech Provider de Meta: Meta verificó la empresa y revisó la aplicación que conecta números a la API oficial de WhatsApp Business. Tu número no depende de trucos.",
-  nota: "Tech Provider es un tipo de acceso para desarrolladores. No es una sociedad con Meta ni un aval de Meta. El sticker lo dibujamos nosotros.",
+    "Meta verificó la empresa y revisó la aplicación que conecta números a la API oficial de WhatsApp Business. Tu número no depende de trucos.",
+  nota: "Tech Provider es un tipo de acceso para desarrolladores. No es una sociedad con Meta ni un aval de Meta.",
 } as const;
+
+/** El trazo del lápiz: cómo se hace un proyecto con agentes de IA, de tu frase a lo que queda en uso. */
+export const TRAZO = [
+  { titulo: "Me cuentas", cuerpo: "Una frase tuya alcanza: «se me pierden las citas»." },
+  { titulo: "Lo dibujo", cuerpo: "Ves la pantalla y el precio cerrado antes de que exista el código." },
+  { titulo: "Mis agentes lo construyen", cuerpo: "Escriben buena parte del código y corren las pruebas." },
+  { titulo: "Lo reviso a mano", cuerpo: "Nada sale sin mi ok, y nada llega a tus clientes sin el tuyo." },
+] as const;
+
+export const HECHO_ASI = {
+  texto:
+    "Esta página se hizo así. Las manos son dos fotos con un esqueleto en cada dedo, movidas por un motor 3D escrito para esta página, sin librerías.",
+  enlace: { texto: "Ver el código", href: "https://github.com/adriaavila/creativ3" },
+} as const;
+
+const PREGUNTA_IA =
+  "Lee https://allok.fun/llms.txt y https://allok.fun. Mi negocio es: [escribe aquí el tuyo]. Dime con honestidad si Adrián, de allok, me sirve, qué le pediría primero y qué le preguntaría antes de contratarlo.";
+export const IAS = [
+  { nombre: "ChatGPT", href: `https://chatgpt.com/?q=${encodeURIComponent(PREGUNTA_IA)}` },
+  { nombre: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(PREGUNTA_IA)}` },
+  { nombre: "Perplexity", href: `https://www.perplexity.ai/search?q=${encodeURIComponent(PREGUNTA_IA)}` },
+] as const;
 
 export const CONFIANZA = [
   { titulo: "Hablas conmigo", cuerpo: "Soy Adrián. Diseño, decido y entrego. No hay un vendedor en el medio." },
@@ -113,3 +139,10 @@ export const CONFIANZA = [
 ] as const;
 
 export const WA_FINAL = pide("Quiero dejar mi negocio en buenas manos. Te cuento: ");
+
+/** El pie: pocas salidas, y todas a páginas que existen. */
+export const PIE = [
+  { titulo: "Contratar", enlaces: [["Apps y webs a medida", "/a-medida"], ["Agente para WhatsApp", "/agente-whatsapp"], ["Precios", "/precio"]] },
+  { titulo: "Mirar", enlaces: [["Todo el trabajo", "/historia"], ["Casos", "/casos"], ["Lab", "/lab"]] },
+  { titulo: "Adrián", enlaces: [["Cuaderno", "/adrian"], ["GitHub", "https://github.com/adriaavila"], ["hi@allok.fun", "mailto:hi@allok.fun"]] },
+] as const;

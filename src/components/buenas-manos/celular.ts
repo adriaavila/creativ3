@@ -22,7 +22,7 @@ void main(){
   float v2=smoothstep(.07,.0,abs(R.y-.45+R.x*.2));
   vec3 c;
   if(vCara>.5){
-    float s=caja(vL,uMedio-vec2(2.6),8.6); float aa=fwidth(s);
+    float s=caja(vL,uMedio-vec2(2.6),8.6); float aa=max(fwidth(s),.02); // en el eje el borde es simétrico y fwidth da 0
     vec2 uv=(vL+uMedio-vec2(2.6))/(2.*(uMedio-vec2(2.6)));
     vec3 p=texture(uTex,uv).rgb*uEnc;
     c=mix(p,vec3(.012,.013,.016),smoothstep(-aa,aa,s));

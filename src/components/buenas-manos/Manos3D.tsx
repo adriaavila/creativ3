@@ -10,7 +10,22 @@ import type { App, Escena } from "./escena";
  * Sin WebGL, con ahorro de datos o con movimiento reducido no se carga nada: la página se queda en
  * su versión quieta, con la foto de cada pantalla en su sección.
  */
-export default function Manos3D({ apps, espalda, pista }: { apps: App[]; espalda: string; pista: string }) {
+type Props = {
+  apps: App[];
+  espalda: string;
+  /** El id del contenedor cuyas secciones `[data-panel]` marcan qué se sostiene. */
+  pista: string;
+  /** Espera a que se vea para cargar y soltar el símbolo (el cierre de la página). */
+  alVer?: boolean;
+};
+
+/** `#1f4bff` a [0..1]: el punto toma el color de acento de la página, que vive en el CSS. */
+function acento(el: HTMLElement): [number, number, number] {
+  const n = parseInt(getComputedStyle(el).getPropertyValue("--acento").trim().slice(1), 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+}
+
+export default function Manos3D({ apps, espalda, pista, alVer = false }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -61,8 +76,7 @@ export default function Manos3D({ apps, espalda, pista }: { apps: App[]; espalda
         }
       });
       secciones.forEach((s, i) => s.toggleAttribute("data-activo", i === mejor));
-      // La portada y la primera app comparten pantalla: el celular ya cae mostrando a Rei.
-      escena?.ir(Math.max(0, mejor - 1));
+      escena?.ir(mejor);
       const caja = raiz.getBoundingClientRect();
       cerca = caja.bottom > 0 && caja.top < alto;
       despierta();
@@ -70,6 +84,13 @@ export default function Manos3D({ apps, espalda, pista }: { apps: App[]; espalda
     const apunta = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       escena?.apuntar((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1);
+      despierta();
+    };
+    const toca = (e: MouseEvent) => {
+      if ((e.target as HTMLElement).closest("a, button")) return;
+      const lejos = Math.abs(e.clientX - window.innerWidth / 2) > Math.min(220, window.innerWidth * 0.3);
+      if (lejos) return;
+      escena?.girar();
       despierta();
     };
     const perdido = (e: Event) => {
@@ -80,30 +101,42 @@ export default function Manos3D({ apps, espalda, pista }: { apps: App[]; espalda
 
     const arrancar = async () => {
       const { crearEscena } = await import("./escena");
-      const bajo = window.scrollY > window.innerHeight * 0.5;
-      const e = await crearEscena(canvas, { base: "/hero/3d", apps, espalda, entrada: !bajo });
+      const bajo = !alVer && window.scrollY > window.innerHeight * 0.5;
+      const e = await crearEscena(canvas, { base: "/hero/3d", apps, espalda, punto: acento(raiz), entrada: !bajo });
       if (!vivo) return e.soltar();
       escena = e;
       raiz.dataset.modo = "vivo";
       window.addEventListener("scroll", mirar, { passive: true });
       window.addEventListener("resize", mirar);
       window.addEventListener("pointermove", apunta, { passive: true });
+      raiz.addEventListener("click", toca);
       document.addEventListener("visibilitychange", despierta);
       canvas.addEventListener("webglcontextlost", perdido);
       mirar();
     };
-    arrancar().catch(parar);
+    let mira: IntersectionObserver | undefined;
+    if (alVer) {
+      mira = new IntersectionObserver(([x]) => {
+        if (!x?.isIntersecting) return;
+        mira?.disconnect();
+        arrancar().catch(parar);
+      }, { rootMargin: "0px 0px -35% 0px" });
+      mira.observe(raiz);
+    } else arrancar().catch(parar);
 
     return () => {
       vivo = false;
+      mira?.disconnect();
+      escena?.soltar();
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", mirar);
       window.removeEventListener("resize", mirar);
       window.removeEventListener("pointermove", apunta);
+      raiz.removeEventListener("click", toca);
       document.removeEventListener("visibilitychange", despierta);
       canvas.removeEventListener("webglcontextlost", perdido);
     };
-  }, [apps, espalda, pista]);
+  }, [apps, espalda, pista, alVer]);
 
   return (
     <div className="bm-riel" aria-hidden="true">

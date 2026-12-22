@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
       // ser páginas de verdad llevan a ellas («Empieza gratis» sigue en prueba).
       { source: "/prototipos/sitio", destination: "/", permanent: false },
       // 2026-12-20: la web de agencia se lanzó; sus prototipos llevan a lo publicado.
+      // 2026-12-22: la variante de las manos pasó a ser la portada.
+      { source: "/prototipos/buenas-manos", destination: "/", permanent: false },
       { source: "/prototipos/agencia", destination: "/", permanent: false },
       { source: "/prototipos/agencia/:opcion(archivo|historia|estudio|lanzar)", destination: "/", permanent: false },
       { source: "/prototipos/agencia/ofertas", destination: "/productos", permanent: false },

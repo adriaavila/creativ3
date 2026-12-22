@@ -29,6 +29,16 @@ const fuera = (href: string) => (href.startsWith("http") ? { target: "_blank", r
 const LUCES = APPS.map((a) => ({ pantalla: a.pantalla, color: a.color }));
 const SIN_APPS: typeof LUCES = [];
 
+/** Las manos con el logo, en foto: lo que se ve sin WebGL, con ahorro de datos o con movimiento reducido. */
+function ManosQuietas() {
+  return (
+    <>
+      <Image className="bm-quieta bm-ancha" src="/hero/3d/logo-ancha.webp" alt="" width={1920} height={1147} sizes="100vw" />
+      <Image className="bm-quieta bm-alta" src="/hero/3d/logo-alta.webp" alt="" width={780} height={1560} sizes="100vw" />
+    </>
+  );
+}
+
 export default function Portada() {
   return (
     <div className={`pen bm ${penFonts}`} lang="es">
@@ -54,8 +64,7 @@ export default function Portada() {
 
           <section className="bm-panel bm-hero" data-panel data-activo aria-labelledby="bm-titulo">
             {/* Solo se descargan cuando no hay 3D: movimiento reducido, ahorro de datos o sin WebGL. */}
-            <Image className="bm-quieta bm-ancha" src="/hero/3d/quieta-ancha.webp" alt="" width={1920} height={1147} sizes="100vw" />
-            <Image className="bm-quieta bm-alta" src="/hero/3d/quieta-alta.webp" alt="" width={780} height={1560} sizes="100vw" />
+            <ManosQuietas />
             <div className="bm-fijo">
               <h1 id="bm-titulo" className="bm-h1">
                 Tu negocio, en buenas manos.
@@ -189,6 +198,7 @@ export default function Portada() {
 
       <footer className="bm-pie" id="bm-pie">
         <Manos3D apps={SIN_APPS} espalda={ESPALDA} pista="bm-pie" alVer />
+        <ManosQuietas />
         <div className="bm-pie-cierre" data-panel data-activo>
           <h2>Déjalo en buenas manos.</h2>
           <a className="bm-btn" href={WA_FINAL} target="_blank" rel="noopener noreferrer">

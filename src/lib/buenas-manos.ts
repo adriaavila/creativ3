@@ -81,7 +81,7 @@ export const APPS: readonly AppEnMano[] = [
   },
 ];
 
-export const ESPALDA = `${V3D}/pantalla-espalda.webp`;
+export const ESPALDA = `${V3D}/espalda-allok.webp`;
 
 export const WEBS = ["kawsay", "vistacampo", "samer", "artistheway", "integra", "viaja-ven", "avepane"].map((id) => {
   const o = obra(id);

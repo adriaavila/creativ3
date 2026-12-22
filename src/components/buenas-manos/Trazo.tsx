@@ -2,11 +2,14 @@
 
 import { useEffect, useRef } from "react";
 
-/** Una sola línea: la frase, la ventana dibujada, los agentes dando vueltas y el visto bueno. */
+/**
+ * Una sola línea: la frase, la ventana dibujada, los agentes dando vueltas y el visto bueno.
+ * Un solo «M»: con más, el guion del trazo empieza de nuevo en cada tramo y la línea se adelanta al lápiz.
+ */
 const LINEA =
   "M8 214 C40 214 44 200 44 176 V104 Q44 78 70 78 H196 Q222 78 222 104 V156 Q222 182 196 182 H112 L78 214 L84 182 " +
-  "C120 236 250 232 306 214 C340 204 344 196 344 170 V92 Q344 70 366 70 H524 Q546 70 546 92 V108 H346 M546 108 V192 Q546 214 524 214 H366 Q344 214 344 194 " +
-  "M524 214 C590 214 616 214 640 190 C690 138 640 74 690 74 C740 74 740 200 690 200 C640 200 676 74 736 74 C796 74 790 200 740 200 C690 200 728 74 788 74 C848 74 842 206 800 206 " +
+  "C120 236 250 232 306 214 C340 204 344 196 344 170 V92 Q344 70 366 70 H524 Q546 70 546 92 V108 H346 H546 V192 Q546 214 524 214 H366 Q344 214 344 194 Q344 214 366 214 H524 " +
+  "C590 214 616 214 640 190 C690 138 640 74 690 74 C740 74 740 200 690 200 C640 200 676 74 736 74 C796 74 790 200 740 200 C690 200 728 74 788 74 C848 74 842 206 800 206 " +
   "C870 232 916 214 944 142 L990 204 L1118 66";
 
 export default function Trazo({ pasos }: { pasos: readonly { titulo: string; cuerpo: string }[] }) {

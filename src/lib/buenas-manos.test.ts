@@ -1,3 +1,5 @@
+import { join } from "node:path";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
@@ -51,4 +53,10 @@ test("el celular cae de arriba y llega derecho a las yemas", () => {
   assert.ok(caida(0, 1, 300).y === -300);
   const fin = caida(1, 1, 300);
   assert.equal(Math.abs(fin.y) + Math.abs(fin.giro) + Math.abs(fin.ladeo), 0);
+});
+
+test("el lápiz no se levanta: la línea es un solo tramo", () => {
+  const fuente = readFileSync(join(process.cwd(), "src/components/buenas-manos/Trazo.tsx"), "utf8");
+  const linea = fuente.split("const LINEA =")[1]!.split(";")[0]!;
+  assert.equal((linea.match(/M\d/g) ?? []).length, 1);
 });

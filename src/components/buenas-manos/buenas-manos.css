@@ -25,7 +25,7 @@
 .bm-riel { position: absolute; inset: 0; }
 .bm-escenario { position: sticky; top: 0; height: 100svh; overflow: clip; }
 .bm-escenario::after { content: ""; position: absolute; inset: auto 0 0; height: 20%; background: linear-gradient(transparent, rgb(11 13 14 / 0.55)); }
-.bm-quieta { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.bm-quieta { display: none; position: absolute; inset: 0 0 auto; width: 100%; height: 100svh; object-fit: cover; z-index: -1; }
 .bm-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .bm-halo { position: absolute; left: 50%; top: 55.5%; width: min(88vw, 1100px); aspect-ratio: 1.5; transform: translate(-50%, -50%); background: radial-gradient(closest-side, var(--luz), transparent); opacity: 0; transition: opacity 1.2s ease 0.7s; }
 [data-modo="vivo"] .bm-halo { opacity: 0.13; }
@@ -116,7 +116,7 @@
 .bm-ias a { display: flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 99px; border: 1.5px solid var(--noche); font-weight: 500; transition: background-color 0.16s ease, color 0.16s ease; }
 .bm-ias a:hover { background: var(--noche); color: var(--hueso); }
 
-.bm-pie { position: relative; background: var(--noche); color: var(--hueso); }
+.bm-pie { isolation: isolate; position: relative; background: var(--noche); color: var(--hueso); }
 .bm-pie .bm-riel { inset: 0 0 auto; height: 100svh; }
 .bm-pie .bm-halo { top: 50%; }
 .bm-pie-cierre { position: relative; z-index: 1; height: 100svh; min-height: 560px; padding: 9svh var(--pen-gutter) 8svh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }

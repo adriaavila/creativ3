@@ -342,14 +342,16 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
                 <strong>{t.hero.subStrong}</strong>
               </p>
               <div className="pd-cta-row">
-                <a className="pd-btn" href="#planes">
-                  {t.hero.primary}
-                </a>
-                <a className="pd-btn is-ghost" href={trial}>
+                <a className="pd-btn" href={trial}>
                   {t.hero.secondary}
                 </a>
+                <a className="pd-btn is-ghost" href="#planes">
+                  {t.hero.primary}
+                </a>
               </div>
-              <p className="pd-fine">{t.hero.note}</p>
+              <p className="pd-fine">
+                <strong>{t.hero.from(money(Math.min(...plans.filter((p) => p.period).map((p) => p.price)), locale))}</strong> {t.hero.note}
+              </p>
             </div>
             <HeroChat t={t} />
           </div>
@@ -399,7 +401,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           </div>
         </section>
 
-        {/* Lo que está pasando */}
+        {/* Lo que está pasando y lo que pasa cuando contestas tú solo */}
         <section className="pd-section is-wash" id="lo-que-pasa" aria-labelledby="pd-now-title">
           <div className="pd-wrap">
             <header className="pd-head">
@@ -423,22 +425,11 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
               </a>
               .
             </p>
-          </div>
-        </section>
-
-        {/* El problema */}
-        <section className="pd-section" aria-labelledby="pd-pain-title">
-          <div className="pd-wrap">
-            <header className="pd-head">
-              <h2 id="pd-pain-title" className="pd-h2">
-                {t.pain.title}
-              </h2>
-              <p className="pd-sub">{t.pain.sub}</p>
-            </header>
+            <h3 className="pd-pains-title">{t.pain.title}</h3>
             <div className="pd-pains">
               {t.pain.cards.map((c) => (
                 <article key={c.title} className="pd-pain">
-                  <h3>{c.title}</h3>
+                  <h4>{c.title}</h4>
                   <p>{c.body}</p>
                 </article>
               ))}
@@ -586,7 +577,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           </div>
         </section>
 
-        {/* 08 Preguntas, y la pregunta a tu IA */}
+        {/* Preguntas */}
         <section className="pd-section" id="preguntas" aria-labelledby="pd-faq-title">
           <div className="pd-wrap pd-faq-grid">
             <header className="pd-head is-left">
@@ -595,8 +586,8 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
               </h2>
             </header>
             <div className="pd-faq">
-              {t.faq.items.map((f) => (
-                <details key={f.q}>
+              {t.faq.items.map((f, i) => (
+                <details key={f.q} open={i === 0}>
                   <summary>
                     {f.q}
                     <span aria-hidden="true" />
@@ -605,24 +596,6 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
                 </details>
               ))}
             </div>
-          </div>
-          <div className="pd-wrap">
-            <aside className="pd-ai" id="tu-ia" aria-labelledby="pd-ai-title">
-              <div>
-                <h2 id="pd-ai-title">{t.ai.title}</h2>
-                <p>{t.ai.body}</p>
-              </div>
-              <ul>
-                {askAiLinks(t.ai.prompt).map((l) => (
-                  <li key={l.name}>
-                    <a href={l.href} target="_blank" rel="noopener noreferrer">
-                      {l.name}
-                      <Icon name="arrow" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </aside>
           </div>
         </section>
 
@@ -634,11 +607,11 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
             </h2>
             <p className="pd-sub">{t.close.sub}</p>
             <div className="pd-cta-row is-center">
-              <a className="pd-btn is-light" href="#planes">
-                {t.close.primary}
-              </a>
-              <a className="pd-btn is-outline-light" href={trial}>
+              <a className="pd-btn is-light" href={trial}>
                 {t.close.secondary}
+              </a>
+              <a className="pd-btn is-outline-light" href="#planes">
+                {t.close.primary}
               </a>
             </div>
             <p className="pd-fine">{t.close.note}</p>
@@ -664,6 +637,17 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
                 </a>
               </div>
               <SocialIcons label={t.social.label} />
+              <p className="pd-foot-ai" id="tu-ia">
+                {t.ai.short}{" "}
+                {askAiLinks(t.ai.prompt).map((l, i) => (
+                  <span key={l.name}>
+                    {i > 0 ? " · " : null}
+                    <a href={l.href} target="_blank" rel="noopener noreferrer">
+                      {l.name}
+                    </a>
+                  </span>
+                ))}
+              </p>
             </div>
             {t.foot.columns.map((col) => (
               <nav key={col.title} className="pd-foot-col" aria-label={col.title}>

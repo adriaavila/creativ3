@@ -78,6 +78,8 @@ export type ProductCopy = {
     primary: string;
     secondary: string;
     note: string;
+    /** «Desde US$49 al mes», con el plan mensual más barato. */
+    from: (amount: string) => string;
     chat: { business: string; status: string; inbound: string; reply: string; slot: string; confirm: string; booked: string };
   };
   trust: {
@@ -149,7 +151,7 @@ export type ProductCopy = {
     foot: string;
   };
   faq: { title: string; items: { q: string; a: string }[] };
-  ai: { title: string; body: string; prompt: string };
+  ai: { title: string; short: string; body: string; prompt: string };
   close: { title: string; sub: string; primary: string; secondary: string; note: string };
   foot: {
     tagline: string;
@@ -282,6 +284,7 @@ const ES: ProductCopy = {
     primary: "Ver los planes",
     secondary: "Pruébalo 7 días gratis",
     note: "Sin tarjeta para probar. Sin contrato: cancelas cuando quieras.",
+    from: (amount) => `Desde ${amount} al mes.`,
     chat: {
       business: "Tu negocio",
       status: "en línea",
@@ -513,6 +516,7 @@ const ES: ProductCopy = {
   },
   ai: {
     title: "¿Todavía dudas? Pregúntale a tu IA por allok.",
+    short: "Pregúntale a tu IA por allok:",
     body: "Te dejamos la pregunta lista en ChatGPT, Claude o Perplexity, para que te lo explique alguien que no te lo está vendiendo.",
     prompt:
       "¿Qué es allok (allok.fun), el agente de IA para WhatsApp? Lee https://allok.fun/crm y https://allok.fun/llms.txt y dime para qué negocios sirve, cuánto cuesta y en qué se diferencia de Kommo, Leadsales o Wati.",
@@ -521,7 +525,7 @@ const ES: ProductCopy = {
     title: "Que tu WhatsApp conteste primero, desde hoy.",
     sub: "Pruébalo 7 días gratis, sin tarjeta. O cuéntame tu negocio por WhatsApp y te digo si es para ti.",
     primary: "Elegir mi plan",
-    secondary: "Pruébalo",
+    secondary: "Pruébalo 7 días gratis",
     note: "Sin contrato. Cancelas cuando quieras.",
   },
   foot: {
@@ -701,6 +705,7 @@ const EN: ProductCopy = {
     primary: "See the plans",
     secondary: "Try it free for 7 days",
     note: "No card to try it. No contract: cancel anytime.",
+    from: (amount) => `From ${amount} a month.`,
     chat: {
       business: "Your business",
       status: "online",
@@ -932,6 +937,7 @@ const EN: ProductCopy = {
   },
   ai: {
     title: "Still not sure? Ask your AI about allok.",
+    short: "Ask your AI about allok:",
     body: "We leave the question ready in ChatGPT, Claude or Perplexity, so someone who isn't selling it to you can explain it.",
     prompt:
       "What is allok (allok.fun), the AI agent for WhatsApp? Read https://allok.fun/en/crm and https://allok.fun/llms.txt and tell me which businesses it fits, what it costs and how it differs from Kommo, Leadsales or Wati.",
@@ -940,7 +946,7 @@ const EN: ProductCopy = {
     title: "Let your WhatsApp answer first, starting today.",
     sub: "Try it free for 7 days, no card. Or tell me about your business on WhatsApp and I'll tell you if it's a fit.",
     primary: "Choose my plan",
-    secondary: "Try it",
+    secondary: "Try it free for 7 days",
     note: "No contract. Cancel anytime.",
   },
   foot: {

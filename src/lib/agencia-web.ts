@@ -20,8 +20,8 @@ export const RUTAS = {
   productos: "/productos",
 } as const;
 
-export const WA_MEDIDA = whatsappUrl("Hola, Adrián. Vengo de allok.fun. Quiero un proyecto a medida. Lo que necesito es: ");
-export const WA_HOLA = whatsappUrl("Hola, Adrián. Vengo de allok.fun. Lo que más tiempo me quita en el negocio es: ");
+export const WA_MEDIDA = whatsappUrl("Hola, vengo de allok.fun. Quiero un proyecto a medida. Lo que necesito es: ");
+export const WA_HOLA = whatsappUrl("Hola, vengo de allok.fun. Lo que más tiempo nos quita en el negocio es: ");
 
 export const DESDE = "US$500";
 
@@ -204,6 +204,10 @@ export const PREGUNTAS = [
     a: "Desde US$500. Antes de empezar te doy un precio cerrado con lo que entrego y cuándo, para que no haya sorpresas.",
   },
   {
+    q: "¿Qué es un forward deployed engineer?",
+    a: "Un ingeniero que trabaja dentro de tu operación en vez de esperar una lista de requisitos. Mira cómo se hace el trabajo, construye ahí mismo y se queda hasta que tu equipo lo usa. Así trabajo en los proyectos a medida.",
+  },
+  {
     q: "¿Qué tipo de proyectos haces?",
     a: "Experiencias web que venden (sitios, tiendas y landings), apps para el día a día del equipo (pagos, inventario, órdenes, asistencia) y agentes de IA que contestan, agendan o leen documentos.",
   },
@@ -213,10 +217,37 @@ export const PREGUNTAS = [
   },
   {
     q: "¿Con quién hablo durante el proyecto?",
-    a: "Conmigo, Adrián, de la primera conversación a la entrega. allok es una empresa de una persona que trabaja con agentes de IA.",
+    a: "Con quien lo diseña y lo construye, de la primera conversación a la entrega. No pasas por un vendedor ni por un jefe de cuentas.",
   },
   {
     q: "¿Y si solo quiero el agente de WhatsApp?",
     a: "Es un producto aparte, listo para usar, desde US$49 al mes. Lo pruebas 7 días gratis, sin tarjeta.",
   },
 ] as const;
+
+/**
+ * «Cómo trabajo» (/a-medida): Adrián se posiciona como forward deployed engineer, para negocios más
+ * grandes. Describe el modo de trabajo, sin clientes ni cifras que no existan.
+ */
+export const FDE = {
+  titulo: "Un ingeniero dentro de tu operación.",
+  bajada: "En inglés se llama forward deployed engineer. No espera una lista de requisitos: va adonde está el problema, mira cómo se hace el trabajo y construye ahí.",
+  antes: [
+    ["Escribes un documento con lo que quieres", "Miro cómo trabaja tu gente y te digo qué falta"],
+    ["Te explican el avance en una reunión", "Ves la pantalla y el precio cerrado antes de que exista el código"],
+    ["Cambias tus sistemas por uno nuevo", "Conecto los que ya usas y construyo solo lo que falta"],
+    ["Termina cuando se entrega", "Termina cuando tu equipo lo usa"],
+  ],
+  pasos: [
+    { titulo: "Entro", cuerpo: "Me siento con quien hace el trabajo. Veo los chats, las planillas y los sistemas como son." },
+    { titulo: "Lo dibujo", cuerpo: "Te muestro la pantalla, el plazo y un precio cerrado. Decides antes de pagar." },
+    { titulo: "Lo construyo", cuerpo: "Mis agentes de IA escriben buena parte del código. Yo reviso todo a mano." },
+    { titulo: "Queda en uso", cuerpo: "Nada llega a tus clientes sin tu ok. Me voy cuando tu equipo ya no me necesita." },
+  ],
+  senales: [
+    "Tres personas cargan el mismo dato en tres lugares.",
+    "Tu sistema llega hasta la mitad y el resto vive en Excel.",
+    "Las decisiones esperan un reporte que alguien arma a mano.",
+    "Quieres usar IA con tus datos y no sabes por dónde empezar.",
+  ],
+} as const;

@@ -40,8 +40,7 @@ export default function Soltar({ pista }: { pista: string }) {
 
   return (
     <div className="bm-soltar" ref={caja}>
-      <p id="bm-soltar-t">¿Qué quieres soltar?</p>
-      <div className="bm-soltar-cosas" role="group" aria-labelledby="bm-soltar-t">
+      <div className="bm-soltar-cosas" role="group" aria-labelledby="bm-pie-t">
         {SOLTAR.map((c) => (
           <button key={c} type="button" aria-pressed={c === cosa} onClick={(e) => soltar(c, e.currentTarget)}>
             {c}
@@ -61,10 +60,10 @@ export default function Soltar({ pista }: { pista: string }) {
         </form>
       </div>
       <a className="bm-btn" href={waSoltar(cosa)} target="_blank" rel="noopener noreferrer">
-        {cosa ? "Contarle a Adrián por WhatsApp" : "Cuéntame tu negocio"}
+        {cosa ? "Contarlo por WhatsApp" : "Cuéntame tu negocio"}
       </a>
       <p className="bm-soltar-nota" aria-live="polite">
-        {cosa ? `«${cosa}» ya está en buenas manos. El mensaje va escrito, solo falta que me cuentes cómo lo haces hoy.` : "Te contesto yo, Adrián."}
+        {cosa ? `«${cosa}» ya está en buenas manos. El mensaje va escrito, solo falta que me cuentes cómo lo haces hoy.` : ""}
       </p>
     </div>
   );

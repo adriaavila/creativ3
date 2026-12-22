@@ -1,81 +1,117 @@
 import type { Metadata } from "next";
-import { Shell, Tarjeta } from "@/components/agencia-web/parts";
-import { COMO, DESDE, PUERTAS, WA_MEDIDA, obra } from "@/lib/agencia-web";
+import Link from "next/link";
+import Cabecera from "@/components/buenas-manos/Cabecera";
+import Pie from "@/components/buenas-manos/Pie";
+import WhatsAppFijo from "@/components/buenas-manos/WhatsAppFijo";
+import { penFonts } from "@/components/pen/fonts";
+import { DESDE, FDE, PREGUNTAS, WA_MEDIDA } from "@/lib/agencia-web";
+import { casoBySlug } from "@/lib/casos";
+import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
+import "@/components/pen/pen.css";
+import "@/components/buenas-manos/buenas-manos.css";
+import "@/components/buenas-manos/historias.css";
 
-// La oferta de proyectos de allok (20 de diciembre de 2026).
+// «Cómo trabajo»: la página que posiciona a allok como forward deployed engineer (22 de diciembre de 2026).
+const TITULO = "Forward deployed engineer: un ingeniero dentro de tu operación · allok";
+const DESCRIPCION = `Entro en tu operación, conecto los sistemas que ya usas y construyo el que falta: apps, experiencias y agentes de IA a medida, desde ${DESDE} con precio cerrado.`;
 
 export const metadata: Metadata = {
-  title: { absolute: "Proyectos a medida desde US$500 · allok" },
-  description: "Webs, sistemas y agentes de IA hechos para tu negocio, con precio cerrado antes de empezar. Hablas con Adrián de principio a fin.",
+  title: { absolute: TITULO },
+  description: DESCRIPCION,
   alternates: { canonical: "/a-medida" },
+  openGraph: { title: TITULO, description: DESCRIPCION, url: "/a-medida", siteName: "allok", type: "website", locale: "es" },
 };
 
-export default function AMedida() {
+const PRIMERAS = PREGUNTAS.slice(0, 4);
+const SAMER = casoBySlug("samer")!;
+
+export default function ComoTrabajo() {
   return (
-    <Shell>
-      <section className="ag-hero" aria-labelledby="ag-title">
-        <p className="pen-label">Servicio · Proyectos a medida</p>
-        <h1 id="ag-title" className="ag-display" data-pen="start">
-          Lo que tu negocio necesita, hecho a medida. <em data-pen="underline">Desde {DESDE}.</em>
-        </h1>
-        <p className="ag-lead">Una web, un sistema o un agente de IA. Precio cerrado antes de empezar, y hablas conmigo de principio a fin.</p>
-        <div className="ag-ctas">
-          <a className="pen-btn is-big" href={WA_MEDIDA} target="_blank" rel="noopener noreferrer">
-            Cuéntame qué necesitas
-          </a>
-        </div>
-      </section>
-
-      <section className="ag-section" id="trabajo" aria-labelledby="que-title">
-        <header className="ag-head">
-          <h2 id="que-title" className="ag-h2">
-            Qué <em>construyo.</em>
-          </h2>
-        </header>
-        {PUERTAS.map((p) => (
-          <div key={p.id} className="ag-door is-flat">
-            <header className="ag-door-head">
-              <span className="ag-chapter-n">{p.n}</span>
-              <h3 className="ag-h3">{p.nombre}</h3>
-              <p className="ag-chapter-body">{p.cuerpo}</p>
-            </header>
-            <div className="ag-grid">
-              {p.obras.slice(0, 3).map((id) => (
-                <Tarjeta key={id} o={obra(id)} />
-              ))}
-            </div>
+    <div className={`pen bm ${penFonts}`} lang="es">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(PRIMERAS.map((p) => ({ q: p.q, a: p.a })))) }} />
+      <Cabecera activa="/a-medida" />
+      <main>
+        <section className="bm-abre" aria-labelledby="bm-fde-t">
+          <h1 id="bm-fde-t" className="bm-h1">
+            {FDE.titulo}
+          </h1>
+          <div className="bm-abre-dos">
+            <p>{FDE.bajada}</p>
+            <a className="bm-btn" href={WA_MEDIDA} target="_blank" rel="noopener noreferrer">
+              Cuéntame tu operación
+            </a>
           </div>
-        ))}
-      </section>
+        </section>
 
-      <section className="ag-section" id="historia" aria-labelledby="como-title">
-        <header className="ag-head">
-          <h2 id="como-title" className="ag-h2">
-            Cómo <em>trabajo.</em>
+        <section className="bm-antes" data-claro aria-labelledby="bm-antes-t">
+          <h2 id="bm-antes-t" className="bm-h2">
+            Qué cambia cuando se construye adentro.
           </h2>
-        </header>
-        <ol className="ag-steps">
-          {COMO.map((s) => (
-            <li key={s.n}>
-              <span className="ag-step-n">{s.n}</span>
-              <h3>{s.titulo}</h3>
-              <p>{s.cuerpo}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Un proveedor de siempre</th>
+                <th scope="col">Un ingeniero adentro</th>
+              </tr>
+            </thead>
+            <tbody>
+              {FDE.antes.map(([a, b]) => (
+                <tr key={b}>
+                  <td>{a}</td>
+                  <td>{b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
 
-      <section className="ag-section ag-desde" aria-labelledby="desde-title">
-        <h2 id="desde-title" className="ag-display is-mid" data-pen="loop">
-          ¿Lo <em>hablamos?</em>
-        </h2>
-        <p className="ag-lead">Me escribes por WhatsApp, me cuentas qué te quita tiempo y te digo si es para software y cuánto costaría.</p>
-        <div className="ag-ctas">
-          <a className="pen-btn is-big" href={WA_MEDIDA} target="_blank" rel="noopener noreferrer">
-            Escríbeme
-          </a>
-        </div>
-      </section>
-    </Shell>
+        <section className="bm-pasos" aria-labelledby="bm-pasos-t">
+          <h2 id="bm-pasos-t" className="bm-h2">
+            De tu problema a tu equipo, sin levantar el lápiz.
+          </h2>
+          {/* eslint-disable-next-line @next/next/no-img-element -- es un SVG propio: no hay nada que optimizar */}
+          <img src="/hero/manos/lapiz.svg" alt="" width={2765} height={410} loading="lazy" />
+          <ol>
+            {FDE.pasos.map((p) => (
+              <li key={p.titulo}>
+                <h3>{p.titulo}</h3>
+                <p>{p.cuerpo}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="bm-quedo" data-azul aria-labelledby="bm-origen-t">
+          <h2 id="bm-origen-t">Así empezó</h2>
+          <p>Trabajé tres años dentro de una constructora midiendo compras, costos y obras. El software vino después.</p>
+          <div>
+            <Link className="bm-enlace" href="/casos/samer">
+              Leer la historia de {SAMER.client}
+            </Link>
+          </div>
+        </section>
+
+        <section className="bm-senales" data-claro aria-labelledby="bm-sen-t">
+          <h2 id="bm-sen-t" className="bm-h2">
+            Cuándo tiene sentido.
+          </h2>
+          <ul>
+            {FDE.senales.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+          <div className="bm-preguntas">
+            {PRIMERAS.map((p) => (
+              <details key={p.q}>
+                <summary>{p.q}</summary>
+                <p>{p.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      </main>
+      <Pie />
+      <WhatsAppFijo />
+    </div>
   );
 }

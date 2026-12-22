@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { ManoViva, REPOSO, SOSTIENE, caida } from "../components/buenas-manos/movimiento";
 import { TRAMOS, marco, punta, trazar } from "../components/buenas-manos/trazo";
-import { APPS, CONFIANZA, ESPALDA, EXPERIENCIAS, META, PIE, PREGUNTA_POR_MI, RECONOCER, RESPUESTAS_CRM, SERVICIOS, TRAZO } from "./buenas-manos";
+import { APPS, CONFIANZA, ESPALDA, EXPERIENCIAS, MENU, META, PIE, PREGUNTA_POR_MI, RECONOCER, RESPUESTAS_CRM, SERVICIOS, TRAZO } from "./buenas-manos";
 import { preguntaNegocio, waSoltar } from "./buenas-manos-cliente";
+import { CASOS, HISTORIAS_EN_ORDEN } from "./casos";
 import { PREGUNTA_CRM } from "./pregunta-crm";
 import { SEO_PAGES, seoPath } from "./seo-pages";
 
@@ -93,4 +94,23 @@ test("cada pregunta sugerida del CRM tiene su respuesta de ejemplo", () => {
 
 test("lo que se suelta llega escrito al WhatsApp", () => {
   assert.match(decodeURIComponent(waSoltar("Los cobros")), /Quiero soltar esto: Los cobros\./);
+});
+
+test("el menú lleva a páginas que existen", () => {
+  for (const { href } of MENU) assert.ok(existsSync(`src/app${href}/page.tsx`), href);
+});
+
+test("la portada no nombra a la persona", () => {
+  assert.doesNotMatch(JSON.stringify([APPS, CONFIANZA, EXPERIENCIAS, MENU, META, PIE, SERVICIOS, TRAZO]), /Adri[aá]n/);
+  for (const f of ["src/app/page.tsx", "src/components/buenas-manos/Pie.tsx", "src/components/buenas-manos/Soltar.tsx"]) {
+    assert.doesNotMatch(readFileSync(f, "utf8"), /Adri[aá]n Ávila|Te contesto yo/, f);
+  }
+});
+
+test("cada historia abre con su frase y ninguna queda fuera del índice", () => {
+  assert.equal(HISTORIAS_EN_ORDEN.length, CASOS.length);
+  for (const c of HISTORIAS_EN_ORDEN) {
+    assert.ok(c.voz.length > 12 && c.voz.length < 60, c.slug);
+    for (const i of [c.cover, ...c.gallery]) assert.ok(existsSync(`public${i.src}`), i.src);
+  }
 });

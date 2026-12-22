@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { WordmarkSvg } from "@/components/ak/Brand";
 import Abanico from "@/components/buenas-manos/Abanico";
+import Cabecera from "@/components/buenas-manos/Cabecera";
 import DosLectores from "@/components/buenas-manos/DosLectores";
 import Lapiz from "@/components/buenas-manos/Lapiz";
 import Manos3D from "@/components/buenas-manos/Manos3D";
@@ -10,6 +10,7 @@ import ManosQuietas from "@/components/buenas-manos/ManosQuietas";
 import Pie from "@/components/buenas-manos/Pie";
 import Pregunta from "@/components/buenas-manos/Pregunta";
 import TeConocen from "@/components/buenas-manos/TeConocen";
+import WhatsAppFijo from "@/components/buenas-manos/WhatsAppFijo";
 import { penFonts } from "@/components/pen/fonts";
 import { PREGUNTAS, WA_HOLA } from "@/lib/agencia-web";
 import { APPS, CONFIANZA, ESPALDA, EXPERIENCIAS, HECHO_ASI, META, PREGUNTA_POR_MI, RECONOCER, RESPUESTAS_CRM, SERVICIOS, TRAZO } from "@/lib/buenas-manos";
@@ -21,15 +22,15 @@ import "@/components/pen/pen.css";
 import "@/components/buenas-manos/escenario.css";
 import "@/components/buenas-manos/buenas-manos.css";
 
-// La portada de allok.fun: «Tu negocio, en buenas manos» (Adrián, 22 de diciembre de 2026).
-const TITULO = "allok · Tu negocio, en buenas manos";
-const DESCRIPCION = "Adrián Ávila diseña experiencias, apps y agentes de IA que le dan resultados a tu negocio, desde US$500 con precio cerrado. Mira Rei, Nodria, allok CRM y AI Networking.";
+// La portada de allok.fun: «Suéltalo. Está en buenas manos.» (Adrián, 22 de diciembre de 2026).
+const TITULO = "allok · Apps, experiencias y agentes de IA para tu negocio";
+const DESCRIPCION = "Un ingeniero que entra en tu operación y construye las apps, experiencias y agentes de IA que te dan resultados. Desde US$500, con precio cerrado.";
 
 export const metadata: Metadata = {
   title: { absolute: TITULO },
   description: DESCRIPCION,
   alternates: { canonical: "/" },
-  openGraph: { title: TITULO, description: DESCRIPCION, url: "/", siteName: "allok", type: "website", locale: "es", images: [{ url: "/hero/manos/compartir.jpg", width: 1200, height: 630, alt: "Dos manos, una humana y una de robot, sostienen el logo de allok" }] },
+  openGraph: { title: TITULO, description: DESCRIPCION, url: "/", siteName: "allok", type: "website", locale: "es", images: [{ url: "/hero/manos/compartir-sueltalo.jpg", width: 1200, height: 630, alt: "Dos manos, una humana y una de robot, sostienen el logo de allok" }] },
   twitter: { card: "summary_large_image" },
 };
 
@@ -46,21 +47,7 @@ export default function Portada() {
   return (
     <div className={`pen bm ${penFonts}`} lang="es">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(faqJsonLd(PREGUNTAS.map((p) => ({ q: p.q, a: p.a })))) }} />
-      <header className="bm-top">
-        <Link className="bm-marca" href="/" aria-label="allok, inicio">
-          <WordmarkSvg />
-        </Link>
-        <nav aria-label="Principal">
-          <a href="#como">Cómo lo hago</a>
-          <a href="#apps">Apps</a>
-          <a href="#experiencias">Experiencias</a>
-          <a href="#ia">Que te encuentren</a>
-          <a href="#servicios">Servicios</a>
-          <a className="bm-top-cta" href={WA_HOLA} target="_blank" rel="noopener noreferrer">
-            Hablemos
-          </a>
-        </nav>
-      </header>
+      <Cabecera />
 
       <main>
         <div className="bm-pista" id="bm-pista">
@@ -71,10 +58,11 @@ export default function Portada() {
             <ManosQuietas />
             <div className="bm-fijo">
               <h1 id="bm-titulo" className="bm-h1">
-                Tu negocio, en buenas manos.
+                <span>Suéltalo. </span>
+                <span>Está en buenas manos.</span>
               </h1>
               <div className="bm-hero-pie">
-                <p>Diseño experiencias, apps y agentes de IA que le dan resultados a tu negocio.</p>
+                <p>Entro en tu operación y construyo las apps, experiencias y agentes de IA que te dan resultados.</p>
                 <a className="bm-btn" href={WA_HOLA} target="_blank" rel="noopener noreferrer">
                   Cuéntame tu negocio
                 </a>
@@ -134,7 +122,7 @@ export default function Portada() {
           </div>
         </section>
 
-        <section id="experiencias" className="bm-webs" aria-labelledby="bm-webs-t">
+        <section id="experiencias" className="bm-webs" data-claro aria-labelledby="bm-webs-t">
           <div className="bm-ancho bm-cabeza">
             <h2 id="bm-webs-t" className="bm-h2">
               Una buena mano de experiencias.
@@ -142,9 +130,14 @@ export default function Portada() {
             <p>Diseño lo que siente quien llega y lo que tu negocio se lleva. Toca una carta y se abre.</p>
           </div>
           <Abanico cartas={EXPERIENCIAS} />
+          <p className="bm-webs-mas">
+            <Link className="bm-enlace" href="/casos">
+              Leer las historias completas
+            </Link>
+          </p>
         </section>
 
-        <section id="ia" className="bm-ia" aria-labelledby="bm-ia-t">
+        <section id="ia" className="bm-ia" data-claro aria-labelledby="bm-ia-t">
           <div className="bm-ancho">
             <div className="bm-cabeza">
               <h2 id="bm-ia-t" className="bm-h2">
@@ -167,11 +160,17 @@ export default function Portada() {
           </div>
         </section>
 
-        <section id="servicios" className="bm-servicios" aria-labelledby="bm-serv-t">
+        <section id="servicios" className="bm-servicios" data-azul aria-labelledby="bm-serv-t">
           <div className="bm-ancho">
             <h2 id="bm-serv-t" className="bm-h2">
               ¿En qué te doy una mano?
             </h2>
+            <p className="bm-serv-fde">
+              Trabajo como forward deployed engineer: entro en tu operación, construyo ahí mismo y termino cuando tu equipo lo usa.{" "}
+              <Link className="bm-enlace" href="/a-medida">
+                Cómo trabajo
+              </Link>
+            </p>
             <ul>
               {SERVICIOS.map((s) => (
                 <li key={s.id}>
@@ -187,7 +186,7 @@ export default function Portada() {
           </div>
         </section>
 
-        <section id="confianza" className="bm-confianza" aria-labelledby="bm-conf-t">
+        <section id="confianza" className="bm-confianza" data-claro aria-labelledby="bm-conf-t">
           <div className="bm-ancho bm-conf">
             <div>
               <h2 id="bm-conf-t" className="bm-h2">
@@ -237,6 +236,7 @@ export default function Portada() {
       </main>
 
       <Pie />
+      <WhatsAppFijo />
     </div>
   );
 }

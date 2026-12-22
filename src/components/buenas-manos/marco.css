@@ -1,0 +1,60 @@
+/* Lo que acompaña a todas las páginas: la cabecera, el menú del celular, las redes y el WhatsApp de la esquina.
+   Trae sus colores, así también viste a las páginas que todavía no usan `.bm`. */
+.bm-top, .bm-wa { --noche: #0b0d0e; --hueso: #f1f2ee; --acento: #1f4bff; }
+.bm-top { position: fixed; inset: 0 0 auto; z-index: 20; height: var(--arriba, 72px); padding-inline: var(--pen-gutter); display: flex; align-items: center; gap: 28px; color: var(--hueso); font-size: 16px; }
+.bm-top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(11 13 14 / 0.95); backdrop-filter: blur(14px); }
+.bm-top a { color: inherit; text-decoration: none; }
+/* Arriba del todo la barra no se nota: aparece con los primeros píxeles de scroll. */
+@supports (animation-timeline: scroll()) {
+  .bm-top:not([data-fondo])::before { animation: bm-aparece linear both; animation-timeline: scroll(root); animation-range: 0 140px; }
+}
+@keyframes bm-aparece { from { opacity: 0; } }
+.bm-marca { margin-right: auto; padding-block: 12px; }
+.bm-marca svg { width: 76px; height: auto; display: block; }
+.bm-top-nav { display: flex; gap: 28px; }
+.bm-top-nav a { padding-block: 10px; white-space: nowrap; }
+.bm-top-nav a:is(:hover, [aria-current]) { text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.bm-top .bm-top-cta { background: var(--hueso); color: var(--noche); border-radius: 99px; padding: 9px 18px; font-weight: 500; white-space: nowrap; }
+.bm-top :focus-visible, .bm-wa:focus-visible { outline: 3px solid #6f8bff; outline-offset: 3px; }
+
+.bm-menu-boton, .bm-menu-cerrar { display: none; position: relative; width: 48px; height: 48px; margin-right: -12px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.bm-menu-boton i, .bm-menu-cerrar i { position: absolute; left: 11px; right: 11px; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: currentColor; }
+.bm-menu-boton i:first-child { transform: translateY(-4.5px); }
+.bm-menu-boton i:last-child { transform: translateY(4.5px); }
+.bm-menu-cerrar i:first-child { transform: rotate(45deg); }
+.bm-menu-cerrar i:last-child { transform: rotate(-45deg); }
+.bm-menu { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 88px 20px 28px; border: 0; background: var(--noche); color: var(--hueso); opacity: 0; transition: opacity 0.22s ease, display 0.22s allow-discrete, overlay 0.22s allow-discrete; }
+.bm-menu:popover-open { display: flex; flex-direction: column; justify-content: space-between; opacity: 1; }
+@starting-style { .bm-menu:popover-open { opacity: 0; } }
+.bm-menu-cerrar { display: block; position: absolute; right: 20px; top: 6px; }
+.bm-menu nav { display: grid; }
+.bm-menu nav a { padding-block: 9px; font-size: clamp(38px, 11.4vw, 56px); line-height: 1.05; letter-spacing: -0.05em; font-weight: 500; }
+.bm-menu nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 4px; text-underline-offset: 9px; }
+
+.bm-icono { display: block; width: 100%; height: 100%; overflow: visible; }
+.bm-icono path { stroke-dasharray: 1; }
+@keyframes bm-dibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.bm-redes { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; margin-left: -10px; }
+.bm-redes a { display: block; width: 50px; height: 50px; padding: 10px; transition: color 0.16s ease; }
+.bm-redes a:hover { color: #8ea4ff; }
+
+.bm-wa.bm-wa { position: fixed; right: max(14px, calc(var(--pen-gutter) - 40px)); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 15; width: 60px; height: 60px; padding: 10px; --papel: var(--noche); color: var(--hueso); transition: color 0.25s ease, transform 0.18s ease; }
+.bm-wa.bm-wa[data-sobre="claro"] { --papel: #fff; color: var(--noche); }
+.bm-wa.bm-wa[data-sobre="azul"] { --papel: var(--acento); }
+/* Por dentro lleva el color de su sección: solo se ven las líneas, y encima de una foto o un texto se sigue leyendo. */
+.bm-wa path:first-child { fill: var(--papel); transition: fill 0.25s ease; }
+.bm-wa:hover { transform: scale(1.08); }
+.bm-wa path { stroke-width: 1.25; animation: bm-dibuja 1.1s ease-out 0.5s backwards; }
+.bm-wa path + path { animation-delay: 1.3s; }
+@media (hover: hover) {
+  .bm-redes a:hover path, .bm-wa:hover path { animation: bm-dibuja 0.6s ease-out; }
+}
+@media (max-width: 760px) {
+  .bm-top { --pen-gutter: 20px; gap: 10px; height: 60px; }
+  .bm-top-nav { display: none; }
+  .bm-menu-boton { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bm-wa, .bm-wa path:first-child, .bm-menu, .bm-redes a { transition: none; }
+  .bm-wa path, .bm-redes a:hover path, .bm-wa:hover path { animation: none; }
+}

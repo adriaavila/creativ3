@@ -22,7 +22,7 @@ export function siteJsonLd() {
       url: SITE_URL,
       email: CONTACT_EMAIL,
       description:
-        "allok es la empresa de una persona, Adrián Ávila, que trabaja con agentes de IA: diseña experiencias web, apps y agentes de WhatsApp a medida para negocios, desde US$500.",
+        "allok hace software con IA dentro de cada negocio: entra en la operación, conecta los sistemas que ya se usan y construye apps, experiencias web y agentes de IA a medida, desde US$500.",
       logo: `${SITE_URL}/icon.svg`,
       sameAs: [INSTAGRAM, "https://www.linkedin.com/company/81666869"],
       brand: { "@type": "Brand", name: "allok" },
@@ -42,11 +42,12 @@ export function siteJsonLd() {
       alternateName: ["Adrian Avila", "Adrian Avila Molina"],
       url: SITE_URL,
       email: CONTACT_EMAIL,
-      jobTitle: "Ingeniero industrial, diseña y programa software con IA",
+      jobTitle: "Forward deployed engineer, ingeniero industrial",
       description:
-        "Ingeniero industrial que diseña y construye software para negocios: experiencias web, tiendas, CRM, administración de edificios, reservas y agentes de IA.",
+        "Ingeniero industrial que trabaja como forward deployed engineer: entra en la operación de un negocio y construye ahí su software: experiencias web, tiendas, CRM, administración de edificios, reservas y agentes de IA.",
       worksFor: { "@id": `${SITE_URL}/#allok` },
       knowsAbout: [
+        "Forward deployed engineering",
         "Diseño de experiencias web",
         "Agentes de IA",
         "WhatsApp Business API",

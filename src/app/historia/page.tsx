@@ -36,7 +36,7 @@ const LIENZO =
 
 export default function Historia() {
   return (
-    <Shell home dark>
+    <Shell dark>
       <section id="inicio" className="site-hero ag-ink-hero" aria-labelledby="ag-title">
         <script dangerouslySetInnerHTML={{ __html: LIENZO }} />
         <div className="site-hero-in">

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { WordmarkSvg } from "@/components/ak/Brand";
+import Cabecera from "@/components/buenas-manos/Cabecera";
 import PenLine from "@/components/pen/PenLine";
 import { penFonts } from "@/components/pen/fonts";
 import { DESDE, RUTAS, ESTADO_ES, OFERTAS, WA_HOLA, WA_MEDIDA, type Obra } from "@/lib/agencia-web";
@@ -11,26 +11,13 @@ import "./agencia.css";
 /* Piezas compartidas por los prototipos de la web de agencia. Todo vive bajo
    `.pen.is-agencia`: el papel, la tinta y la línea de siempre. */
 
-/** `home`: la portada, donde Trabajo e Historia son anclas. `opcion`: la etiqueta de un prototipo. */
-export function Shell({ opcion, home = false, children, dark = false }: { opcion?: string; home?: boolean; children: ReactNode; dark?: boolean }) {
-  const local = home || !!opcion;
+/** `activa`: la página del menú en la que se está. `opcion`: la etiqueta de un prototipo. */
+export function Shell({ opcion, activa, children, dark = false }: { opcion?: string; activa?: string; children: ReactNode; dark?: boolean }) {
   return (
     <div className={`pen is-agencia ${dark ? "has-ink-hero" : ""} ${penFonts}`} lang="es">
       <PenLine />
       {opcion ? <p className="ag-flag">Prototipo {opcion} · no publicado</p> : null}
-      <header className="ag-top" data-on={dark ? "ink" : "paper"}>
-        <Link className="ag-mark" href={RUTAS.inicio} aria-label="allok, inicio">
-          <WordmarkSvg />
-        </Link>
-        <nav className="ag-nav" aria-label="Principal">
-          <a href={local ? "#trabajo" : "/historia#trabajo"}>Trabajo</a>
-          <a href={local ? "#historia" : "/historia#historia"}>Historia</a>
-          <Link href={RUTAS.productos}>Productos</Link>
-          <a className="ag-nav-cta" href={WA_HOLA} target="_blank" rel="noopener noreferrer">
-            Hablemos
-          </a>
-        </nav>
-      </header>
+      <Cabecera activa={activa} fondo={!dark} />
       <main>{children}</main>
       <Foot />
     </div>
@@ -43,9 +30,9 @@ export function Foot() {
       <div className="ag-foot-cols">
         <div>
           <p className="ag-foot-title">Agencia</p>
-          <Link href={RUTAS.aMedida}>Proyectos a medida</Link>
+          <Link href={RUTAS.aMedida}>Cómo trabajo</Link>
           <Link href="/historia#trabajo">Todo el trabajo</Link>
-          <Link href="/casos">Casos</Link>
+          <Link href="/casos">Historias</Link>
         </div>
         <div>
           <p className="ag-foot-title">Productos</p>
@@ -56,7 +43,7 @@ export function Foot() {
           </a>
         </div>
         <div>
-          <p className="ag-foot-title">Adrián</p>
+          <p className="ag-foot-title">Conocer</p>
           <Link href="/adrian">Cuaderno</Link>
           <Link href="/lab">Lab</Link>
           <a href={WA_HOLA} target="_blank" rel="noopener noreferrer">
@@ -64,7 +51,7 @@ export function Foot() {
           </a>
         </div>
       </div>
-      <p className="ag-foot-by">allok · Adrián Avila, ingeniero. Hecho con agentes de IA y revisado a mano.</p>
+      <p className="ag-foot-by">allok. Hecho con agentes de IA y revisado a mano.</p>
     </footer>
   );
 }

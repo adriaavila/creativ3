@@ -1,10 +1,20 @@
-import { whatsappUrl } from "./contact";
+import { CONTACT_EMAIL, whatsappUrl } from "./contact";
+import { GITHUB, INSTAGRAM, LINKEDIN } from "./seo";
 
 /**
  * Lo que la portada usa en el navegador: las IA, lo que se suelta en el pie y el mensaje de WhatsApp.
  * Vive aparte de `buenas-manos.ts` para que los componentes de cliente no se lleven todos los textos.
  */
-export const pide = (que: string) => whatsappUrl(`Hola, Adrián. Vengo de allok.fun. ${que}`);
+export const pide = (que: string) => whatsappUrl(`Hola, vengo de allok.fun. ${que}`);
+export const WA_HOLA = pide("Lo que más tiempo nos quita en el negocio es: ");
+
+/** Las redes que existen, cada una con su icono de línea. */
+export const REDES = [
+  { nombre: "LinkedIn", icono: "linkedin", href: LINKEDIN },
+  { nombre: "Instagram", icono: "instagram", href: INSTAGRAM },
+  { nombre: "GitHub", icono: "github", href: GITHUB },
+  { nombre: "Correo", icono: "correo", href: `mailto:${CONTACT_EMAIL}` },
+] as const;
 
 /** Un enlace que abre cada IA con la pregunta escrita. */
 export const IAS = [

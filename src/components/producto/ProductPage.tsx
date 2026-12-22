@@ -4,6 +4,8 @@ import { penFonts } from "@/components/pen/fonts";
 import HeroManos from "@/components/producto/HeroManos";
 import ProductNav from "@/components/producto/ProductNav";
 import ProductTabs from "@/components/producto/ProductTabs";
+import SocialIcons from "@/components/producto/SocialIcons";
+import WhatsAppCorner from "@/components/producto/WhatsAppCorner";
 import PreguntaCrm from "@/components/pregunta-crm/PreguntaCrm";
 import { whatsappUrl } from "@/lib/contact";
 import { CRM_APP_URL } from "@/lib/crm-app";
@@ -369,6 +371,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
         start={trial}
         locale={locale}
         lang={<LangSwitch locale={locale} label={t.nav.language} />}
+        social={<SocialIcons label={t.social.label} />}
       />
 
       <main id="pd-main">
@@ -706,7 +709,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
         </section>
 
         {/* Cierre */}
-        <section className="pd-close" aria-labelledby="pd-close-title">
+        <section className="pd-close" aria-labelledby="pd-close-title" data-oscuro>
           <div className="pd-wrap">
             <h2 id="pd-close-title" className="pd-h2">
               <Lead parts={t.close.title} />
@@ -725,7 +728,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
         </section>
       </main>
 
-      <footer className="pd-foot">
+      <footer className="pd-foot" data-oscuro>
         <div className="pd-wrap">
           <div className="pd-foot-grid">
             <div className="pd-foot-brand">
@@ -742,6 +745,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
                   {t.nav.human}
                 </a>
               </div>
+              <SocialIcons label={t.social.label} />
             </div>
             {t.foot.columns.map((col) => (
               <nav key={col.title} className="pd-foot-col" aria-label={col.title}>
@@ -782,6 +786,8 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           </div>
         </div>
       </footer>
+
+      <WhatsAppCorner href={agent} label={t.social.corner} />
     </div>
   );
 }

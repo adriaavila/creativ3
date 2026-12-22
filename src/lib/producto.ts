@@ -163,6 +163,8 @@ export type ProductCopy = {
     rights: string;
   };
   whatsapp: { plan: (name: string) => string; custom: string; agent: string };
+  /** El WhatsApp de la esquina y las redes: solo iconos, el nombre queda para quien navega sin ver. */
+  social: { label: string; corner: string };
 };
 
 const ES: ProductCopy = {
@@ -598,7 +600,7 @@ const ES: ProductCopy = {
     plan: (name) => `Hola, vengo de allok.fun. Quiero el plan ${name}.`,
     custom: "Hola, vengo de allok.fun. Quiero un proyecto a medida.",
     agent: "Hola, vengo de allok.fun. Quiero probar el agente de WhatsApp para mi negocio.",
-  },
+  },  social: { label: "allok en redes", corner: "Escribir por WhatsApp" },
 };
 
 const EN: ProductCopy = {
@@ -1034,7 +1036,7 @@ const EN: ProductCopy = {
     plan: (name) => `Hi, I found allok.fun. I'd like the ${name} plan.`,
     custom: "Hi, I found allok.fun. I'd like a custom project.",
     agent: "Hi, I found allok.fun. I'd like to try the WhatsApp agent for my business.",
-  },
+  },  social: { label: "allok on social media", corner: "Message us on WhatsApp" },
 };
 
 export const PRODUCT_COPY: Record<ProductLocale, ProductCopy> = { es: ES, en: EN };
@@ -1057,6 +1059,23 @@ export function productPlans(): Plan[] {
 /** «US$1,990» en inglés, «US$1.990» en español. */
 export function money(amount: number, locale: ProductLocale): string {
   return `US$${amount.toLocaleString(locale === "es" ? "es-ES" : "en-US", { useGrouping: "always" } as Intl.NumberFormatOptions)}`;
+}
+
+export type SocialNet = "instagram" | "tiktok" | "x";
+
+/**
+ * Las redes de allok, por ahora solo Instagram, TikTok y X (Adrián, 22 de
+ * diciembre). Una red sin enlace no se muestra: nunca se inventa una cuenta.
+ */
+export const SOCIAL: readonly { net: SocialNet; name: string; href: string | null }[] = [
+  { net: "instagram", name: "Instagram", href: "https://www.instagram.com/allok.growth" },
+  { net: "tiktok", name: "TikTok", href: null },
+  { net: "x", name: "X", href: null },
+];
+
+/** Las redes que ya tienen enlace, en orden. */
+export function socialLinks(): { net: SocialNet; name: string; href: string }[] {
+  return SOCIAL.flatMap((s) => (s.href ? [{ net: s.net, name: s.name, href: s.href }] : []));
 }
 
 /**

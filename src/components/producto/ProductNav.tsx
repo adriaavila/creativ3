@@ -24,9 +24,11 @@ type Props = {
   /** Las páginas internas que no existen en este idioma llevan `hrefLang`. */
   locale: "es" | "en";
   lang: ReactNode;
+  /** Las redes, al final de la hoja del celular (como el menú de la portada). */
+  social?: ReactNode;
 };
 
-export default function ProductNav({ menus, labels, home, login, agent, start, locale, lang }: Props) {
+export default function ProductNav({ menus, labels, home, login, agent, start, locale, lang, social }: Props) {
   const [open, setOpen] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
   const bar = useRef<HTMLElement>(null);
@@ -199,6 +201,7 @@ export default function ProductNav({ menus, labels, home, login, agent, start, l
               {labels.human}
             </a>
           </div>
+          {social}
         </div>
       </div>
     </header>

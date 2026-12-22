@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PLANS } from "./plans";
-import { PRODUCT_COPY, PRODUCT_LOCALES, askAiLinks, money, productJsonLd, productPlans, type ProductCopy } from "./producto";
+import { PRODUCT_COPY, PRODUCT_LOCALES, SOCIAL, askAiLinks, money, productJsonLd, productPlans, socialLinks, type ProductCopy } from "./producto";
 import { SEO_PAGES, seoPath } from "./seo-pages";
 
 /** Todo el texto visible de un idioma, en una sola cadena. */
@@ -133,4 +133,12 @@ test("ronda 2: «Pregúntale a tu IA» abre la misma pregunta en las tres", () =
   const links = askAiLinks(PRODUCT_COPY.es.ai.prompt);
   assert.deepEqual(links.map((x) => x.name), ["ChatGPT", "Claude", "Perplexity"]);
   for (const x of links) assert.ok(x.href.startsWith("https://") && x.href.includes(encodeURIComponent("allok.fun/llms.txt")));
+});
+
+test("redes: solo Instagram, TikTok y X, cada una en su dominio, y sin enlace no se muestra", () => {
+  assert.deepEqual(SOCIAL.map((s) => s.net), ["instagram", "tiktok", "x"]);
+  const host = { instagram: "www.instagram.com", tiktok: "www.tiktok.com", x: "x.com" } as const;
+  for (const s of SOCIAL) if (s.href) assert.equal(new URL(s.href).host, host[s.net], s.name);
+  assert.deepEqual(socialLinks().map((s) => s.net), SOCIAL.filter((s) => s.href).map((s) => s.net));
+  for (const l of PRODUCT_LOCALES) assert.ok(PRODUCT_COPY[l].social.corner && PRODUCT_COPY[l].social.label);
 });

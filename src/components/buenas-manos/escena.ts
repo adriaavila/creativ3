@@ -157,7 +157,7 @@ export async function crearEscena(canvas: HTMLCanvasElement, op: Opciones) {
 
   medir();
   return {
-    listo: cel.resto,
+    listo: cel.pedirResto(),
     /** Avanza y pinta. Pasos fijos: el movimiento es el mismo a 30, 60 o 120 cuadros. */
     cuadro(dt: number) {
       let e = 0;

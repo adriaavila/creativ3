@@ -85,17 +85,18 @@ export async function crearCelular(gl: WebGL2RenderingContext, pantallas: string
   gl.bindVertexArray(null);
   const tex: (WebGLTexture | null)[] = pantallas.map(() => null);
   let vivo = true;
-  tex[0] = textura(gl, await imagen(pantallas[0]!), false);
-  const tEsp = textura(gl, await imagen(espalda), false);
-  // Las demás pantallas llegan después: la primera es la única que hace falta para arrancar.
-  const resto = Promise.all(
+  const [primera, atras] = await Promise.all([imagen(pantallas[0]!), imagen(espalda)]);
+  tex[0] = textura(gl, primera, false);
+  const tEsp = textura(gl, atras, false);
+  // Las demás pantallas se piden cuando la escena ya arrancó, para no quitarle red a las manos.
+  const pedirResto = () => Promise.all(
     pantallas.slice(1).map(async (s, i) => {
       const im = await imagen(s);
       if (vivo) tex[i + 1] = textura(gl, im, false);
     }),
   ).catch(() => undefined);
   return {
-    resto,
+    pedirResto,
     soltar: () => void (vivo = false),
     pintar(c: Colocacion, i: number, color: number[], encendida: number, vista: { w: number; h: number; f: number; cx: number; cy: number }, alfa = 1) {
       gl.useProgram(p);

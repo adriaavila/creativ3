@@ -9,7 +9,7 @@ import WhatsAppCorner from "@/components/producto/WhatsAppCorner";
 import PreguntaCrm from "@/components/pregunta-crm/PreguntaCrm";
 import { whatsappUrl } from "@/lib/contact";
 import { CRM_APP_URL } from "@/lib/crm-app";
-import { isSelfServe, registerUrl, soldPlans, type Plan } from "@/lib/plans";
+import { soldPlans, type Plan } from "@/lib/plans";
 import {
   HBR_SOURCE,
   PLAN_NAMES,
@@ -34,7 +34,7 @@ import "./producto.css";
 
 const LANG_NAMES: Record<ProductLocale, string> = { es: "Español", en: "English" };
 
-/** Una frase con su palabra en cursiva azul, como las de Evolution en verde. */
+/** El título de la portada, con su palabra en cursiva azul. Es la única: en cada título ya parecía plantilla. */
 function Lead({ parts }: { parts: [string, string, string] }) {
   return (
     <>
@@ -45,21 +45,29 @@ function Lead({ parts }: { parts: [string, string, string] }) {
   );
 }
 
-function trialHref(locale: ProductLocale): string {
+function trialHref(locale: ProductLocale, appPlan?: string): string {
   const url = new URL(`${CRM_APP_URL}/register`);
+  if (appPlan) url.searchParams.set("plan", appPlan);
   url.searchParams.set("utm_source", "web");
-  url.searchParams.set("utm_medium", "producto");
-  url.searchParams.set("utm_campaign", `producto-${locale}`);
+  url.searchParams.set("utm_medium", "crm");
+  url.searchParams.set("utm_campaign", `crm-${locale}`);
   return url.toString();
 }
 
-function planHref(plan: Plan, t: ProductCopy, locale: ProductLocale): string {
-  if (isSelfServe() && plan.appPlan && soldPlans().includes(plan.appPlan)) return registerUrl(plan.appPlan);
-  if (!plan.appPlan) return whatsappUrl(t.whatsapp.custom);
-  return whatsappUrl(t.whatsapp.plan(PLAN_NAMES[locale][plan.key] ?? plan.name));
+/**
+ * A dónde lleva el botón de cada plan. El que la app ya vende (hoy Completo,
+ * `NEXT_PUBLIC_SOLD_PLANS`) abre el registro con su plan: el hilo del CRM
+ * comprobó en producción que /register?plan=pro carga y el registro está
+ * abierto. Los demás se piden por WhatsApp, y el botón lo dice.
+ */
+function planCta(plan: Plan, copy: { cta: string }, t: ProductCopy, locale: ProductLocale): { href: string; label: string } {
+  if (plan.appPlan && soldPlans().includes(plan.appPlan))
+    return { href: trialHref(locale, plan.appPlan), label: plan.trialDays ? t.plans.trialCta : copy.cta };
+  if (!plan.appPlan) return { href: whatsappUrl(t.whatsapp.custom), label: copy.cta };
+  return { href: whatsappUrl(t.whatsapp.plan(PLAN_NAMES[locale][plan.key] ?? plan.name)), label: t.plans.askCta };
 }
 
-/** Desde /en/product, las páginas del sitio que solo existen en español. */
+/** Desde /en/crm, las páginas del sitio que solo existen en español. */
 function hrefLang(href: string, locale: ProductLocale): string | undefined {
   if (locale !== "en" || !href.startsWith("/") || href.startsWith("/en/") || href.endsWith(".txt")) return undefined;
   return "es";
@@ -74,7 +82,7 @@ function Check() {
   );
 }
 
-type IconName = TrustIcon | "chat" | "arrow";
+type IconName = TrustIcon | "arrow";
 
 function Icon({ name }: { name: IconName }) {
   const paths: Record<IconName, string> = {
@@ -82,59 +90,11 @@ function Icon({ name }: { name: IconName }) {
     key: "M15 7a4 4 0 1 1-3.9 4.9L4 19v-3h3v-3h3l1.1-1.1A4 4 0 0 1 15 7Z M16 8h.01",
     undo: "M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3",
     lock: "M6 11h12v9H6Z M8.5 11V8a3.5 3.5 0 0 1 7 0v3 M12 15v2",
-    chat: "M4.5 19.5l1.2-3.9A8 8 0 1 1 8.6 18.5Z M8.5 11h.01M12 11h.01M15.5 11h.01",
     arrow: "M5 12h14M13 6l6 6-6 6",
   };
   return (
     <svg className="pd-icon" viewBox="0 0 24 24" aria-hidden="true">
       <path d={paths[name]} />
-    </svg>
-  );
-}
-
-/**
- * Los tres dolores, dibujados aquí en dos tonos (tinta y un fondo suave) para
- * que se lean de un vistazo: el mensaje que espera, la misma pregunta repetida
- * y el cliente que se pierde en la lista.
- */
-function PainArt({ kind }: { kind: 0 | 1 | 2 }) {
-  if (kind === 0)
-    return (
-      <svg className="pd-art" viewBox="0 0 64 64" aria-hidden="true">
-        <path className="t" d="M10 16a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H25l-10 8v-8.6A8 8 0 0 1 10 30Z" />
-        <path className="s" d="M10 16a8 8 0 0 1 8-8h22a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H25l-10 8v-8.6A8 8 0 0 1 10 30Z" />
-        <circle className="d" cx="21" cy="23" r="2.2" />
-        <circle className="d" cx="29" cy="23" r="2.2" />
-        <circle className="d" cx="37" cy="23" r="2.2" />
-        <circle className="a" cx="47" cy="43" r="11" />
-        <path className="w" d="M47 37.5V43l3.6 2.4" />
-      </svg>
-    );
-  if (kind === 1)
-    return (
-      <svg className="pd-art" viewBox="0 0 64 64" aria-hidden="true">
-        <rect className="t" x="20" y="6" width="36" height="20" rx="8" />
-        <rect className="t is-2" x="14" y="20" width="36" height="20" rx="8" />
-        <rect className="f" x="8" y="34" width="38" height="22" rx="9" />
-        <rect className="s" x="8" y="34" width="38" height="22" rx="9" />
-        <path className="s" d="M23.5 41.5a3.6 3.6 0 1 1 5 3.3c-.9.4-1.5 1.1-1.5 2.1v.6" />
-        <circle className="d" cx="27" cy="51.2" r="1.5" />
-        <path className="s is-soft" d="M30 14h18M24 28h18" />
-      </svg>
-    );
-  return (
-    <svg className="pd-art" viewBox="0 0 64 64" aria-hidden="true">
-      <rect className="f" x="6" y="8" width="40" height="44" rx="9" />
-      <rect className="s" x="6" y="8" width="40" height="44" rx="9" />
-      <circle className="t is-ink" cx="16" cy="19" r="4" />
-      <path className="s is-soft" d="M24 19h14" />
-      <circle className="ghost" cx="16" cy="30" r="4" />
-      <path className="ghost" d="M24 30h14" />
-      <circle className="t is-ink" cx="16" cy="41" r="4" />
-      <path className="s is-soft" d="M24 41h10" />
-      <circle className="a" cx="45" cy="44" r="10" />
-      <path className="w" d="M41.8 40.8a3.2 3.2 0 1 1 4.6 2.9c-.8.4-1.3 1-1.3 1.8v.5" />
-      <circle className="wd" cx="45.1" cy="49" r="1.3" />
     </svg>
   );
 }
@@ -201,12 +161,6 @@ function HeroChat({ t }: { t: ProductCopy }) {
           </p>
         </div>
       </div>
-      {t.hero.chips.map((chip, i) => (
-        <span key={chip} className={`pd-chip is-${i}`}>
-          <span className="pd-chip-dot" />
-          {chip}
-        </span>
-      ))}
     </div>
   );
 }
@@ -299,7 +253,7 @@ function MockAgenda({ t }: { t: ProductCopy }) {
             {[0, 1, 2, 3, 4].map((row) => {
               const appt = m.appts.find((a) => a.day === di && a.row === row);
               return (
-                <span key={row} className={appt ? (appt.label === "Google Calendar" ? "pd-slot is-gcal" : "pd-slot is-on") : "pd-slot"}>
+                <span key={row} className={appt ? (appt.busy ? "pd-slot is-busy" : "pd-slot is-on") : "pd-slot"}>
                   {appt?.label}
                 </span>
               );
@@ -308,7 +262,7 @@ function MockAgenda({ t }: { t: ProductCopy }) {
         ))}
       </div>
       <p className="pd-synced">
-        <span className="pd-chip-dot" /> {m.synced}
+        <span className="pd-dot" /> {m.synced}
       </p>
     </MockFrame>
   );
@@ -380,10 +334,6 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           <HeroManos pista="pd-hero" />
           <div className="pd-wrap pd-hero-grid">
             <div className="pd-hero-text">
-              <p className="pd-eyebrow">
-                <span className="pd-chip-dot" />
-                {t.hero.eyebrow}
-              </p>
               <h1 id="pd-title" className="pd-h1">
                 <Lead parts={t.hero.title} />
               </h1>
@@ -409,9 +359,8 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
         <section className="pd-section pd-trust" id="confianza" aria-labelledby="pd-trust-title">
           <div className="pd-wrap">
             <header className="pd-head">
-              <p className="pd-kicker">{t.trust.label}</p>
               <h2 id="pd-trust-title" className="pd-h2">
-                <Lead parts={t.trust.title} />
+                {t.trust.title}
               </h2>
               <p className="pd-sub">{t.trust.sub}</p>
             </header>
@@ -450,13 +399,12 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           </div>
         </section>
 
-        {/* 01 Lo que está pasando */}
+        {/* Lo que está pasando */}
         <section className="pd-section is-wash" id="lo-que-pasa" aria-labelledby="pd-now-title">
           <div className="pd-wrap">
             <header className="pd-head">
-              <p className="pd-kicker">{t.now.label}</p>
               <h2 id="pd-now-title" className="pd-h2">
-                <Lead parts={t.now.title} />
+                {t.now.title}
               </h2>
               <p className="pd-sub">{t.now.sub}</p>
             </header>
@@ -478,22 +426,18 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           </div>
         </section>
 
-        {/* 02 El problema */}
+        {/* El problema */}
         <section className="pd-section" aria-labelledby="pd-pain-title">
           <div className="pd-wrap">
             <header className="pd-head">
-              <p className="pd-kicker">{t.pain.label}</p>
               <h2 id="pd-pain-title" className="pd-h2">
-                <Lead parts={t.pain.title} />
+                {t.pain.title}
               </h2>
               <p className="pd-sub">{t.pain.sub}</p>
             </header>
             <div className="pd-pains">
-              {t.pain.cards.map((c, i) => (
-                <article key={c.title} className={`pd-card pd-pain is-${i}`}>
-                  <span className="pd-pain-art">
-                    <PainArt kind={(i % 3) as 0 | 1 | 2} />
-                  </span>
+              {t.pain.cards.map((c) => (
+                <article key={c.title} className="pd-pain">
                   <h3>{c.title}</h3>
                   <p>{c.body}</p>
                 </article>
@@ -502,34 +446,12 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           </div>
         </section>
 
-        {/* 03 La solución */}
-        <section className="pd-section is-tight" aria-labelledby="pd-solution-title">
-          <div className="pd-wrap">
-            <div className="pd-solution">
-              <p className="pd-kicker is-light">{t.solution.label}</p>
-              <h2 id="pd-solution-title" className="pd-h2">
-                <Lead parts={t.solution.title} />
-              </h2>
-              <p className="pd-sub">{t.solution.body}</p>
-              <ul className="pd-pills">
-                {t.solution.pills.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-              <a className="pd-btn is-light" href="#planes">
-                {t.solution.cta}
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* 04 Cómo funciona */}
+        {/* Cómo funciona */}
         <section className="pd-section" id="como-funciona" aria-labelledby="pd-how-title">
           <div className="pd-wrap">
             <header className="pd-head">
-              <p className="pd-kicker">{t.how.label}</p>
               <h2 id="pd-how-title" className="pd-h2">
-                <Lead parts={t.how.title} />
+                {t.how.title}
               </h2>
               <p className="pd-sub">{t.how.sub}</p>
             </header>
@@ -543,7 +465,6 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
               ))}
             </ol>
             <p className="pd-note">
-              <Icon name="chat" />
               <span>
                 {t.how.note.text}
                 <a href={agent} target="_blank" rel="noopener noreferrer">
@@ -554,13 +475,12 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           </div>
         </section>
 
-        {/* 05 Qué trae */}
+        {/* Qué trae */}
         <section className="pd-section is-wash" id="que-trae" aria-labelledby="pd-inside-title">
           <div className="pd-wrap">
             <header className="pd-head">
-              <p className="pd-kicker">{t.inside.label}</p>
               <h2 id="pd-inside-title" className="pd-h2">
-                <Lead parts={t.inside.title} />
+                {t.inside.title}
               </h2>
               <p className="pd-sub">{t.inside.sub}</p>
             </header>
@@ -591,10 +511,10 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           </div>
         </section>
 
-        {/* 06 Pregúntale a tu CRM (pieza compartida con la portada) */}
+        {/* Pregúntale a tu CRM */}
         <section className="pd-section" id="pregunta" aria-labelledby="pd-ask-title">
           <div className="pd-wrap">
-            <PreguntaCrm locale={locale} kicker={t.ask.label} headingId="pd-ask-title" />
+            <PreguntaCrm locale={locale} title={t.ask.title} headingId="pd-ask-title" />
           </div>
         </section>
 
@@ -602,9 +522,8 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
         <section className="pd-section is-wash" id="planes" aria-labelledby="pd-plans-title">
           <div className="pd-wrap">
             <header className="pd-head">
-              <p className="pd-kicker">{t.plans.label}</p>
               <h2 id="pd-plans-title" className="pd-h2">
-                <Lead parts={t.plans.title} />
+                {t.plans.title}
               </h2>
               <p className="pd-sub">{t.plans.sub}</p>
             </header>
@@ -628,6 +547,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
                 const copy = t.plans.copy[plan.key];
                 if (!copy) return null;
                 const name = PLAN_NAMES[locale][plan.key] ?? plan.name;
+                const cta = planCta(plan, copy, t, locale);
                 return (
                   <article key={plan.key} className={plan.featured ? "pd-plan is-featured" : "pd-plan"} aria-labelledby={`pd-plan-${plan.key}`}>
                     {plan.featured ? <p className="pd-plan-flag">{t.plans.featured}</p> : null}
@@ -642,8 +562,8 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
                       <p className={plan.period ? "pd-plan-yearly" : "pd-plan-yearly is-muted"}>
                         {plan.yearlyPrice ? t.plans.yearly(money(plan.yearlyPrice, locale)) : plan.period ? " " : t.plans.perProject}
                       </p>
-                      <a className={plan.featured ? "pd-btn is-block" : "pd-btn is-block is-ghost"} href={planHref(plan, t, locale)}>
-                        {copy.cta}
+                      <a className={plan.featured ? "pd-btn is-block" : "pd-btn is-block is-ghost"} href={cta.href}>
+                        {cta.label}
                       </a>
                       <p className="pd-plan-fine">{plan.trialDays ? t.plans.trial : plan.period ? t.plans.cancel : " "}</p>
                     </div>
@@ -670,9 +590,8 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
         <section className="pd-section" id="preguntas" aria-labelledby="pd-faq-title">
           <div className="pd-wrap pd-faq-grid">
             <header className="pd-head is-left">
-              <p className="pd-kicker">{t.faq.label}</p>
               <h2 id="pd-faq-title" className="pd-h2">
-                <Lead parts={t.faq.title} />
+                {t.faq.title}
               </h2>
             </header>
             <div className="pd-faq">
@@ -690,7 +609,6 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
           <div className="pd-wrap">
             <aside className="pd-ai" id="tu-ia" aria-labelledby="pd-ai-title">
               <div>
-                <p className="pd-kicker">{t.ai.label}</p>
                 <h2 id="pd-ai-title">{t.ai.title}</h2>
                 <p>{t.ai.body}</p>
               </div>
@@ -712,7 +630,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
         <section className="pd-close" aria-labelledby="pd-close-title" data-oscuro>
           <div className="pd-wrap">
             <h2 id="pd-close-title" className="pd-h2">
-              <Lead parts={t.close.title} />
+              {t.close.title}
             </h2>
             <p className="pd-sub">{t.close.sub}</p>
             <div className="pd-cta-row is-center">

@@ -208,7 +208,7 @@ export default function ProductNav({ menus, labels, home, login, agent, start, l
   );
 }
 
-/** Las páginas del sitio que solo existen en español, vistas desde /en/product. */
+/** Las páginas del sitio que solo existen en español, vistas desde /en/crm. */
 function langOf(href: string, locale: "es" | "en"): string | undefined {
   if (locale !== "en" || !href.startsWith("/") || href.startsWith("/en/") || href.endsWith(".txt")) return undefined;
   return "es";

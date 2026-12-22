@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { PLANS } from "./plans";
-import { PRODUCT_COPY, PRODUCT_LOCALES, SOCIAL, askAiLinks, money, productJsonLd, productPlans, socialLinks, type ProductCopy } from "./producto";
+import { PRODUCT_COPY, PRODUCT_LOCALES, PRODUCT_PATH, SOCIAL, askAiLinks, money, productJsonLd, productPlans, socialLinks, type ProductCopy } from "./producto";
 import { SEO_PAGES, seoPath } from "./seo-pages";
 
 /** Todo el texto visible de un idioma, en una sola cadena. */
@@ -141,4 +141,23 @@ test("redes: solo Instagram, TikTok y X, cada una en su dominio, y sin enlace no
   for (const s of SOCIAL) if (s.href) assert.equal(new URL(s.href).host, host[s.net], s.name);
   assert.deepEqual(socialLinks().map((s) => s.net), SOCIAL.filter((s) => s.href).map((s) => s.net));
   for (const l of PRODUCT_LOCALES) assert.ok(PRODUCT_COPY[l].social.corner && PRODUCT_COPY[l].social.label);
+});
+
+test("la página vive en /crm y /en/crm (Adrián, 2026-12-22: «que sea allok CRM en vez de producto»)", () => {
+  assert.deepEqual(PRODUCT_PATH, { es: "/crm", en: "/en/crm" });
+  for (const l of PRODUCT_LOCALES) {
+    assert.ok(PRODUCT_COPY[l].meta.title.startsWith("allok CRM"));
+    assert.ok(!PRODUCT_COPY[l].ai.prompt.includes("/producto") && !PRODUCT_COPY[l].ai.prompt.includes("/en/product"));
+  }
+  const config = readFileSync(join(process.cwd(), "next.config.ts"), "utf8");
+  assert.ok(!/source: "\/crm"/.test(config), "/crm ya no redirige a /agente-whatsapp");
+  assert.ok(config.includes('{ source: "/producto", destination: "/crm"'));
+});
+
+test("sin rótulos ni promesas que el CRM aún no confirma en producción", () => {
+  for (const l of PRODUCT_LOCALES) {
+    const text = JSON.stringify(PRODUCT_COPY[l]);
+    assert.ok(!text.includes("Google Calendar"), `${l}: Google Calendar espera confirmación en producción`);
+    assert.ok(!/80 ?%/.test(text), `${l}: el aviso al 80 % está apagado en producción`);
+  }
 });

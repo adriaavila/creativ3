@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import ProductPage from "@/components/producto/ProductPage";
 import { PRODUCT_COPY, PRODUCT_PATH } from "@/lib/producto";
 
-// /producto: la página de producto de allok en español. La versión en inglés
-// vive en /en/product; las dos salen de lib/producto.ts.
+// /crm: la página de allok CRM en español (Adrián, 2026-12-22: «que sea allok
+// CRM en vez de producto»). La versión en inglés vive en /en/crm; las dos salen
+// de lib/producto.ts.
 
 const t = PRODUCT_COPY.es;
 

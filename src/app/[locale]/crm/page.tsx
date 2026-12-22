@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import ProductPage from "@/components/producto/ProductPage";
 import { PRODUCT_COPY, PRODUCT_PATH } from "@/lib/producto";
 
-// /en/product: la página de producto de allok en inglés. En español es
-// /producto, así que /es/product no existe.
+// /en/crm: la página de allok CRM en inglés. En español es /crm, así que
+// /es/crm no existe.
 
 export function generateStaticParams() {
   return [{ locale: "en" }];
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
 };
 
-export default async function Page({ params }: PageProps<"/[locale]/product">) {
+export default async function Page({ params }: PageProps<"/[locale]/crm">) {
   const { locale } = await params;
   if (locale !== "en") notFound();
   return <ProductPage locale="en" />;

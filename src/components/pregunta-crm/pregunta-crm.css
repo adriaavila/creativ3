@@ -133,18 +133,7 @@
   background: #fff;
   color: var(--pc-ink);
   border: 1px solid var(--pc-line);
-  box-shadow: 0 2px 4px rgb(11 13 14 / 0.04), 0 30px 70px rgb(22 40 120 / 0.14);
-}
-.pc-box::before {
-  content: "";
-  position: absolute;
-  right: -60px;
-  top: -60px;
-  z-index: -1;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--pc-accent) 20%, transparent), transparent);
-  pointer-events: none;
+  box-shadow: 0 2px 4px rgb(11 13 14 / 0.04), 0 18px 40px rgb(11 13 14 / 0.08);
 }
 .pc-top {
   display: flex;
@@ -224,7 +213,7 @@
   padding: 18px 18px 14px;
   border-radius: 16px;
   border: 1px solid color-mix(in srgb, var(--pc-accent) 15%, transparent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--pc-accent) 5%, #fff), #fff);
+  background: color-mix(in srgb, var(--pc-accent) 4%, #fff);
 }
 .pc-lead {
   font-size: 15.5px;

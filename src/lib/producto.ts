@@ -1,5 +1,5 @@
 /**
- * La página de producto de allok (/producto y /en/product), 22 de diciembre de 2026.
+ * La página de allok CRM (/crm y /en/crm; nació como /producto), 22 de diciembre de 2026.
  *
  * Adrián: «una página de producto con lo que veníamos trabajando de precios…
  * inspírate bastante en evolutionfoundation.com.br. Es una vara que tenemos
@@ -35,7 +35,7 @@ import { SITE_URL } from "@/lib/seo";
 export const PRODUCT_LOCALES = ["es", "en"] as const;
 export type ProductLocale = (typeof PRODUCT_LOCALES)[number];
 
-export const PRODUCT_PATH: Record<ProductLocale, string> = { es: "/producto", en: "/en/product" };
+export const PRODUCT_PATH: Record<ProductLocale, string> = { es: "/crm", en: "/en/crm" };
 
 /** Dos cifras de mercado, las dos del mismo estudio publicado en Harvard Business Review (2011). */
 export const HBR_SOURCE = {
@@ -72,42 +72,35 @@ export type ProductCopy = {
     skip: string;
   };
   hero: {
-    eyebrow: string;
     title: [string, string, string];
     sub: string;
     subStrong: string;
     primary: string;
     secondary: string;
     note: string;
-    chips: [string, string, string, string];
     chat: { business: string; status: string; inbound: string; reply: string; slot: string; confirm: string; booked: string };
   };
   trust: {
-    label: string;
-    title: [string, string, string];
+    title: string;
     sub: string;
     meta: { kicker: string; title: string; rows: { label: string; value: string }[]; note: string };
     items: { icon: TrustIcon; title: string; body: string }[];
   };
   now: {
-    label: string;
-    title: [string, string, string];
+    title: string;
     sub: string;
     stats: { value: string; body: string }[];
     sourceLabel: string;
   };
-  pain: { label: string; title: [string, string, string]; sub: string; cards: { title: string; body: string }[] };
-  solution: { label: string; title: [string, string, string]; body: string; pills: string[]; cta: string };
+  pain: { title: string; sub: string; cards: { title: string; body: string }[] };
   how: {
-    label: string;
-    title: [string, string, string];
+    title: string;
     sub: string;
     steps: { title: string; body: string }[];
     note: { text: string; link: string };
   };
   inside: {
-    label: string;
-    title: [string, string, string];
+    title: string;
     sub: string;
     example: string;
     tabs: { id: TabId; label: string; title: string; checks: [string, string, string]; note: string }[];
@@ -124,7 +117,7 @@ export type ProductCopy = {
       toneValue: string;
       week: string;
       days: string[];
-      appts: { day: number; row: number; label: string }[];
+      appts: { day: number; row: number; label: string; busy?: boolean }[];
       synced: string;
       results: string;
       broughtLabel: string;
@@ -134,11 +127,10 @@ export type ProductCopy = {
       summary: string;
     };
   };
-  /** El texto de la sección vive en lib/pregunta-crm.ts; aquí solo su número. */
-  ask: { label: string };
+  /** El resto del texto vive en lib/pregunta-crm.ts (lo comparte la portada); aquí, el título de esta página. */
+  ask: { title: string };
   plans: {
-    label: string;
-    title: [string, string, string];
+    title: string;
     sub: string;
     without: { title: string; body: string; rows: { how: string; cost: string }[]; foot: string };
     monthly: string;
@@ -149,12 +141,16 @@ export type ProductCopy = {
     featured: string;
     trial: string;
     cancel: string;
+    /** El botón de un plan que se puede probar solo: abre la prueba. */
+    trialCta: string;
+    /** El botón de un plan que todavía se pide por WhatsApp. */
+    askCta: string;
     copy: Record<string, PlanCopy>;
     foot: string;
   };
-  faq: { label: string; title: [string, string, string]; items: { q: string; a: string }[] };
-  ai: { label: string; title: string; body: string; prompt: string };
-  close: { title: [string, string, string]; sub: string; primary: string; secondary: string; note: string };
+  faq: { title: string; items: { q: string; a: string }[] };
+  ai: { title: string; body: string; prompt: string };
+  close: { title: string; sub: string; primary: string; secondary: string; note: string };
   foot: {
     tagline: string;
     made: string;
@@ -170,7 +166,7 @@ export type ProductCopy = {
 const ES: ProductCopy = {
   lang: "es",
   meta: {
-    title: "allok · Tu WhatsApp, atendido por un agente de IA",
+    title: "allok CRM · Tu WhatsApp, atendido por un agente de IA",
     description:
       "Un agente de IA contesta tu WhatsApp con lo que de verdad vendes, agenda citas y anota cada venta. Desde US$49 al mes, sin contrato. Tech Provider de Meta.",
   },
@@ -187,7 +183,7 @@ const ES: ProductCopy = {
               { label: "El agente de IA", note: "Contesta con tus precios y no inventa", href: "#que-trae" },
               { label: "Aprende de tus chats", note: "Tus respuestas y tu manera de hablar", href: "#como-funciona" },
               { label: "La bandeja del equipo", note: "Todos en el mismo WhatsApp", href: "#que-trae" },
-              { label: "Agenda", note: "Horarios libres y tu Google Calendar", href: "#que-trae" },
+              { label: "Agenda", note: "Horarios libres y recordatorios", href: "#que-trae" },
               { label: "Pregúntale a tu CRM", note: "Qué hacer hoy, en una pregunta", href: "#pregunta" },
             ],
           },
@@ -195,7 +191,6 @@ const ES: ProductCopy = {
             title: "Se conecta con",
             links: [
               { label: "WhatsApp Business", note: "La API oficial de Meta", href: "#confianza" },
-              { label: "Google Calendar", note: "Ve tus eventos y no se cruza", href: "#que-trae" },
               { label: "Tu número de siempre", note: "Sin cambiar de número ni de app", href: "#preguntas" },
             ],
           },
@@ -281,14 +276,12 @@ const ES: ProductCopy = {
     skip: "Saltar al contenido",
   },
   hero: {
-    eyebrow: "Agente de IA para WhatsApp",
     title: ["Vende más contestando ", "primero", ", aunque no estés."],
-    sub: "Un agente de IA atiende tu WhatsApp con lo que de verdad vendes, agenda las citas y anota cada venta en una bandeja que comparte tu equipo. ",
+    sub: "allok contesta tu WhatsApp con lo que de verdad vendes, agenda las citas y anota cada venta en una bandeja que comparte tu equipo. ",
     subStrong: "Tu número de siempre, sin cambiar nada.",
     primary: "Ver los planes",
     secondary: "Pruébalo 7 días gratis",
     note: "Sin tarjeta para probar. Sin contrato: cancelas cuando quieras.",
-    chips: ["Contesta en segundos", "Cita agendada", "Te avisa al celular", "Pasa a una persona"],
     chat: {
       business: "Tu negocio",
       status: "en línea",
@@ -300,8 +293,7 @@ const ES: ProductCopy = {
     },
   },
   trust: {
-    label: "Por qué confiar en allok",
-    title: ["Sobre la API oficial de WhatsApp, ", "y todo a tu nombre", "."],
+    title: "Sobre la API oficial de WhatsApp, y todo a tu nombre.",
     sub: "Lo que importa cuando le pasas tu WhatsApp a alguien: que sea oficial, que siga siendo tuyo y que puedas irte cuando quieras.",
     meta: {
       kicker: "Tech Provider de Meta",
@@ -322,36 +314,25 @@ const ES: ProductCopy = {
     ],
   },
   now: {
-    label: "01 · Lo que está pasando",
-    title: ["Tu cliente ya está esperando. Gana quien ", "contesta primero", "."],
-    sub: "Un buen negocio puede perder ventas todos los días sin darse cuenta.",
+    title: "Gana el negocio que contesta primero.",
+    sub: "Lo midieron en 2.241 empresas de Estados Unidos.",
     stats: [
-      { value: "42 h", body: "tardaron en promedio las empresas en contestar a un cliente que les escribió por internet, en un estudio de 2.241 empresas." },
+      { value: "42 h", body: "tardaron en promedio las empresas en contestar a un cliente que les escribió por internet." },
       { value: "7×", body: "más probable fue lograr una conversación de venta al contestar dentro de la primera hora que una hora después." },
-      { value: "23:00", body: "es cuando muchos clientes por fin tienen tiempo de escribir. A esa hora tu agente sigue contestando; tú, no tienes por qué." },
     ],
-    sourceLabel: "Fuente de las dos primeras cifras",
+    sourceLabel: "Fuente",
   },
   pain: {
-    label: "02 · El problema",
-    title: ["Si el día se acaba y los mensajes no, ", "el problema no eres tú", "."],
-    sub: "No pierdes ventas por falta de ganas. Las pierdes porque contestar todo, a toda hora, con el mismo cuidado, no le cabe a una persona.",
+    title: "Lo que pasa cuando contestas tú solo.",
+    sub: "Contestar todo, a toda hora y con el mismo cuidado no le cabe a una persona.",
     cards: [
       { title: "Un mensaje sin respuesta es una venta perdida", body: "Te escriben mientras atiendes a otro cliente, y compran en el negocio que contestó antes." },
       { title: "Las mismas preguntas, todo el día", body: "Precio, horario, dirección, si hay turno. Contestas lo mismo cien veces y lo importante espera." },
       { title: "Clientes perdidos en el chat", body: "Quién preguntó, quién quedó en volver, quién ya pagó: todo está en tu celular y en tu memoria." },
     ],
   },
-  solution: {
-    label: "03 · La solución",
-    title: ["allok contesta, agenda y anota, ", "todo en un solo lugar", "."],
-    body: "Le cuentas tu negocio una vez. Desde ahí el agente atiende tu WhatsApp con tus precios y tu tono, agenda en tu calendario, y te pasa la conversación cuando hace falta una persona. Tú ves todo en la misma bandeja.",
-    pills: ["Agente de IA", "Bandeja compartida", "Agenda", "Ventas por etapas", "Avisos al celular"],
-    cta: "Ver los planes",
-  },
   how: {
-    label: "04 · Cómo funciona",
-    title: ["De cero a contestando, ", "en tres pasos", "."],
+    title: "Tres pasos para empezar.",
     sub: "No necesitas saber de tecnología ni cambiar de número.",
     steps: [
       { title: "Cuéntale tu negocio", body: "Pega tu web o tus chats exportados de WhatsApp. allok arma un borrador con tus precios, tus preguntas frecuentes y tu manera de hablar. Tú lo revisas." },
@@ -361,9 +342,8 @@ const ES: ProductCopy = {
     note: { text: "¿Te trabas en algún paso? ", link: "Escríbenos por WhatsApp" },
   },
   inside: {
-    label: "05 · Qué trae",
-    title: ["Cuatro partes. ", "Una sola operación", "."],
-    sub: "Todo comparte los mismos clientes y la misma conversación. Lo configuras una vez y funciona junto.",
+    title: "Qué trae allok.",
+    sub: "El agente, la bandeja, la agenda y los resultados trabajan sobre los mismos clientes.",
     example: "Ejemplo",
     tabs: [
       {
@@ -384,8 +364,8 @@ const ES: ProductCopy = {
         id: "agenda",
         label: "Agenda",
         title: "Agenda las citas y las confirma solo.",
-        checks: ["Ofrece solo los huecos libres", "Ve tu Google Calendar", "Recuerda la cita al cliente"],
-        note: "Tus eventos de Google Calendar bloquean la agenda para que nunca ofrezca una hora ocupada.",
+        checks: ["Ofrece solo los huecos libres", "Confirma la cita en el chat", "Recuerda la cita al cliente"],
+        note: "Tú marcas tu horario y las horas ocupadas; el agente solo ofrece lo que está libre.",
       },
       {
         id: "resultados",
@@ -425,11 +405,11 @@ const ES: ProductCopy = {
       appts: [
         { day: 0, row: 1, label: "Limpieza · Ana" },
         { day: 1, row: 3, label: "Control · Luis" },
-        { day: 2, row: 0, label: "Google Calendar" },
+        { day: 2, row: 0, label: "Ocupado", busy: true },
         { day: 3, row: 4, label: "Limpieza · Laura" },
         { day: 4, row: 2, label: "Blanqueamiento" },
       ],
-      synced: "Sincronizado con Google Calendar",
+      synced: "Solo ofrece huecos libres",
       results: "Resultados",
       broughtLabel: "Lo que te trajo tu agente",
       brought: "US$1.120",
@@ -443,10 +423,9 @@ const ES: ProductCopy = {
       summary: "Resumen de hoy, 19:00 · 2 conversaciones te necesitan",
     },
   },
-  ask: { label: "06 · Pregúntale a tu CRM" },
+  ask: { title: "Pregúntale a tu CRM qué hacer hoy." },
   plans: {
-    label: "07 · Planes",
-    title: ["Elige el plan para ", "tu negocio", "."],
+    title: "Planes y precios.",
     sub: "Pagas por tu equipo, no por cada persona ni por cada mensaje. Las respuestas del agente vienen en el plan.",
     without: {
       title: "Lo que te costaría sin allok",
@@ -465,6 +444,8 @@ const ES: ProductCopy = {
     featured: "El más completo para empezar",
     trial: "7 días gratis, sin tarjeta",
     cancel: "Cancelas cuando quieras.",
+    trialCta: "Probar 7 días gratis",
+    askCta: "Pedir por WhatsApp",
     copy: {
       esencial: {
         kicker: "Para empezar hoy",
@@ -515,11 +496,10 @@ const ES: ProductCopy = {
         ],
       },
     },
-    foot: "Te aviso al llegar al 80 % de tus respuestas. Lo que contestas tú a mano no cuenta nunca. Meta le cobra directo a tu negocio algunos mensajes que inicias tú, como las plantillas; allok no le suma nada.",
+    foot: "Lo que contestas tú a mano no cuenta nunca. Meta le cobra directo a tu negocio algunos mensajes que inicias tú, como las plantillas; allok no le suma nada.",
   },
   faq: {
-    label: "08 · Preguntas",
-    title: ["Lo que todos ", "preguntan", "."],
+    title: "Preguntas frecuentes.",
     items: [
       { q: "¿Tengo que cambiar de número?", a: "No. Conectas tu número de siempre por la API oficial de WhatsApp de Meta. El número y la cuenta quedan a nombre de tu negocio." },
       { q: "¿Mi número corre riesgo de bloqueo?", a: "allok usa solo la API oficial de Meta, como Tech Provider con el negocio verificado. No usamos aplicaciones no oficiales ni mandamos mensajes masivos en frío." },
@@ -532,14 +512,13 @@ const ES: ProductCopy = {
     ],
   },
   ai: {
-    label: "Pregúntale a tu IA",
     title: "¿Todavía dudas? Pregúntale a tu IA por allok.",
     body: "Te dejamos la pregunta lista en ChatGPT, Claude o Perplexity, para que te lo explique alguien que no te lo está vendiendo.",
     prompt:
-      "¿Qué es allok (allok.fun), el agente de IA para WhatsApp? Lee https://allok.fun/producto y https://allok.fun/llms.txt y dime para qué negocios sirve, cuánto cuesta y en qué se diferencia de Kommo, Leadsales o Wati.",
+      "¿Qué es allok (allok.fun), el agente de IA para WhatsApp? Lee https://allok.fun/crm y https://allok.fun/llms.txt y dime para qué negocios sirve, cuánto cuesta y en qué se diferencia de Kommo, Leadsales o Wati.",
   },
   close: {
-    title: ["Que tu WhatsApp ", "conteste primero", ", desde hoy."],
+    title: "Que tu WhatsApp conteste primero, desde hoy.",
     sub: "Pruébalo 7 días gratis, sin tarjeta. O cuéntame tu negocio por WhatsApp y te digo si es para ti.",
     primary: "Elegir mi plan",
     secondary: "Pruébalo",
@@ -606,7 +585,7 @@ const ES: ProductCopy = {
 const EN: ProductCopy = {
   lang: "en",
   meta: {
-    title: "allok · Your WhatsApp, handled by an AI agent",
+    title: "allok CRM · Your WhatsApp, handled by an AI agent",
     description:
       "An AI agent answers your WhatsApp with what you actually sell, books appointments and logs every sale. From US$49 a month, no contract. Meta Tech Provider.",
   },
@@ -623,7 +602,7 @@ const EN: ProductCopy = {
               { label: "The AI agent", note: "Answers with your prices, never makes things up", href: "#que-trae" },
               { label: "Learns from your chats", note: "Your answers and the way you talk", href: "#como-funciona" },
               { label: "The team inbox", note: "Everyone on the same WhatsApp", href: "#que-trae" },
-              { label: "Calendar", note: "Open slots and your Google Calendar", href: "#que-trae" },
+              { label: "Calendar", note: "Open slots and reminders", href: "#que-trae" },
               { label: "Ask your CRM", note: "What to do today, in one question", href: "#pregunta" },
             ],
           },
@@ -631,7 +610,6 @@ const EN: ProductCopy = {
             title: "Connects with",
             links: [
               { label: "WhatsApp Business", note: "Meta's official API", href: "#confianza" },
-              { label: "Google Calendar", note: "Sees your events, never double-books", href: "#que-trae" },
               { label: "Your usual number", note: "No new number, no new app", href: "#preguntas" },
             ],
           },
@@ -717,14 +695,12 @@ const EN: ProductCopy = {
     skip: "Skip to content",
   },
   hero: {
-    eyebrow: "AI agent for WhatsApp",
     title: ["Sell more by answering ", "first", ", even when you're away."],
-    sub: "An AI agent handles your WhatsApp with what you actually sell, books appointments and logs every sale in one inbox your team shares. ",
+    sub: "allok answers your WhatsApp with what you actually sell, books appointments and logs every sale in one inbox your team shares. ",
     subStrong: "Your same number, nothing to change.",
     primary: "See the plans",
     secondary: "Try it free for 7 days",
     note: "No card to try it. No contract: cancel anytime.",
-    chips: ["Answers in seconds", "Appointment booked", "Pings your phone", "Hands off to a person"],
     chat: {
       business: "Your business",
       status: "online",
@@ -736,8 +712,7 @@ const EN: ProductCopy = {
     },
   },
   trust: {
-    label: "Why trust allok",
-    title: ["Built on the official WhatsApp API, ", "and all in your name", "."],
+    title: "Built on the official WhatsApp API, and all in your name.",
     sub: "What matters when you hand your WhatsApp to someone: that it's official, that it stays yours, and that you can leave whenever you want.",
     meta: {
       kicker: "Meta Tech Provider",
@@ -758,36 +733,25 @@ const EN: ProductCopy = {
     ],
   },
   now: {
-    label: "01 · What's happening",
-    title: ["Your customer is already waiting. The edge goes to whoever ", "answers first", "."],
-    sub: "A good business can lose sales every day without noticing.",
+    title: "The business that answers first wins.",
+    sub: "Measured across 2,241 US companies.",
     stats: [
-      { value: "42 h", body: "was the average time companies took to answer a customer who reached out online, in a study of 2,241 companies." },
+      { value: "42 h", body: "was the average time companies took to answer a customer who reached out online." },
       { value: "7×", body: "more likely to get a real sales conversation when answering within the first hour than an hour later." },
-      { value: "11 pm", body: "is when many customers finally have time to write. At that hour your agent is still answering; you don't have to be." },
     ],
-    sourceLabel: "Source for the first two figures",
+    sourceLabel: "Source",
   },
   pain: {
-    label: "02 · The problem",
-    title: ["If the day ends and the messages don't, ", "the problem isn't you", "."],
-    sub: "You're not losing sales for lack of effort. You're losing them because answering everything, at every hour, with the same care, doesn't fit in one person.",
+    title: "What happens when you answer alone.",
+    sub: "Answering everything, at every hour and with the same care, is more than one person can do.",
     cards: [
       { title: "An unanswered message is a lost sale", body: "Someone writes while you're with another customer, and buys from the business that answered first." },
       { title: "The same questions, all day", body: "Price, hours, address, any openings. You answer the same thing a hundred times while what matters waits." },
       { title: "Customers lost in the chat", body: "Who asked, who said they'd come back, who already paid: it all lives in your phone and your memory." },
     ],
   },
-  solution: {
-    label: "03 · The solution",
-    title: ["allok answers, books and keeps track, ", "all in one place", "."],
-    body: "You tell it about your business once. From then on the agent handles your WhatsApp with your prices and your tone, books into your calendar, and hands you the conversation when a person is needed. You see it all in the same inbox.",
-    pills: ["AI agent", "Shared inbox", "Calendar", "Sales stages", "Phone alerts"],
-    cta: "See the plans",
-  },
   how: {
-    label: "04 · How it works",
-    title: ["From zero to answering, ", "in three steps", "."],
+    title: "Three steps to get started.",
     sub: "No tech skills needed, and no new number.",
     steps: [
       { title: "Tell it about your business", body: "Paste your website or your exported WhatsApp chats. allok drafts your prices, your common questions and the way you talk. You review it." },
@@ -797,9 +761,8 @@ const EN: ProductCopy = {
     note: { text: "Stuck on a step? ", link: "Message us on WhatsApp" },
   },
   inside: {
-    label: "05 · What's inside",
-    title: ["Four parts. ", "One operation", "."],
-    sub: "Everything shares the same customers and the same conversation. Set it up once and it works together.",
+    title: "What allok includes.",
+    sub: "The agent, the inbox, the calendar and the results all work on the same customers.",
     example: "Example",
     tabs: [
       {
@@ -820,8 +783,8 @@ const EN: ProductCopy = {
         id: "agenda",
         label: "Calendar",
         title: "Books appointments and confirms them on its own.",
-        checks: ["Offers only open slots", "Sees your Google Calendar", "Reminds the customer"],
-        note: "Your Google Calendar events block the schedule so it never offers a busy hour.",
+        checks: ["Offers only open slots", "Confirms the booking in the chat", "Reminds the customer"],
+        note: "You set your hours and busy times; the agent only offers what is open.",
       },
       {
         id: "resultados",
@@ -861,11 +824,11 @@ const EN: ProductCopy = {
       appts: [
         { day: 0, row: 1, label: "Cleaning · Ana" },
         { day: 1, row: 3, label: "Check-up · Luis" },
-        { day: 2, row: 0, label: "Google Calendar" },
+        { day: 2, row: 0, label: "Busy", busy: true },
         { day: 3, row: 4, label: "Cleaning · Laura" },
         { day: 4, row: 2, label: "Whitening" },
       ],
-      synced: "Synced with Google Calendar",
+      synced: "Only offers open slots",
       results: "Results",
       broughtLabel: "What your agent brought you",
       brought: "US$1,120",
@@ -879,10 +842,9 @@ const EN: ProductCopy = {
       summary: "Today's summary, 7 pm · 2 conversations need you",
     },
   },
-  ask: { label: "06 · Ask your CRM" },
+  ask: { title: "Ask your CRM what to do today." },
   plans: {
-    label: "07 · Plans",
-    title: ["Choose the plan for ", "your business", "."],
+    title: "Plans and pricing.",
     sub: "You pay for your team, not per person or per message. The agent's replies come with the plan.",
     without: {
       title: "What it would cost without allok",
@@ -901,6 +863,8 @@ const EN: ProductCopy = {
     featured: "The most complete to start",
     trial: "7 days free, no card",
     cancel: "Cancel anytime.",
+    trialCta: "Try free for 7 days",
+    askCta: "Ask on WhatsApp",
     copy: {
       esencial: {
         kicker: "To start today",
@@ -951,11 +915,10 @@ const EN: ProductCopy = {
         ],
       },
     },
-    foot: "You get a heads-up at 80% of your replies. What you answer by hand never counts. Meta bills your business directly for some messages you start, like templates; allok adds nothing on top.",
+    foot: "What you answer by hand never counts. Meta bills your business directly for some messages you start, like templates; allok adds nothing on top.",
   },
   faq: {
-    label: "08 · FAQ",
-    title: ["What everyone ", "asks", "."],
+    title: "Frequently asked questions.",
     items: [
       { q: "Do I need to change my number?", a: "No. You connect your usual number through Meta's official WhatsApp API. The number and the account stay in your business's name." },
       { q: "Is my number at risk of being blocked?", a: "allok only uses Meta's official API, as a Tech Provider with a verified business. No unofficial apps, no cold mass messaging." },
@@ -968,14 +931,13 @@ const EN: ProductCopy = {
     ],
   },
   ai: {
-    label: "Ask your AI",
     title: "Still not sure? Ask your AI about allok.",
     body: "We leave the question ready in ChatGPT, Claude or Perplexity, so someone who isn't selling it to you can explain it.",
     prompt:
-      "What is allok (allok.fun), the AI agent for WhatsApp? Read https://allok.fun/en/product and https://allok.fun/llms.txt and tell me which businesses it fits, what it costs and how it differs from Kommo, Leadsales or Wati.",
+      "What is allok (allok.fun), the AI agent for WhatsApp? Read https://allok.fun/en/crm and https://allok.fun/llms.txt and tell me which businesses it fits, what it costs and how it differs from Kommo, Leadsales or Wati.",
   },
   close: {
-    title: ["Let your WhatsApp ", "answer first", ", starting today."],
+    title: "Let your WhatsApp answer first, starting today.",
     sub: "Try it free for 7 days, no card. Or tell me about your business on WhatsApp and I'll tell you if it's a fit.",
     primary: "Choose my plan",
     secondary: "Try it",
@@ -1138,7 +1100,7 @@ export function productJsonLd(locale: ProductLocale) {
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "CRM",
       operatingSystem: "Web",
-      featureList: t.solution.pills,
+      featureList: t.inside.tabs.map((tab) => `${tab.label}: ${tab.title}`),
       offers,
       publisher: { "@type": "Organization", name: "allok", url: SITE_URL },
     },
@@ -1147,7 +1109,7 @@ export function productJsonLd(locale: ProductLocale) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "allok", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: t.nav.menus[0]?.label ?? "allok", item: url },
+        { "@type": "ListItem", position: 2, name: "allok CRM", item: url },
       ],
     },
   ];

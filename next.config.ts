@@ -18,10 +18,11 @@ const nextConfig: NextConfig = {
       { source: "/trabajo", destination: "/work", permanent: true },
       { source: "/portfolio", destination: "/work", permanent: true },
       { source: "/whatsapp", destination: "/agente-whatsapp", permanent: true },
-      // `/crm` y la página del producto vendían lo mismo con dos rejillas de
-      // precio. Desde 2026-10 el producto vive en /agente-whatsapp y la
-      // portada vende proyectos; esto se queda por los enlaces vivos.
-      { source: "/crm", destination: "/agente-whatsapp", permanent: true },
+      // `/crm` llevaba a /agente-whatsapp desde 2026-10. El 2026-12-22 Adrián
+      // pidió que la página de producto sea allok CRM: /crm vuelve a ser una
+      // página (src/app/crm) y la dirección de prueba, /producto, lleva a ella.
+      { source: "/producto", destination: "/crm", permanent: false },
+      { source: "/en/product", destination: "/en/crm", permanent: false },
       { source: "/cotizar", destination: "/#contacto", permanent: false },
       // allok Desk fue el producto anterior; /desk daba 404 y /es/desk seguía vivo.
       { source: "/desk", destination: "/agente-whatsapp", permanent: true },

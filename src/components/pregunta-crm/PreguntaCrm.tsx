@@ -12,25 +12,31 @@ import "./pregunta-crm.css";
  */
 type Props = {
   locale?: PreguntaCrmLocale;
-  /** El rótulo de arriba; por defecto «Pregúntale a tu CRM». La página de producto lo numera. */
+  /** El rótulo de arriba. Sin él no hay rótulo: la página de producto no los usa. */
   kicker?: string;
+  /** Un título propio, en texto llano, en vez del de lib/pregunta-crm.ts. */
+  title?: string;
   /** El id del título, para el `aria-labelledby` de la sección que lo envuelve. */
   headingId?: string;
   tone?: "light" | "dark";
 };
 
-export default function PreguntaCrm({ locale = "es", kicker, headingId = "pc-titulo", tone = "light" }: Props) {
+export default function PreguntaCrm({ locale = "es", kicker, title, headingId = "pc-titulo", tone = "light" }: Props) {
   const t = PREGUNTA_CRM[locale];
   const b = t.box;
   const [lead, ...rest] = b.answer;
   return (
     <div className="pc" data-tone={tone}>
       <div className="pc-text">
-        <p className="pc-kicker">{kicker ?? t.label}</p>
+        {kicker ? <p className="pc-kicker">{kicker}</p> : null}
         <h2 id={headingId} className="pc-title">
-          {t.title[0]}
-          <em>{t.title[1]}</em>
-          {t.title[2]}
+          {title ?? (
+            <>
+              {t.title[0]}
+              <em>{t.title[1]}</em>
+              {t.title[2]}
+            </>
+          )}
         </h2>
         <p className="pc-sub">{t.sub}</p>
         <ul className="pc-points">

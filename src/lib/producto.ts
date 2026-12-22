@@ -25,6 +25,8 @@
  * sitio pensado para SEO y para cerrar; las manos 3D de fondo en la portada;
  * «Pregúntale a tu CRM» (el «Pregúntale a allok» de Inicio en el CRM); que
  * las IAs reconozcan allok; y el pie con «Suéltalo. Está en buenas manos.».
+ * Después, el mismo día: un solo cierre (el «Suéltalo» del pie duplicaba el
+ * cierre oscuro, así que se fue) y el botón del cierre dice «Pruébalo».
  */
 
 import { PLANS, type Plan } from "@/lib/plans";
@@ -154,14 +156,13 @@ export type ProductCopy = {
   ai: { label: string; title: string; body: string; prompt: string };
   close: { title: [string, string, string]; sub: string; primary: string; secondary: string; note: string };
   foot: {
-    closing: [string, string, string];
     tagline: string;
     made: string;
     columns: { title: string; links: { label: string; href: string }[] }[];
     legal: { label: string; href: string }[];
     rights: string;
   };
-  whatsapp: { plan: (name: string) => string; custom: string; talk: string; agent: string };
+  whatsapp: { plan: (name: string) => string; custom: string; agent: string };
 };
 
 const ES: ProductCopy = {
@@ -539,11 +540,10 @@ const ES: ProductCopy = {
     title: ["Que tu WhatsApp ", "conteste primero", ", desde hoy."],
     sub: "Pruébalo 7 días gratis, sin tarjeta. O cuéntame tu negocio por WhatsApp y te digo si es para ti.",
     primary: "Elegir mi plan",
-    secondary: "Hablar con Adrián",
+    secondary: "Pruébalo",
     note: "Sin contrato. Cancelas cuando quieras.",
   },
   foot: {
-    closing: ["Suéltalo. ", "Está en buenas manos", "."],
     tagline: "El agente de IA que atiende tu WhatsApp: contesta, agenda y anota cada venta.",
     made: "Hecho en Latinoamérica · atención en español e inglés",
     columns: [
@@ -597,7 +597,6 @@ const ES: ProductCopy = {
   whatsapp: {
     plan: (name) => `Hola, vengo de allok.fun. Quiero el plan ${name}.`,
     custom: "Hola, vengo de allok.fun. Quiero un proyecto a medida.",
-    talk: "Hola, Adrián. Vengo de la página de producto de allok. Mi negocio es: ",
     agent: "Hola, vengo de allok.fun. Quiero probar el agente de WhatsApp para mi negocio.",
   },
 };
@@ -977,11 +976,10 @@ const EN: ProductCopy = {
     title: ["Let your WhatsApp ", "answer first", ", starting today."],
     sub: "Try it free for 7 days, no card. Or tell me about your business on WhatsApp and I'll tell you if it's a fit.",
     primary: "Choose my plan",
-    secondary: "Talk to Adrián",
+    secondary: "Try it",
     note: "No contract. Cancel anytime.",
   },
   foot: {
-    closing: ["Let it go. ", "It's in good hands", "."],
     tagline: "The AI agent that handles your WhatsApp: it answers, books and logs every sale.",
     made: "Made in Latin America · support in Spanish and English",
     columns: [
@@ -1035,7 +1033,6 @@ const EN: ProductCopy = {
   whatsapp: {
     plan: (name) => `Hi, I found allok.fun. I'd like the ${name} plan.`,
     custom: "Hi, I found allok.fun. I'd like a custom project.",
-    talk: "Hi Adrián, I saw allok's product page. My business is: ",
     agent: "Hi, I found allok.fun. I'd like to try the WhatsApp agent for my business.",
   },
 };

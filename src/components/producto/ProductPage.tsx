@@ -348,7 +348,6 @@ const MOCKS: Record<TabId, (p: { t: ProductCopy }) => React.ReactElement> = {
 export default function ProductPage({ locale }: { locale: ProductLocale }) {
   const t = PRODUCT_COPY[locale];
   const plans = productPlans();
-  const talk = whatsappUrl(t.whatsapp.talk);
   const agent = whatsappUrl(t.whatsapp.agent);
   const trial = trialHref(locale);
   const login = `${CRM_APP_URL}/login`;
@@ -717,7 +716,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
               <a className="pd-btn is-light" href="#planes">
                 {t.close.primary}
               </a>
-              <a className="pd-btn is-outline-light" href={talk}>
+              <a className="pd-btn is-outline-light" href={trial}>
                 {t.close.secondary}
               </a>
             </div>
@@ -728,9 +727,6 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
 
       <footer className="pd-foot">
         <div className="pd-wrap">
-          <p className="pd-foot-closing">
-            <Lead parts={t.foot.closing} />
-          </p>
           <div className="pd-foot-grid">
             <div className="pd-foot-brand">
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}

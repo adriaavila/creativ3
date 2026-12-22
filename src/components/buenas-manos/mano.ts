@@ -42,8 +42,8 @@ in vec2 vUv; in vec3 vP; in mat2 vGiro; out vec4 o;
 uniform sampler2D uFoto; uniform sampler2D uNor; uniform mat3 uRot;
 uniform vec3 uLc; uniform vec3 uLn; uniform vec2 uLm; uniform vec3 uLcol; uniform float uLf; uniform float uBase; uniform float uAlfa; uniform float uMetal;
 void main(){
-  vec4 t=texture(uFoto,vUv); if(t.a<.004) discard;
-  vec3 c=t.rgb/t.a;
+  vec4 t=texture(uFoto,vUv,-.55); if(t.a<.004) discard;
+  vec3 c=t.rgb/t.a; // la foto va guardada en raíz: así las sombras no se pierden al comprimir
   vec2 g=texture(uNor,vUv).rg*2.-1.; g=vGiro*g;
   vec3 N=uRot*normalize(vec3(g,sqrt(max(.02,1.-dot(g,g)))));
   // punto más cercano de la pantalla: la luz es un rectángulo, no un foco
@@ -53,13 +53,15 @@ void main(){
   float sale=.38+.62*smoothstep(-.35,.8,dot(uLn,normalize(vP-uLc+uLn*70.)));
   float cae=1./(1.+pow(r/120.,1.7));
   float lam=max(0.,dot(N,L)*.72+.28);
-  vec3 foto=pow(c,vec3(1.9));
-  float lejos=smoothstep(980.,90.,r);
-  vec3 col=foto*(uBase*(.42+.58*lejos));
-  vec3 alb=mix(pow(c,vec3(1.25)),vec3(dot(c,vec3(.33)))*1.05+.04,uMetal);
+  vec3 foto=c*c;
+  // la luz del estudio cae de arriba y a la izquierda: marca nudillos y tendones, gire como gire la mano
+  float k=dot(N,normalize(vec3(-.22,-.78,.58)));
+  vec3 col=foto*uBase*(.80+.42*smoothstep(-.1,.95,k));
+  col+=foto*vec3(1.,.97,.93)*pow(max(0.,k),22.)*mix(.22,.55,uMetal)*uBase;
+  vec3 alb=mix(foto*1.25+c*.10,vec3(dot(foto,vec3(.33)))*1.5+.03,uMetal);
   col+=alb*uLcol*(lam*cae*sale*uLf);
   vec3 H=normalize(L+vec3(0.,0.,1.));
-  col+=uLcol*pow(max(0.,dot(N,H)),mix(26.,70.,uMetal))*cae*sale*uLf*mix(.10,.75,uMetal);
+  col+=uLcol*pow(max(0.,dot(N,H)),mix(26.,70.,uMetal))*cae*sale*uLf*mix(.07,.6,uMetal);
   float a=t.a*uAlfa; o=vec4(col*a,a);
 }`;
 
@@ -86,10 +88,10 @@ export function rot3(rx: number, ry: number, rz: number): M3 {
   return [cy * cz + sy * sx * sz, cx * sz, -sy * cz + cy * sx * sz, -cy * sz + sy * sx * cz, cx * cz, sy * sz + cy * sx * cz, sy * cx, -sx, cy * cx];
 }
 
-export async function crearMano(gl: WebGL2RenderingContext, base: string, tam: "1x" | "2x", metal: number) {
+export async function crearMano(gl: WebGL2RenderingContext, base: string, metal: number) {
   const [d, foto, nor] = await Promise.all([
     fetch(`${base}.json`).then((r) => (r.ok ? (r.json() as Promise<Datos>) : Promise.reject(new Error(`${base}: ${r.status}`)))),
-    imagen(`${base}-${tam}.webp`),
+    imagen(`${base}-1x.webp`),
     imagen(`${base}-n.webp`),
   ]);
   const { p, u } = programa(gl, VS, FS);
@@ -106,7 +108,7 @@ export async function crearMano(gl: WebGL2RenderingContext, base: string, tam: "
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(d.tri), gl.STATIC_DRAW);
   gl.bindVertexArray(null);
-  const tFoto = textura(gl, foto);
+  let tFoto = textura(gl, foto);
   const tNor = textura(gl, nor, false);
 
   const mats: Afin[] = [[1, 0, 0, 1, 0, 0]];
@@ -114,6 +116,13 @@ export async function crearMano(gl: WebGL2RenderingContext, base: string, tam: "
   const ultimo = d.huesos.reduce((k, h, i) => (h[0].startsWith("base") ? i + 1 : k), 0);
 
   return {
+    /** Cambia la foto por la del doble de tamaño. Se pide cuando la mano ya se está moviendo. */
+    async afinar() {
+      const grande = await imagen(`${base}-2x.webp`);
+      if (gl.isContextLost()) return;
+      gl.deleteTexture(tFoto);
+      tFoto = textura(gl, grande);
+    },
     pintar(ang: Angulos, c: Colocacion, l: Luz, vista: { w: number; h: number; f: number; cx: number; cy: number }, alfa = 1) {
       d.huesos.forEach(([n, padre, x, y], i) => {
         mats[i + 1] = mul(mats[padre]!, gira(ang[n] ?? 0, x, y));

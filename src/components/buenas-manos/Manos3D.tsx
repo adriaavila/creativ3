@@ -5,7 +5,7 @@ import type { App, Escena } from "./escena";
 
 /**
  * El escenario fijo de la portada. Las secciones pasan por encima con scroll normal; aquí solo se
- * mira cuál está en el centro y se le pide a las manos que giren el celular hasta esa app.
+ * mira cuál está en el centro y cuánto del dibujo se ha recorrido, y se le pide eso a las manos.
  *
  * Sin WebGL, con ahorro de datos o con movimiento reducido no se carga nada: la página se queda en
  * su versión quieta, con la foto de cada pantalla en su sección.
@@ -13,19 +13,22 @@ import type { App, Escena } from "./escena";
 type Props = {
   apps: App[];
   espalda: string;
-  /** El id del contenedor cuyas secciones `[data-panel]` marcan qué se sostiene. */
+  /** El id del contenedor: sus secciones `[data-panel]` son las apps y `[data-lapiz]`, el dibujo. */
   pista: string;
-  /** Espera a que se vea para cargar y soltar el símbolo (el cierre de la página). */
-  alVer?: boolean;
+  /** El cierre de la página: espera a que se vea para cargar, y las manos van grandes, de fondo. */
+  pie?: boolean;
 };
 
-/** `#1f4bff` a [0..1]: el punto toma el color de acento de la página, que vive en el CSS. */
+/** Quien quiera una descarga de rayos la pide con este evento sobre la pista. */
+export const DESCARGA = "bm-descarga";
+
+/** `#1f4bff` a [0..1]: el color de acento vive en el CSS. */
 function acento(el: HTMLElement): [number, number, number] {
   const n = parseInt(getComputedStyle(el).getPropertyValue("--acento").trim().slice(1), 16);
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
-export default function Manos3D({ apps, espalda, pista, alVer = false }: Props) {
+export default function Manos3D({ apps, espalda, pista, pie = false }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -33,7 +36,7 @@ export default function Manos3D({ apps, espalda, pista, alVer = false }: Props) 
     const raiz = document.getElementById(pista);
     if (!canvas || !raiz) return;
     const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const red = (navigator as { connection?: { saveData?: boolean } }).connection;
+    const red = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
     const parar = () => void (raiz.dataset.modo = "quieto");
     if (quieto.matches || red?.saveData) return parar();
 
@@ -43,20 +46,31 @@ export default function Manos3D({ apps, espalda, pista, alVer = false }: Props) 
     let antes = 0;
     let ultimo = performance.now();
     let cerca = true;
-    const secciones = [...raiz.querySelectorAll<HTMLElement>("[data-panel]")];
+    const paneles = [...raiz.querySelectorAll<HTMLElement>("[data-panel]")];
+    const lapiz = raiz.querySelector<HTMLElement>("[data-lapiz]");
+    const pasos = lapiz?.querySelector<HTMLElement>("[data-pasos]");
 
     const cuadro = (ahora: number) => {
       raf = 0;
       if (!escena || !vivo) return;
+      const pasado = (ahora - ultimo) / 1000;
+      const sigue = cerca && !document.hidden;
+      // Quietas y con los rayos encendidos alcanza con la mitad de los cuadros.
+      if (pasado > 7.5 && antes && ahora - antes < 30 && sigue) return void (raf = requestAnimationFrame(cuadro));
       const dt = Math.min(0.05, antes ? (ahora - antes) / 1000 : 1 / 60);
       antes = ahora;
-      // Las manos respiran unos segundos después del último gesto y luego descansan.
-      const pasado = (ahora - ultimo) / 1000;
-      escena.vivir(Math.max(0, Math.min(1, (7 - pasado) / 2)));
+      escena.vivir(Math.max(escena.encendida() ? 0.5 : 0, Math.min(1, (7 - pasado) / 2)));
       const energia = escena.cuadro(dt);
       const [r, g, b] = escena.color();
       raiz.style.setProperty("--luz", `rgb(${Math.round(r * 255)} ${Math.round(g * 255)} ${Math.round(b * 255)})`);
-      if (cerca && !document.hidden && (energia > 0.05 || pasado < 7.5)) raf = requestAnimationFrame(cuadro);
+      if (lapiz && pasos) {
+        const l = escena.lapiz();
+        pasos.style.transform = `translate3d(${(-l.camara).toFixed(1)}px,0,0)`;
+        const n = `${Math.min(4, Math.ceil((l.tramo + (l.tramo % 2 ? 0 : l.t > 0.55 ? 1 : 0)) / 2))}`;
+        if (lapiz.dataset.paso !== n) lapiz.dataset.paso = n;
+        lapiz.toggleAttribute("data-cierra", l.tramo === 9 && l.t > 0.12);
+      }
+      if (sigue && (energia > 0.05 || pasado < 7.5 || escena.encendida())) raf = requestAnimationFrame(cuadro);
       else antes = 0;
     };
     const despierta = () => {
@@ -65,18 +79,21 @@ export default function Manos3D({ apps, espalda, pista, alVer = false }: Props) 
     };
     const mirar = () => {
       const alto = window.innerHeight;
-      let mejor = 0;
-      let d = Infinity;
-      secciones.forEach((s, i) => {
-        const caja = s.getBoundingClientRect();
-        const centro = Math.abs((caja.top + caja.bottom) / 2 - alto / 2);
-        if (centro < d) {
-          d = centro;
-          mejor = i;
-        }
-      });
-      secciones.forEach((s, i) => s.toggleAttribute("data-activo", i === mejor));
-      escena?.ir(mejor);
+      // Manda el último panel que ya pasó la mitad de la pantalla.
+      let activo = 0;
+      paneles.forEach((s, i) => s.getBoundingClientRect().top <= alto / 2 && (activo = i));
+      let p = apps.length ? 1 : 0; // sin apps no hay dibujo que recorrer: solo el símbolo
+      if (lapiz) {
+        const c = lapiz.getBoundingClientRect();
+        const antesala = alto * 0.35;
+        p = Math.min(1, Math.max(0, (antesala - c.top) / (c.height - alto + antesala)));
+        lapiz.toggleAttribute("data-entra", c.top < alto * 0.3);
+        lapiz.style.setProperty("--salto", `${escena?.lapiz().salto ?? 0}px`);
+      }
+      paneles.forEach((s, i) => s.toggleAttribute("data-activo", i === activo));
+      escena?.dibujar(p);
+      // Panel 0 = el símbolo, panel 1 = el dibujo. Con la línea terminada ya aparece la primera app.
+      escena?.ir(lapiz ? Math.max(activo - 1, p >= 0.999 ? 1 : 0) : 0);
       const caja = raiz.getBoundingClientRect();
       cerca = caja.bottom > 0 && caja.top < alto;
       despierta();
@@ -87,10 +104,13 @@ export default function Manos3D({ apps, espalda, pista, alVer = false }: Props) 
       despierta();
     };
     const toca = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest("a, button")) return;
-      const lejos = Math.abs(e.clientX - window.innerWidth / 2) > Math.min(220, window.innerWidth * 0.3);
-      if (lejos) return;
+      if ((e.target as HTMLElement).closest("a, button, input, label")) return;
+      if (Math.abs(e.clientX - window.innerWidth / 2) > Math.min(220, window.innerWidth * 0.3)) return;
       escena?.girar();
+      despierta();
+    };
+    const descarga = (e: Event) => {
+      escena?.descarga((e as CustomEvent<number>).detail || 1.8);
       despierta();
     };
     const perdido = (e: Event) => {
@@ -101,8 +121,8 @@ export default function Manos3D({ apps, espalda, pista, alVer = false }: Props) 
 
     const arrancar = async () => {
       const { crearEscena } = await import("./escena");
-      const bajo = !alVer && window.scrollY > window.innerHeight * 0.5;
-      const e = await crearEscena(canvas, { base: "/hero/3d", apps, espalda, punto: acento(raiz), entrada: !bajo });
+      const bajo = !pie && window.scrollY > window.innerHeight * 0.5;
+      const e = await crearEscena(canvas, { base: "/hero/manos", apps, espalda, punto: acento(raiz), entrada: !bajo, pie });
       if (!vivo) return e.soltar();
       escena = e;
       raiz.dataset.modo = "vivo";
@@ -110,17 +130,21 @@ export default function Manos3D({ apps, espalda, pista, alVer = false }: Props) 
       window.addEventListener("resize", mirar);
       window.addEventListener("pointermove", apunta, { passive: true });
       raiz.addEventListener("click", toca);
+      raiz.addEventListener(DESCARGA, descarga);
       document.addEventListener("visibilitychange", despierta);
       canvas.addEventListener("webglcontextlost", perdido);
       mirar();
+      void e.apps().then(despierta, () => undefined);
+      // Las fotos grandes llegan después, sin frenar la entrada, y no en redes lentas.
+      if (!/2g|3g/.test(red?.effectiveType ?? "")) window.setTimeout(() => vivo && e.afinar().then(despierta, () => undefined), 1400);
     };
     let mira: IntersectionObserver | undefined;
-    if (alVer) {
+    if (pie) {
       mira = new IntersectionObserver(([x]) => {
         if (!x?.isIntersecting) return;
         mira?.disconnect();
         arrancar().catch(parar);
-      }, { rootMargin: "0px 0px -35% 0px" });
+      }, { rootMargin: "0px 0px -20% 0px" });
       mira.observe(raiz);
     } else arrancar().catch(parar);
 
@@ -133,10 +157,11 @@ export default function Manos3D({ apps, espalda, pista, alVer = false }: Props) 
       window.removeEventListener("resize", mirar);
       window.removeEventListener("pointermove", apunta);
       raiz.removeEventListener("click", toca);
+      raiz.removeEventListener(DESCARGA, descarga);
       document.removeEventListener("visibilitychange", despierta);
       canvas.removeEventListener("webglcontextlost", perdido);
     };
-  }, [apps, espalda, pista, alVer]);
+  }, [apps, espalda, pista, pie]);
 
   return (
     <div className="bm-riel" aria-hidden="true">

@@ -2052,43 +2052,15 @@ body:has(.pd) {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding: clamp(72px, 10vw, 128px) 0 28px;
+  padding: clamp(48px, 6vw, 72px) 0 28px;
   background: #0b0d0e;
   color: rgb(255 255 255 / 0.7);
   border-top: 1px solid rgb(255 255 255 / 0.08);
-}
-.pd-foot::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -320px;
-  z-index: -1;
-  width: 1200px;
-  height: 640px;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgb(31 75 255 / 0.2), transparent);
-  pointer-events: none;
-}
-.pd-foot-closing {
-  max-width: 13ch;
-  font-size: clamp(46px, 8.4vw, 120px);
-  line-height: 0.96;
-  letter-spacing: -0.05em;
-  font-weight: 600;
-  color: #fff;
-  text-wrap: balance;
-}
-.pd-foot-closing em {
-  color: #a9bbff;
-  letter-spacing: -0.03em;
 }
 .pd-foot-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
   gap: 32px;
-  margin-top: clamp(56px, 8vw, 96px);
-  padding-top: 40px;
-  border-top: 1px solid rgb(255 255 255 / 0.1);
 }
 .pd .pd-foot-mark {
   display: inline-block;

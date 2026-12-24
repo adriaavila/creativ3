@@ -7,13 +7,17 @@ import MetaPixel from "@/components/analytics/MetaPixel";
 import "./globals.css";
 import { siteJsonLd } from "@/lib/seo";
 import { PORTFOLIO_PROJECTS } from "@/lib/projects";
-import { headers } from "next/headers";
 
+// Sin precarga: la portada y /work (el sistema `.ak`) solo pintan con Geist, y precargadas estas dos
+// eran 50 KB que en Slow 4G le quitaban ancho de banda al CSS antes del primer pintado. Las páginas que sí
+// las usan las siguen teniendo (el @font-face y la variable van en <html>): el navegador las pide al
+// encontrar el primer texto que las usa, con `swap` y el respaldo ajustado de next/font.
 const jetbrains = JetBrains_Mono({
   weight: ["300", "400", "500"],
   subsets: ["latin"],
   variable: "--font-jetbrains",
   display: "swap",
+  preload: false,
 });
 
 // The macro voice of the portfolio: one weight, uppercase, set enormous.
@@ -24,6 +28,7 @@ const archivo = Archivo_Black({
   subsets: ["latin"],
   variable: "--font-archivo",
   display: "swap",
+  preload: false,
 });
 
 // The one grotesque, at every size, on the site and in the product.
@@ -44,63 +49,72 @@ const SHIPPED = PORTFOLIO_PROJECTS.filter((p) => p.status === "launched").length
 export const metadata: Metadata = {
   metadataBase: new URL("https://allok.fun"),
   title: {
-    default: "allok — software que atiende, vende y deja registro",
+    default: "allok · Adrián Ávila",
     // La casa firma todas las páginas. El portafolio es la sección de allok
     // donde manda Adrian, no un sitio aparte.
     template: "%s | allok",
   },
   description:
-    "allok construye software comercial: REI, el CRM de WhatsApp para inmobiliarias; Vocero, agentes de WhatsApp a medida; y la agencia que diseña, programa y despliega el resto.",
+    "Adrián Ávila, AI engineer and artist. allok is his studio: websites, systems and AI agents, designed, built and shipped by the same hands.",
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : undefined,
   keywords: [
-    "CRM de WhatsApp",
-    "WhatsApp Business API",
-    "agente de WhatsApp",
-    "software para inmobiliarias",
-    "automatización con IA",
-    "desarrollo web a medida",
+    "AI engineer",
+    "AI agents",
+    "WhatsApp AI agent",
+    "AI automation",
+    "custom software",
+    "creative developer",
     "Next.js",
     "allok",
     "Adrian Avila Molina",
   ],
   openGraph: {
-    title: "allok — software que atiende, vende y deja registro",
+    title: "Hi, I'm Adrián · allok",
     description:
-      `${SHIPPED} sistemas en producción. Un CRM de WhatsApp, agentes a medida y la agencia que construye el resto — diseño, código y despliegue por el mismo par de manos.`,
+      `${SHIPPED} systems in production. Websites, systems and AI agents, designed, built and shipped by the same hands.`,
     url: "https://allok.fun",
     siteName: "allok",
-    locale: "es",
+    locale: "en",
     type: "website",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "allok — software que atiende, vende y deja registro",
+        // Describe la imagen (app/opengraph-image.tsx): el titular y la línea de la portada.
+        alt: "I never lift the pen. Adrián Ávila: websites, systems and AI agents.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "allok — software que atiende, vende y deja registro",
+    title: "Hi, I'm Adrián · allok",
     description:
-      `${SHIPPED} sistemas en producción. Diseño, frontend, backend y despliegue, con los agentes haciendo la mitad aburrida.`,
+      `${SHIPPED} systems in production. Design, frontend, backend and deploy, with agents doing the boring half.`,
     images: ["/opengraph-image"],
   },
 };
 
-export default async function RootLayout({
+// allok.fun está en español en la raíz y en inglés bajo /en (Adrián, 2026-12-22). El HTML sale en
+// español, que es lo que Google lee en casi todas las páginas, y este script pone `lang="en"` en las
+// secciones que están en inglés.
+const SECCIONES_EN_INGLES = ["en", "projects", "sign-in"];
+
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Nadie pone esta cabecera hoy (no hay middleware), así que el valor por
-  // defecto es el que sale en todas las páginas — y la casa habla español.
-  const locale = (await headers()).get("x-allok-locale") === "en" ? "en" : "es";
+  // Leer la petición aquí (headers/cookies) vuelve dinámico todo el sitio: cada visita sería una función
+  // en Vercel. Por eso el idioma se corrige en el navegador, antes de pintar.
+  const setLang = `if(${JSON.stringify(SECCIONES_EN_INGLES)}.includes(location.pathname.split("/")[1]))document.documentElement.lang="en"`;
   return (
-    <html lang={locale} className={`${jetbrains.variable} ${geist.variable} ${archivo.variable}`}>
+    <html lang="es" suppressHydrationWarning className={`${jetbrains.variable} ${geist.variable} ${archivo.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: setLang }} />
+      </head>
       <body className="relative min-h-screen overflow-x-hidden antialiased">
         <script
           type="application/ld+json"

@@ -1,0 +1,38 @@
+/* Las páginas del agente: por tipo de negocio y por alternativa. Sobre el molde de las historias. */
+.ag-abre { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 110px); align-items: center; padding-inline: max(var(--pen-gutter), (100% - 1416px) / 2); }
+.ag-abre > * { margin-inline: 0 !important; }
+.ag-abre .bm-h1 { font-size: clamp(42px, 5.6vw, 92px); }
+.bm-abre .ag-baja { max-width: 1416px; }
+.bm-abre p.ag-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.ag-chat { margin: 0; justify-self: end; width: 100%; max-width: 520px; }
+.ag-chat figcaption { color: var(--humo); font-size: 16px; }
+.ag-chat ol { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.ag-chat li { justify-self: start; max-width: 86%; padding: 13px 18px; border-radius: 20px 20px 20px 5px; background: #22272a; font-size: 17px; line-height: 1.4; }
+.ag-chat li[data-de="allok"] { justify-self: end; border-radius: 20px 20px 5px; background: var(--acento); color: #fff; }
+.ag-hace b { display: block; font-weight: 600; }
+.ag-hace span { display: block; margin-top: 4px; color: var(--pen-ink-60); }
+.bm-relato section > .ag-dice { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; letter-spacing: -0.015em; max-width: 46ch; }
+.ag-preguntas { padding-bottom: 0; }
+.ag-preguntas .bm-h2 { grid-column: 1 / -1; }
+.ag-tabla { padding-bottom: 0; }
+.ag-tabla table { margin-top: 0; }
+.bm-antes.ag-tabla tbody th { width: 30%; padding: clamp(16px, 1.7vw, 26px) 24px clamp(16px, 1.7vw, 26px) 0; border-top: 1.5px solid var(--noche); vertical-align: top; font-size: 17px; }
+.bm-antes.ag-tabla td { width: 35%; }
+.bm-antes.ag-tabla thead th:last-child { color: var(--noche); }
+.ag-fuente { margin-top: 26px !important; color: var(--pen-ink-60); font-size: 16px; }
+.ag-fuente a { text-decoration: underline; text-underline-offset: 4px; }
+/* Los costos de Meta, en /precio. */
+.ag-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 7vw, 120px); align-items: end; margin-top: clamp(32px, 4vw, 60px); }
+.ag-meta label { display: flex; justify-content: space-between; gap: 20px; font-size: 18px; }
+.ag-meta label + input { width: 100%; height: 44px; margin: 0 0 18px; accent-color: var(--acento); cursor: pointer; }
+.ag-meta output { display: block; font-size: clamp(64px, 10vw, 168px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 500; }
+.ag-meta p { margin-top: 14px; color: var(--pen-ink-60); font-size: 17px; }
+@media (max-width: 760px) {
+  .ag-abre, .ag-meta { grid-template-columns: minmax(0, 1fr); }
+  .ag-abre .bm-h1 { font-size: clamp(38px, 11vw, 54px); }
+  .ag-chat { justify-self: start; }
+  .bm-antes.ag-tabla tbody th { display: block; width: auto; padding: 18px 0 0; }
+  .bm-antes.ag-tabla td { width: auto; border: 0; padding-block: 6px 0; font-size: 19px; }
+  .bm-antes.ag-tabla td + td { padding-bottom: 18px; }
+  .bm-antes.ag-tabla td::before { content: attr(data-quien) ": "; color: var(--pen-ink-60); font-weight: 400; }
+}

@@ -31,18 +31,22 @@
  * diferencia que el código no hace.
  */
 
-/** La app del CRM: ahí se registra el negocio y ahí se cobra. */
-
 import { whatsappUrl } from "@/lib/contact";
-export const CRM_APP_URL = "https://whatsapp.allok.fun";
+import { CRM_APP_URL } from "@/lib/crm-app";
+
+/** La app del CRM: ahí se registra el negocio y ahí se cobra (definida en crm-app.ts). */
+export { CRM_APP_URL };
+
+/** Los planes de suscripción tal como los nombra la app del CRM. */
+export type AppPlan = "basic" | "pro" | "equipo";
 
 export type Plan = {
   key: string;
   /**
-   * El plan tal como lo nombra la app (`basic` | `pro`), o `null` cuando no es
-   * una suscripción de autoservicio y se conversa por WhatsApp.
+   * El plan tal como lo nombra la app (`basic` | `pro` | `equipo`), o `null`
+   * cuando no es una suscripción de autoservicio y se conversa por WhatsApp.
    */
-  appPlan: "basic" | "pro" | null;
+  appPlan: AppPlan | null;
   name: string;
   /** Lo que se lee bajo el nombre, en una línea. */
   kicker: string;
@@ -60,6 +64,15 @@ export type Plan = {
   features: string[];
   /** Los 7 días de prueba de Completo salen de `trialDaysForPlan` en la app. */
   trialDays?: number;
+  /**
+   * Dólares al año pagando por adelantado: 10 meses por 12 (2 meses gratis,
+   * Adrian aprobó la escalera el 2026-12-19). Los precios existen en Stripe.
+   */
+  yearlyPrice?: number;
+  /** Personas en la misma bandeja: el cupo que cierra la app (`seats` en `saas-plans.ts` del CRM). */
+  seats?: number;
+  /** Respuestas del agente al mes (`monthlyReplies` en el CRM; aviso al 80 %). */
+  monthlyReplies?: number;
   /** Adónde va el botón cuando no hay autoservicio. */
   talkTo?: string;
   /** Sigue existiendo en la app y en los mensajes de venta, pero la web no lo muestra. */
@@ -100,7 +113,7 @@ export function trialNote(plan: Plan): string | null {
     // que los días vivan en un solo lugar de este repo.
     const trial = PLANS.find((p) => p.appPlan === "pro");
     if (trial?.trialDays) {
-      return `${trial.trialDays} días gratis del plan ${trial.name}. Después eliges tu plan.`;
+      return `${trial.trialDays} días gratis, sin tarjeta.`;
     }
   }
   return plan.trialDays ? `${plan.trialDays} días de prueba` : null;
@@ -112,10 +125,9 @@ export function trialNote(plan: Plan): string | null {
  * cuando el mensaje coincide exacto con una frase de activación.
  */
 export function planCta(plan: Plan): { href: string; label: string } {
-  if (isSelfServe() && plan.appPlan) {
-    // Completo es el plan que se paga desde la web: `pagar=1` deja marcado
-    // «pagar ahora» en el registro del CRM (`register-form.tsx` en vocero-crm).
-    return { href: registerUrl(plan.appPlan, { payNow: plan.appPlan === "pro" }), label: "Crear mi cuenta" };
+  if (isSelfServe() && plan.appPlan && soldPlans().includes(plan.appPlan)) {
+    // Todos entran por la prueba; pagar ahora sigue en el registro del CRM.
+    return { href: registerUrl(plan.appPlan), label: "Crear mi cuenta" };
   }
   return {
     href: whatsappUrl(plan.talkTo ?? `Hola, vengo de allok.fun. Quiero el plan ${plan.name}.`),
@@ -180,7 +192,7 @@ export function headerNav<T extends { href: string; label: string }>(nav: readon
  * secas). `payNow` agrega `pagar=1`, que el registro del CRM lee para dejar
  * preseleccionado «pagar ahora».
  */
-export function registerUrl(appPlan?: "basic" | "pro", opts: { payNow?: boolean } = {}): string {
+export function registerUrl(appPlan?: AppPlan, opts: { payNow?: boolean } = {}): string {
   if (!appPlan) return `${CRM_APP_URL}/register`;
   return `${CRM_APP_URL}/register?plan=${appPlan}${opts.payNow ? "&pagar=1" : ""}`;
 }
@@ -199,60 +211,101 @@ export const PLANS: Plan[] = [
     name: "Esencial",
     kicker: "Para empezar hoy",
     price: 49,
+    // Oculto desde el 2026-10-05; vuelve a la web con la escalera que Adrian aprobó el 2026-12-19.
+    yearlyPrice: 490,
+    seats: 1,
+    monthlyReplies: 1_000,
     period: "mes",
     featured: false,
-    // Decisión de Adrian, 2026-10-05: la web vende solo Completo ($99) + puesta en marcha (desde $199; a medida desde $499).
-    hidden: true,
     line: "Que nadie se quede sin respuesta.",
     features: [
       "Tu número de siempre, sin cambiar nada",
       "Contesta fuera de tu horario con lo que de verdad vendes",
       "Una bandeja donde queda toda la conversación",
       "Ficha del cliente y su historial",
-      "Pruébalo antes de soltarlo con clientes reales",
+      "1 persona y hasta 1.000 respuestas del agente al mes",
+      "Lo configuras tú: pruébalo antes de soltarlo con clientes reales",
     ],
   },
   {
     key: "completo",
     appPlan: "pro",
     name: "Completo",
-    kicker: "El que elige casi todo el mundo",
+    // Adrian, 2026-11-11: sin «El que elige casi todo el mundo» ni «Más elegido» mientras no haya clientes que lo respalden.
+    kicker: "Para negocios de servicios",
     price: 99,
+    yearlyPrice: 990,
+    seats: 3,
+    monthlyReplies: 3_000,
     period: "mes",
     featured: true,
-    // ponytail: sin prueba en la web por ahora (Adrian, 2026-10-05: vender con entrada de US$199).
-    // El registro del CRM sigue dando 7 días; volver = `trialDays: 7`.
+    // Adrian, 2026-11-10: la prueba se muestra en la web (antes oculta desde el 2026-10-05).
+    trialDays: 7,
     line: "Cuando la consulta ya vale plata.",
     features: [
       "Tu número de siempre, sin cambiar nada",
       "Una bandeja con toda la conversación y la ficha del cliente",
       "Tus ventas en etapas, de la consulta al cliente",
       "Agenda citas y las confirma solo",
-      "Tu equipo entero en la misma bandeja",
+      "Hasta 3 personas de tu equipo en la misma bandeja",
       "Responde todo el día, también dentro de tu horario",
+      "Hasta 3.000 respuestas del agente al mes",
+      "Te lo configuro yo, gratis, y tienes 30 días de garantía",
+    ],
+  },
+  {
+    key: "equipo",
+    appPlan: "equipo",
+    name: "Equipo",
+    kicker: "Para la recepción entera",
+    price: 199,
+    yearlyPrice: 1_990,
+    seats: 8,
+    monthlyReplies: 10_000,
+    period: "mes",
+    featured: false,
+    line: "Cuando el WhatsApp lo atiende un equipo, no una persona.",
+    // Solo lo que el CRM cierra por plan (cupo y tope); Cobros y anuncios son banderas de despliegue, no del plan.
+    features: [
+      "Todo lo de Completo",
+      "Hasta 8 personas en la misma bandeja",
+      "Hasta 10.000 respuestas del agente al mes",
+      "Una revisión al mes de lo que tu agente no supo contestar",
     ],
   },
   {
     key: "a-medida",
     appPlan: null,
     name: "A tu medida",
-    kicker: "Tu propio servidor",
-    price: 499,
-    period: "mes",
+    // Adrian, 2026-12-19: «desde $500 proyectos a medida». Se cobra por proyecto, no al mes.
+    kicker: "Proyectos a medida",
+    price: 500,
+    period: null,
     from: true,
     featured: false,
-    line: "Tu instalación, tu dominio, tus reglas.",
+    line: "Lo que tu operación necesita, construido para ti. Sabes el precio antes de empezar.",
     features: [
-      "allok corriendo en el servidor de tu empresa",
-      "Tu dominio y tu marca de punta a punta",
-      "Integramos con lo que ya usas",
+      "El agente conectado a tu sistema y a tus datos",
       "Flujos y herramientas hechos para tu operación",
-      "Canal directo con quien lo construyó",
+      "En tu servidor, con tu dominio y tu marca, si lo necesitas",
+      "Empieza con un diagnóstico gratis",
+      "Canal directo con quien lo construye",
     ],
     talkTo:
-      "Hola, vengo de allok.fun. Quiero allok a medida, en el servidor de mi empresa.",
+      "Hola, vengo de allok.fun. Quiero un proyecto a medida.",
   },
 ];
+
+/**
+ * Los planes que el registro del CRM ya cobra solo. Espejo de `SAAS_PLANS` en
+ * vocero-crm (por defecto solo `pro`). Mientras Esencial y Equipo no estén
+ * encendidos allá, su botón lleva a WhatsApp y Adrian los activa a mano.
+ * Encender: `NEXT_PUBLIC_SOLD_PLANS=basic,pro,equipo` y redesplegar.
+ */
+export function soldPlans(): AppPlan[] {
+  const raw = process.env.NEXT_PUBLIC_SOLD_PLANS ?? "pro";
+  return raw.split(",").map((x) => x.trim()).filter((x): x is AppPlan => x === "basic" || x === "pro" || x === "equipo");
+}
 
 /** Los planes que muestra la web (`/`, `/rei`). */
 export const SHOWN_PLANS = PLANS.filter((p) => !p.hidden);
@@ -309,7 +362,7 @@ export const FROM_PRICE = Math.min(
 export function priceLabel(plan: Plan): { amount: string; unit: string } {
   return {
     amount: `${plan.from ? "desde " : ""}$${plan.price}`,
-    unit: plan.period ? "USD al mes" : "USD una vez",
+    unit: plan.period ? "USD al mes" : plan.appPlan ? "USD una vez" : "USD por proyecto",
   };
 }
 

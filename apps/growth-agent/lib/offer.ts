@@ -5,14 +5,16 @@
  */
 export const INVITE_PHRASE = "Hola, vengo de allok.fun. Quiero probar el agente en mi WhatsApp.";
 /** El link que abre el WhatsApp de allok (…3684) con la frase que despierta al agente. Codificado: un espacio corta el link en WhatsApp. */
-export const INVITE_URL = `https://wa.me/584220023684?text=${encodeURIComponent(INVITE_PHRASE)}`;
+export const INVITE_URL = `https://wa.me/13479745199?text=${encodeURIComponent(INVITE_PHRASE)}`;
 
 export const OFFER = {
   product: "Un agente de WhatsApp que contesta, califica y agenda, con el CRM detrás",
   setup: { name: "Puesta en marcha", price: 199 },
   plans: [
+    { name: "Esencial", price: 49, period: "mes" },
     { name: "Completo", price: 99, period: "mes" },
-    { name: "A tu medida", price: 499, period: "mes", from: true },
+    { name: "Equipo", price: 199, period: "mes" },
+    { name: "A tu medida", price: 500, period: "proyecto", from: true },
   ],
 } as const;
 

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { CRM_APP_URL, FROM_PRICE, PLANS, SETUP_SERVICE, closingOffer, headerCta, headerNav, heroCta, isSelfServe, metaMonthlyCost, planCta, priceLabel, registerUrl, trialNote, usd } from "./plans";
+import { soldPlans, CRM_APP_URL, FROM_PRICE, PLANS, SETUP_SERVICE, closingOffer, headerCta, headerNav, heroCta, isSelfServe, metaMonthlyCost, planCta, priceLabel, registerUrl, trialNote, usd } from "./plans";
 
 test("el tramo gratis de Meta deja el costo en cero", () => {
   // 200 consultas × 5 respuestas = 1.000 mensajes, justo el límite gratis.
@@ -43,7 +43,8 @@ test("usd muestra centavos sólo cuando cambian la decisión", () => {
 test("el «desde» sólo aparece donde el precio es un piso", () => {
   const medida = PLANS.find((p) => p.key === "a-medida")!;
   const completo = PLANS.find((p) => p.key === "completo")!;
-  assert.equal(priceLabel(medida).amount, "desde $499");
+  assert.equal(priceLabel(medida).amount, "desde $500");
+  assert.equal(priceLabel(medida).unit, "USD por proyecto");
   assert.equal(priceLabel(completo).amount, "$99");
 });
 
@@ -51,7 +52,7 @@ test("FROM_PRICE ignora lo que no se contrata solo", () => {
   // El plan a medida cuesta más y no tiene autoservicio: si entrara en el
   // mínimo, la página seguiría diciendo 99 — pero si algún día fuera más
   // barato que un plan, la frase «desde» mentiría.
-  assert.equal(FROM_PRICE, 99, "Esencial ($49) está oculto: no cuenta para el «desde»");
+  assert.equal(FROM_PRICE, 49, "Esencial ($49) volvió a la web con la escalera del 2026-12-19");
   assert.ok(PLANS.every((p) => (p.appPlan === null) === (p.talkTo !== undefined)));
 });
 
@@ -61,6 +62,8 @@ test("la puesta en marcha cobra lo que dice la página", () => {
 
 /** Corre `fn` con el autoservicio encendido (`"true"`), apagado (`undefined`) o con otro valor. */
 function withSelfServe<T>(value: string | undefined, fn: () => T): T {
+  // Estas pruebas miran el autoservicio con toda la escalera encendida en el CRM.
+  process.env.NEXT_PUBLIC_SOLD_PLANS ??= "basic,pro,equipo";
   const before = process.env.NEXT_PUBLIC_SELF_SERVE;
   if (value === undefined) delete process.env.NEXT_PUBLIC_SELF_SERVE;
   else process.env.NEXT_PUBLIC_SELF_SERVE = value;
@@ -86,7 +89,7 @@ test("el autoservicio nace apagado: sin la variable (o con otro valor) nada camb
       }
       // Como antes: solo Completo lleva su prueba.
       assert.equal(trialNote(PLANS.find((p) => p.key === "esencial")!), null);
-      assert.equal(trialNote(PLANS.find((p) => p.key === "completo")!), null, "sin prueba en la web por ahora");
+      assert.equal(trialNote(PLANS.find((p) => p.key === "completo")!), "7 días de prueba");
     });
   }
 });
@@ -97,10 +100,8 @@ test("NEXT_PUBLIC_SELF_SERVE=true: cada plan de suscripción lleva al registro d
     for (const plan of PLANS) {
       const { href, label } = planCta(plan);
       if (plan.appPlan) {
-        // Completo llega con «pagar ahora» marcado; el resto, el registro con su plan.
-        const expected = plan.appPlan === "pro"
-          ? `${CRM_APP_URL}/register?plan=pro&pagar=1`
-          : `${CRM_APP_URL}/register?plan=${plan.appPlan}`;
+        // Todos entran por la prueba: el registro con su plan, sin «pagar ahora».
+        const expected = `${CRM_APP_URL}/register?plan=${plan.appPlan}`;
         assert.equal(href, expected, plan.key);
         assert.equal(label, "Crear mi cuenta", plan.key);
         continue;
@@ -114,20 +115,20 @@ test("NEXT_PUBLIC_SELF_SERVE=true: cada plan de suscripción lleva al registro d
   });
 });
 
-test("solo el botón de Completo marca «pagar ahora»; cabecera, portada y cierre llevan al registro a secas", () => {
+test("ningún botón marca «pagar ahora»; cabecera, portada y cierre llevan al registro a secas", () => {
   withSelfServe("true", () => {
     const talk = "https://wa.me/1?text=hola";
     for (const href of [headerCta().href, heroCta(talk).href, closingOffer(talk).primary.href]) {
       assert.equal(href, `${CRM_APP_URL}/register`);
     }
     const completo = PLANS.find((p) => p.appPlan === "pro")!;
-    assert.equal(new URL(planCta(completo).href).searchParams.get("pagar"), "1");
+    assert.equal(new URL(planCta(completo).href).searchParams.get("pagar"), null);
   });
 });
 
-test("encendido, ninguna tarjeta promete prueba (quitada de la web el 2026-10-05)", () => {
+test("encendido, cada plan de suscripción promete la misma prueba, sin tarjeta (Adrian, 2026-11-10)", () => {
   withSelfServe("true", () => {
-    for (const plan of PLANS) assert.equal(trialNote(plan), null, plan.key);
+    for (const plan of PLANS) assert.equal(trialNote(plan), plan.appPlan ? "7 días gratis, sin tarjeta." : null, plan.key);
   });
 });
 
@@ -146,32 +147,24 @@ test("ninguna tarjeta de plan cobra por Payment Link: el pago pasa por el regist
       for (const plan of PLANS) assert.ok(!planCta(plan).href.includes("buy.stripe.com"), plan.key);
     });
   }
-  for (const file of ["src/app/page.tsx", "src/app/rei/page.tsx"]) {
+  for (const file of ["src/app/precio/page.tsx", "src/app/agente-whatsapp/page.tsx"]) {
     const source = readFileSync(file, "utf8");
     assert.ok(!source.includes("buy.stripe.com") && !source.includes("ESENCIAL_LINK"), file);
   }
 });
 
-test("/rei sigue en una conversación por WhatsApp aunque el autoservicio esté encendido", () => {
-  const source = readFileSync("src/app/rei/page.tsx", "utf8");
-  // Ni el botón de la home ni el registro: a una inmobiliaria la atiende una persona.
-  assert.ok(!/planCta|trialNote|registerUrl|CRM_APP_URL|isSelfServe/.test(source), "/rei no debe tocar el autoservicio");
-  assert.ok(source.includes("para mi inmobiliaria"), "el mensaje de WhatsApp conserva el contexto inmobiliario");
-  assert.ok(source.includes("Hablemos"));
-});
-
 test("el cierre de la home: encendido ofrece el registro y deja WhatsApp de segunda opción; apagado no cambia", () => {
-  const talk = "https://wa.me/584220023684?text=hola";
+  const talk = "https://wa.me/13479745199?text=hola";
   withSelfServe(undefined, () => {
     const off = closingOffer(talk);
-    assert.equal(off.line, "Desde US$99 al mes. Nos cuentas tu negocio por WhatsApp y nosotros lo dejamos andando.");
+    assert.equal(off.line, "Desde US$49 al mes. Nos cuentas tu negocio por WhatsApp y nosotros lo dejamos andando.");
     assert.deepEqual(off.primary, { href: talk, label: "Quiero mi agente" });
     assert.equal(off.secondary, null);
   });
   withSelfServe("true", () => {
     const on = closingOffer(talk);
     assert.ok(!/nos cuentas tu negocio por WhatsApp|lo dejamos andando/i.test(on.line), on.line);
-    assert.ok(!/días|gratis|prueba/i.test(on.line), on.line);
+    assert.ok(on.line.endsWith("7 días gratis, sin tarjeta."), on.line);
     assert.deepEqual(on.primary, { href: `${CRM_APP_URL}/register`, label: "Crear mi cuenta" });
     assert.deepEqual(on.secondary, { href: talk, label: "Prefiero hablarlo por WhatsApp" });
   });
@@ -195,4 +188,49 @@ test("con NEXT_PUBLIC_SELF_SERVE=true, portada y cabecera llevan al registro y e
     const nav = headerNav([{ href: "#precios", label: "Precios" }]);
     assert.deepEqual(nav.at(-1), { href: `${CRM_APP_URL}/login`, label: "Entrar" });
   });
+});
+
+test("la escalera aprobada el 2026-12-19: precio, año, personas y respuestas como los cierra el CRM", () => {
+  const ladder = PLANS.filter((p) => p.appPlan).map((p) => [p.appPlan, p.price, p.yearlyPrice, p.seats, p.monthlyReplies]);
+  assert.deepEqual(ladder, [
+    ["basic", 49, 490, 1, 1_000],
+    ["pro", 99, 990, 3, 3_000],
+    ["equipo", 199, 1_990, 8, 10_000],
+  ]);
+  for (const plan of PLANS.filter((p) => p.yearlyPrice)) {
+    assert.equal(plan.yearlyPrice, plan.price * 10, `${plan.key}: el año son 10 meses (2 gratis)`);
+  }
+  assert.ok(PLANS.every((p) => !p.hidden), "los cuatro planes se muestran");
+  const equipo = PLANS.find((p) => p.key === "equipo")!;
+  // Cobros y atribución de anuncios son banderas del despliegue, no del plan: no se prometen en Equipo.
+  assert.ok(!equipo.features.some((f) => /cobro|anuncio|calendar/i.test(f)), equipo.features.join(" | "));
+});
+
+test("sin NEXT_PUBLIC_SOLD_PLANS el registro solo cobra Completo, como SAAS_PLANS del CRM", () => {
+  const before = process.env.NEXT_PUBLIC_SOLD_PLANS;
+  try {
+    delete process.env.NEXT_PUBLIC_SOLD_PLANS;
+    assert.deepEqual(soldPlans(), ["pro"]);
+    process.env.NEXT_PUBLIC_SOLD_PLANS = "basic, pro,equipo,otro";
+    assert.deepEqual(soldPlans(), ["basic", "pro", "equipo"]);
+  } finally {
+    if (before === undefined) delete process.env.NEXT_PUBLIC_SOLD_PLANS;
+    else process.env.NEXT_PUBLIC_SOLD_PLANS = before;
+  }
+});
+
+test("un plan que el CRM aún no cobra va a WhatsApp aunque el autoservicio esté encendido", () => {
+  const before = process.env.NEXT_PUBLIC_SOLD_PLANS;
+  const selfServe = process.env.NEXT_PUBLIC_SELF_SERVE;
+  try {
+    process.env.NEXT_PUBLIC_SOLD_PLANS = "pro";
+    process.env.NEXT_PUBLIC_SELF_SERVE = "true";
+    assert.ok(planCta(PLANS.find((p) => p.key === "equipo")!).href.startsWith("https://wa.me/"));
+    assert.equal(planCta(PLANS.find((p) => p.key === "completo")!).href, `${CRM_APP_URL}/register?plan=pro`);
+  } finally {
+    if (before === undefined) delete process.env.NEXT_PUBLIC_SOLD_PLANS;
+    else process.env.NEXT_PUBLIC_SOLD_PLANS = before;
+    if (selfServe === undefined) delete process.env.NEXT_PUBLIC_SELF_SERVE;
+    else process.env.NEXT_PUBLIC_SELF_SERVE = selfServe;
+  }
 });

@@ -2,7 +2,9 @@ import { CASOS } from "./casos";
 import { PORTFOLIO_PROJECTS, type PortfolioProject } from "./projects";
 
 /**
- * La portada es una vitrina: enseña el trabajo y no vende nada.
+ * Las piezas que enseñan la portada y /work: el trabajo real, con su
+ * estado. Las cuatro que la portada cuenta como historia viven en
+ * `historias.ts`.
  *
  * Cada frase de aquí sale de lo que ya dicen `projects.ts` y `casos.ts`,
  * traducido y apretado. Regla de la casa: un dato inventado es un error, así
@@ -28,139 +30,121 @@ export type Pieza = {
   liveUrl?: string;
   /** El caso largo en /casos, cuando existe. */
   casoHref?: string;
-  cover: string;
   images: { src: string; alt: string; label: string; mobile: boolean; ratio: number }[];
-  /** Un color de la propia pieza, para teñir su lámina. */
-  tint: string;
 };
 
-const ES: Record<string, { tipo: string; linea: string; historia: string; tint: string }> = {
+const TEXTO: Record<string, { tipo: string; linea: string; historia: string }> = {
   "rei-fm": {
-    tipo: "Plataforma inmobiliaria",
-    linea: "Tu edificio, administrado.",
+    tipo: "Building management",
+    linea: "Your building, managed.",
     historia:
-      "Marketplace, CRM, administración de edificios, portal de residentes y documentos leídos con IA bajo supervisión. Junta en un solo lugar lo que una operación inmobiliaria suele tener repartido en cinco herramientas.",
-    tint: "#1f4d3a",
+      "Fees per unit, expenses with receipts and the monthly close with its reports, for buildings and condominiums in Bolivia and Venezuela. Rei reads the photo or PDF of each bill and proposes the entry; nothing goes into the close without the manager’s approval. Every resident sees their balance and how to pay from their own link, without installing anything.",
+  },
+  cuadra: {
+    tipo: "Two-currency point of sale",
+    linea: "Two currencies in one sale, and the close without spreadsheets.",
+    historia:
+      "A point of sale for Venezuelan businesses: charge in dollars or bolívares in the same sale, split payment across eight methods and keep the rate of every charge. If the internet drops, the sale stays on the device and syncs on its own. The close compares expected cash with what was counted, and the accountant gets read-only access to export the period’s books.",
   },
   vistacampo: {
-    tipo: "Sitio institucional",
-    linea: "Un tema delicado, contado con confianza.",
+    tipo: "Institutional site",
+    linea: "A delicate subject, told with trust.",
     historia:
-      "Sitio multiidioma para un centro de tratamiento de adicciones: tratamiento, equipo, instalaciones y blog. Las familias llegan con miedo; la información tenía que dar calma, no ansiedad. El equipo publica sin esperar a un programador.",
-    tint: "#2f4a2a",
+      "A multilingual site for an addiction treatment center: treatment, team, facilities and blog. Families arrive afraid; the information had to bring calm, not anxiety. The team publishes without waiting for a developer.",
   },
   samer: {
-    tipo: "Constructora",
-    linea: "Los compradores ven su edificio crecer sin llamar a nadie.",
+    tipo: "Construction company",
+    linea: "Buyers compare lot, price and delivery before asking for a visit.",
     historia:
-      "Sitio de una constructora con catálogo de proyectos y avance de obra por desarrollo. Convierte los dos años de silencio entre la firma y la entrega en una razón para volver.",
-    tint: "#7a2a1c",
+      "The sales site of a construction company in Tarija: the Santorini condominium, the Verona apartments and building on your own lot. Every house filters by lot, price and delivery date, and you can walk through it in seven stops with the project’s official images. To book a visit, WhatsApp opens with the message ready.",
   },
   kawsay: {
-    tipo: "Café de especialidad",
-    linea: "Vender el origen, no solo el grano.",
+    tipo: "Specialty coffee",
+    linea: "Selling the origin, not just the bean.",
     historia:
-      "Tienda de café boliviano con catálogo, colecciones, checkout y la historia del origen metida en el camino de compra, no escondida en el pie de página.",
-    tint: "#3a2a1e",
+      "A Bolivian coffee store with catalogue, collections, checkout and the origin story woven into the buying path, not hidden in the footer.",
   },
   "parley-mundial": {
-    tipo: "Juego social",
-    linea: "La quiniela de la oficina, convertida en producto.",
+    tipo: "Social game",
+    linea: "The office World Cup pool, now in an app.",
     historia:
-      "Juego de pronósticos del Mundial: perfil, ligas privadas, tabla y una identidad propia. Un ritual informal que ahora tiene registro, avatares y algo que vale la pena compartir.",
-    tint: "#1d3a12",
+      "A World Cup predictions game: profile, private leagues, leaderboard and its own identity. An informal ritual that now has a record, avatars and something worth sharing.",
   },
   integra: {
-    tipo: "Consultora",
-    linea: "Una consultora que se explica sola antes de la primera reunión.",
+    tipo: "Consultancy",
+    linea: "It explains itself before the first meeting.",
     historia:
-      "Sitio y motor de contenido para una consultora de transformación digital en hotelería y retail. Blog y recursos que el equipo publica solo: el criterio de la firma trabaja antes de la llamada.",
-    tint: "#2b2b30",
+      "Site and content engine for a digital transformation consultancy in hospitality and retail. A blog and resources the team publishes on its own: the firm’s judgment works before the call.",
   },
   "viaja-ven": {
-    tipo: "Turismo gastronómico",
-    linea: "Inspirar y decidir en la misma pantalla.",
+    tipo: "Food tourism",
+    linea: "Inspire and decide on the same screen.",
     historia:
-      "Plataforma para recorrer la Colonia Tovar: experiencias, rutas temáticas e itinerarios. Veinte pestañas y una nota de voz convertidas en un solo objeto que se manda por WhatsApp.",
-    tint: "#24384f",
+      "A platform to explore Colonia Tovar: experiences, themed routes and itineraries. Twenty browser tabs and a voice note turned into a single thing you send on WhatsApp.",
   },
   "dream-drop": {
-    tipo: "Tienda por lanzamientos",
-    linea: "Una tienda construida alrededor de la ventana, no del catálogo.",
+    tipo: "Drop-based store",
+    linea: "It sells by limited time, not a fixed catalogue.",
     historia:
-      "Ecommerce de lanzamientos limitados. La urgencia la comunica el diseño: sin contadores falsos ni presión fabricada.",
-    tint: "#8a3b3b",
+      "Ecommerce for limited drops. The design carries the urgency: no fake countdowns, no manufactured pressure.",
   },
   artistheway: {
-    tipo: "Tienda de arte",
-    linea: "Arte digital que se siente coleccionable.",
+    tipo: "Art store",
+    linea: "Digital art presented as a collector’s piece.",
     historia:
-      "Tienda para una marca de arte: catálogo visual, narrativa editorial y un checkout listo para cobrar. Que la marca se lea como algo para coleccionar y no como algo genérico.",
-    tint: "#3c4a2e",
+      "A store for an art brand: visual catalogue, editorial storytelling and a checkout ready to charge. So the brand reads as something to collect, not something generic.",
   },
   "ainetworking-canada": {
-    tipo: "Comunidad de IA",
-    linea: "Lanzaron con la plataforma adentro, no con una lista de espera.",
+    tipo: "AI community",
+    linea: "From not knowing where to start to a six-month plan.",
     historia:
-      "Sitio público y plataforma de miembros para una organización de IA en Canadá: hubs, postulaciones, eventos, nueve canales y un tablero de colaboración. Quien se registra encuentra con quién hablar el mismo día.",
-    tint: "#1b3a7a",
+      "A bilingual site and member platform for a nonprofit AI community in Canada. Three paths (understand, lead, build) end in a personal six-month plan, and a navigator recommends where to start without asking for an account. Plus a calendar of AI events across the country, webinar bookings and consulting sessions.",
   },
   avepane: {
-    tipo: "Organización social",
-    linea: "Cincuenta años de trabajo social, en una sola página.",
+    tipo: "Social organization",
+    linea: "Fifty years of social work, on a single page.",
     historia:
-      "Sitio de una organización venezolana de inclusión y formación para personas con discapacidad intelectual. Ordena programas, impacto y formas de sumarse sin perder la calidez humana.",
-    tint: "#9a4a12",
+      "The site of a Venezuelan organization for the inclusion and training of people with intellectual disabilities. It lays out programs, impact and ways to join without losing the human warmth.",
   },
   soapy: {
-    tipo: "Operación de lavandería",
-    linea: "Cada pedido trazado de la recepción a la entrega.",
+    tipo: "Laundry operation",
+    linea: "Every order, tracked from drop-off to delivery.",
     historia:
-      "Recepción en cuatro pasos, estados con historial, rutas, avisos por WhatsApp y un tablero del dueño por sucursal. Un solo flujo de servicio que se puede seguir de punta a punta.",
-    tint: "#167a7a",
+      "A four-step drop-off, statuses with history, routes, WhatsApp notices and an owner dashboard per branch. One service flow you can follow end to end.",
   },
   mistica: {
-    tipo: "Escuela de natación",
-    linea: "Alumnos, asistencia y cobros contando la misma historia.",
+    tipo: "Swim school",
+    linea: "Students, attendance and payments telling the same story.",
     historia:
-      "Sistema móvil para instructores y administración: horarios, asistencia por clase, cobros con vencimientos y un tablero con la cobranza pendiente en una pantalla.",
-    tint: "#0f5fa8",
+      "A phone system for instructors and admin: schedules, attendance per class, payments with due dates and a dashboard with pending collections on one screen.",
   },
   "almacen-vc": {
-    tipo: "Inventario",
-    linea: "El stock crítico se ve antes de que se acabe.",
+    tipo: "Inventory",
+    linea: "Critical stock shows before it runs out.",
     historia:
-      "Almacén por área para Vistacampo: entradas, salidas, stock al día y avisos para comprar a tiempo. Cada movimiento queda registrado.",
-    tint: "#1f6b4a",
+      "Stock by area for Vistacampo: goods in, goods out, stock up to date and alerts to buy in time. Every movement is on record.",
   },
   "taller-samer": {
-    tipo: "Taller mecánico",
-    linea: "Cada reparación trazable, del ingreso a la entrega.",
-    historia: "Órdenes de trabajo, clientes, repuestos, estados y horas por equipo. El taller deja de depender del papel y la memoria.",
-    tint: "#2a2a2a",
+    tipo: "Machine shop",
+    linea: "Work orders, parts and hours per machine, without paper.",
+    historia: "Work orders, clients, parts, statuses and hours per machine. The shop stops depending on paper and memory.",
   },
   "pace-running": {
-    tipo: "App para entrenadores",
-    linea: "Atletas, planes y métricas en una sola superficie.",
-    historia: "Para entrenadores de running: seguimiento por atleta, planes fáciles de revisar y menos chat disperso entre cuatro apps.",
-    tint: "#0f1720",
+    tipo: "App for coaches",
+    linea: "Athletes, plans and metrics in one place.",
+    historia: "For running coaches: tracking per athlete, plans that are easy to review and less chat scattered across four apps.",
   },
   pausa: {
-    tipo: "Acompañante de recuperación",
-    linea: "En una crisis, dos toques le ganan a un tablero.",
-    historia: "App privada y móvil para la recuperación: chequeos diarios, curva de progreso, ejercicios de anclaje y contactos de apoyo. La fricción es el producto.",
-    tint: "#4a3f7a",
+    tipo: "Recovery companion",
+    linea: "In a crisis, help is two taps away.",
+    historia: "A private recovery app, built for the phone: daily check-ins, a progress curve, grounding exercises and support contacts.",
   },
   "frontai-landing": {
-    tipo: "Agente de voz",
-    linea: "Conversaciones que se vuelven acciones.",
-    historia: "Un agente de voz con IA que contesta, entiende, califica y archiva cada llamada, y la conecta con el siguiente paso de la venta.",
-    tint: "#2d5bd8",
+    tipo: "Site for a voice agent",
+    linea: "It answers the phone and moves the call to the next step of the sale.",
+    historia: "An AI voice agent that answers, understands, qualifies and files every call, and connects it to the next step of the sale.",
   },
 };
-
-/** El orden en que entran a escena las piezas grandes. */
-export const DESTACADAS = ["rei-fm", "vistacampo", "samer", "kawsay", "parley-mundial", "integra", "viaja-ven", "dream-drop"];
 
 const DISCIPLINA: Record<string, Disciplina[]> = {
   web: ["web"],
@@ -168,53 +152,26 @@ const DISCIPLINA: Record<string, Disciplina[]> = {
   automation: ["agentes"],
 };
 
-const ETIQUETA: Record<string, string> = {
-  "The public product introduction": "La presentación del producto",
-  "Explaining the property platform": "La plataforma, explicada",
-  "The mobile introduction": "En el celular",
-  Hero: "La portada",
-  Story: "La historia",
-  Mobile: "En el celular",
-  "Sign-up": "Registro",
-  Flow: "El recorrido",
-  Home: "Inicio",
-  Catalogue: "Catálogo",
-  Dashboard: "Tablero",
-  Plans: "Planes",
-  "Owner dashboard concepts": "Tablero del dueño",
-  "Creating a laundry order": "Recepción de un pedido",
-  "Orders and their handoffs": "Pedidos y sus traspasos",
-  "Expenses and inventory": "Gastos e inventario",
-  "A business report at a glance": "El negocio de un vistazo",
-  "A daily operating picture": "El día en una pantalla",
-  "Today’s classes and activity": "Las clases de hoy",
-  "Payment follow-up in context": "Cobros con contexto",
-  Orders: "Órdenes",
-  Tracking: "Seguimiento",
-  Panel: "Panel",
-  Movements: "Movimientos",
-  "Industrial services, introduced": "Los servicios, presentados",
-  "Services and capabilities": "Servicios y capacidades",
-  "Mobile service discovery": "En el celular",
-  Desktop: "En la pantalla grande",
-  Scroll: "Más abajo",
-};
-
 const casoPorProyecto = new Map(CASOS.flatMap((c) => c.projectIds.map((id) => [id, `/casos/${c.slug}`] as const)));
 
 function aPieza(p: PortfolioProject): Pieza | null {
-  const es = ES[p.id];
+  const es = TEXTO[p.id];
   if (!es || p.images.length === 0) return null;
-  const images = p.images.map((img) => ({
-    src: img.src,
-    alt: img.alt,
-    label: ETIQUETA[img.label] ?? img.label,
-    mobile: /mobile|home\.png|cobros|dashboard\.png|alumnos|mas\.png/.test(img.src),
-    ratio: img.width && img.height ? img.width / img.height : 0,
-  }));
+  const name = p.name.replace(" · agency edition", "");
+  const images = p.images.map((img) => {
+    // Las etiquetas de projects.ts ya vienen en inglés, como lo principal del sitio.
+    const label = img.label;
+    return {
+      src: img.src,
+      alt: `${name}: ${label}`,
+      label,
+      mobile: /mobile|home\.png|cobros|dashboard\.png|alumnos|mas\.png/.test(img.src),
+      ratio: img.width && img.height ? img.width / img.height : 0,
+    };
+  });
   return {
     id: p.id,
-    name: p.name.replace(" · agency edition", ""),
+    name,
     tipo: es.tipo,
     linea: es.linea,
     historia: es.historia,
@@ -224,34 +181,40 @@ function aPieza(p: PortfolioProject): Pieza | null {
     stack: p.stack.filter((s) => s !== "Case study"),
     liveUrl: p.liveUrl,
     casoHref: casoPorProyecto.get(p.id),
-    cover: images.find((i) => !i.mobile)?.src ?? images[0]!.src,
     images,
-    tint: es.tint,
   };
 }
 
 export const PIEZAS: Pieza[] = PORTFOLIO_PROJECTS.map(aPieza).filter((p): p is Pieza => p !== null);
 
-export const PIEZAS_DESTACADAS: Pieza[] = DESTACADAS.map((id) => PIEZAS.find((p) => p.id === id)).filter(
-  (p): p is Pieza => Boolean(p),
-);
+/**
+ * El estado de cada pieza, con las mismas palabras en la portada, /work y
+ * la ficha. Nunca «En vivo» ni «Privado»: que una web abra no dice si alguien
+ * la usa, y lo que el dueño quiere saber es eso.
+ */
+export const ESTADO: Record<Pieza["status"], string> = {
+  launched: "In use",
+  improving: "Evolving",
+  demo: "Demo",
+  prototype: "Prototype",
+};
 
-/** Las que se ven mejor en el muro: capturas de escritorio, sin pantallas de login. */
-export const MURO: string[] = PIEZAS.flatMap((p) => p.images.filter((i) => !i.mobile).map((i) => i.src)).filter(
-  (src) => !/almacen-vc\/01|soapy\/(create-order)|mistica\/01/.test(src),
-);
+/** La forma del estado (`.status`): punto lleno en uso, anillo mientras crece, raya si es demo o prototipo. */
+export function claseEstado(status: Pieza["status"]): string {
+  if (status === "launched") return "status live";
+  if (status === "improving") return "status building";
+  return "status archived";
+}
 
+/** Las dos cuentas que las páginas dicen: cuántas piezas hay y cuántas ya están en uso. */
 export const CUENTAS = {
   piezas: PIEZAS.length,
-  enVivo: PIEZAS.filter((p) => p.liveUrl).length,
   lanzadas: PIEZAS.filter((p) => p.status === "launched").length,
-  tecnologias: new Set(PIEZAS.flatMap((p) => p.stack)).size,
-  capturas: PIEZAS.reduce((n, p) => n + p.images.length, 0),
 };
 
 export const DISCIPLINAS: { id: Disciplina | "todo"; label: string }[] = [
-  { id: "todo", label: "Todo" },
-  { id: "web", label: "Webs y tiendas" },
-  { id: "producto", label: "Producto y sistemas" },
-  { id: "agentes", label: "Agentes e IA" },
+  { id: "todo", label: "All" },
+  { id: "web", label: "Websites & stores" },
+  { id: "producto", label: "Systems & apps" },
+  { id: "agentes", label: "Agents & automation" },
 ];

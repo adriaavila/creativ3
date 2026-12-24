@@ -1,0 +1,60 @@
+/* La sala: una pared blanca con una luz por obra, y el cable azul que las cuelga a todas. */
+html:has(.gal-sala) { scroll-snap-type: y proximity; }
+.gal-abre { min-height: 82svh; display: flex; flex-direction: column; justify-content: flex-end; }
+.gal-abre > * { width: 100%; }
+.gal-sala { background: #f7f7f5; color: #0b0d0e; }
+.gal-obra { position: relative; min-height: 100svh; padding-inline: var(--pen-gutter); display: grid; grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr); column-gap: clamp(28px, 3.6vw, 64px); scroll-snap-align: start; background: radial-gradient(ellipse 58% 52% at 50% 46%, #fff 30%, rgb(255 255 255 / 0)); overflow: clip; }
+/* El cable llega hasta el marco: lo que sobra de la pantalla se reparte arriba y abajo. */
+.gal-obra { --ancho: min(56vw, 64svh * var(--forma)); --sobra: calc(100svh - var(--ancho) / var(--forma)); }
+.gal-cuelga { grid-column: 2; width: var(--ancho); height: 100%; display: grid; grid-template-rows: max(var(--arriba) + 54px, var(--sobra) * 0.62) auto minmax(44px, 1fr); justify-items: center; }
+.gal-cable { width: 100%; height: 0; min-height: 100%; overflow: visible; }
+.gal-cable path { fill: none; stroke: var(--acento); stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.gal-sigue { width: 3px; height: 100%; background: var(--acento); }
+.gal-marco { position: relative; width: 100%; aspect-ratio: var(--forma); background: #fff; border: clamp(6px, 0.62vw, 11px) solid #15181a; padding: clamp(10px, 1.5vw, 26px); box-shadow: 0 2px 3px rgb(11 13 14 / 0.3), 0 34px 60px -22px rgb(11 13 14 / 0.42); }
+.gal-lienzo { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.gal-lienzo:active { cursor: grabbing; }
+.gal-lienzo:focus-visible { outline: 3px solid #1f4bff; outline-offset: 4px; }
+.gal-ficha { grid-column: 3; align-self: end; margin-bottom: max(44px, var(--sobra) * 0.38); max-width: 250px; font-size: 16px; line-height: 1.4; }
+.gal-ficha h2 { font-size: 23px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 600; }
+.gal-ficha p { margin-top: 6px !important; color: #54595d; }
+.gal-ficha .gal-gesto { margin-top: 16px !important; color: #0b0d0e; font-weight: 500; }
+.gal-ficha a { display: inline-block; padding-block: 10px; text-decoration: underline; text-underline-offset: 4px; }
+.gal-ficha a:hover { color: var(--acento); }
+
+.gal-sonido { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 1.5px solid rgb(241 242 238 / 0.42); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
+.gal-sonido:hover { background: var(--hueso); color: var(--noche); }
+.gal-sonido:focus-visible { outline: 3px solid #6f8bff; outline-offset: 3px; }
+.gal-sonido i { display: flex; align-items: center; gap: 3px; height: 16px; }
+.gal-sonido b { width: 2.5px; height: 100%; border-radius: 2px; background: currentColor; transform: scaleY(0.25); }
+.gal-sonido[aria-pressed="true"] b { animation: gal-suena 0.9s ease-in-out infinite alternate; }
+.gal-sonido b:nth-child(2) { animation-delay: -0.4s !important; }
+.gal-sonido b:nth-child(3) { animation-delay: -0.7s !important; }
+@keyframes gal-suena { to { transform: scaleY(1); } }
+
+.gal-sola { height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; background: var(--noche); color: var(--hueso); }
+.gal-sola .gal-lienzo { touch-action: none; }
+.gal-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px 40px; padding: 14px var(--pen-gutter) calc(14px + env(safe-area-inset-bottom)); }
+.gal-barra h1 { font-size: 21px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 600; }
+.gal-barra p { color: var(--humo); font-size: 16px; }
+.gal-barra nav { display: flex; gap: 8px 28px; font-size: 16px; }
+.gal-barra nav a { padding-block: 10px; }
+.gal-barra nav a:hover { text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.gal-barra :focus-visible { outline: 3px solid #6f8bff; outline-offset: 3px; }
+
+@media (max-width: 900px), (max-aspect-ratio: 1.1) {
+  .gal-obra { grid-template-columns: 1fr; grid-template-rows: 1fr auto; justify-items: center; }
+  .gal-obra { --ancho: min(100vw - 2 * var(--pen-gutter), 54svh * var(--forma)); }
+  .gal-cuelga { grid-column: 1; grid-template-rows: minmax(calc(var(--arriba) + 70px), 1fr) auto; }
+  .gal-sigue { position: absolute; bottom: 0; left: 50%; margin-left: -1.5px; height: 30px; }
+  .gal-ficha { grid-column: 1; width: var(--ancho); max-width: none; margin: 24px 0 max(56px, 9svh); padding-right: 64px; }
+  .gal-marco { padding: 9px; }
+}
+@media (max-width: 760px) {
+  .gal-abre { min-height: 74svh; }
+  .gal-barra { flex-direction: column; align-items: stretch; padding-top: 12px; }
+  .gal-barra nav { justify-content: space-between; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.gal-sala) { scroll-snap-type: none; }
+  .gal-sonido[aria-pressed="true"] b { animation: none; transform: scaleY(0.7); }
+}

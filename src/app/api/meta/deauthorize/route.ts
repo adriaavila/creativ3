@@ -3,6 +3,7 @@ import {
   forwardMetaAccountLifecycleToN8n,
   verifyMetaSignedRequest,
 } from "@/lib/meta/server";
+import { CRM_META_PATHS, forwardSignedRequestToCrm } from "@/lib/meta/crm-forward";
 import { markWhatsAppConnectionsDeauthorized } from "@/lib/whatsapp-connections-db";
 
 export async function POST(req: NextRequest) {
@@ -22,7 +23,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid signed_request." }, { status: 401 });
   }
 
-  const [forwarded, database] = await Promise.allSettled([
+  const [forwarded, database, crm] = await Promise.allSettled([
     forwardMetaAccountLifecycleToN8n({
       event: "meta_app_deauthorized",
       userId: payload.user_id,
@@ -30,6 +31,7 @@ export async function POST(req: NextRequest) {
       receivedAt: new Date().toISOString(),
     }),
     markWhatsAppConnectionsDeauthorized(payload.user_id),
+    forwardSignedRequestToCrm(CRM_META_PATHS.desautorizar, signedRequest),
   ]);
 
   if (database.status === "rejected") {
@@ -39,6 +41,13 @@ export async function POST(req: NextRequest) {
       },
       { status: 502 },
     );
+  }
+
+  if (crm.status === "rejected" || !crm.value.ok) {
+    console.warn(JSON.stringify({
+      event: "meta_deauthorization_crm_forward_failed",
+      status: crm.status === "fulfilled" ? crm.value.status : 500,
+    }));
   }
 
   if (forwarded.status === "rejected" || !forwarded.value.ok) {

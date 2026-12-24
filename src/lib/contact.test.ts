@@ -1,0 +1,42 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { HOME_WHATSAPP_MESSAGE, WHATSAPP_NUMBER, prefill, whatsappUrl, type Origen } from "./contact";
+import { CASOS } from "./casos";
+
+const TODOS: [Origen, { nombre: string } | undefined][] = [
+  ["portada", undefined],
+  ["cierre", undefined],
+  ["agente", undefined],
+  ...CASOS.map((c): [Origen, { nombre: string }] => ["pieza", { nombre: c.client }]),
+];
+
+test("cada primera frase contesta al «Hi, I'm Adrián.» y queda abierta para que el dueño siga", () => {
+  for (const [origen, pieza] of TODOS) {
+    const m = prefill(origen, pieza);
+    assert.ok(m.startsWith("Hi Adrián,"), `${origen}: ${m}`);
+    assert.ok(m.endsWith(": ") || m.endsWith(". "), `${origen}: ${m}`);
+    assert.ok(!m.includes("—"), `${origen} con raya: ${m}`);
+  }
+});
+
+test("la portada, el cierre y lo que no se reconoce usan la frase de siempre", () => {
+  assert.equal(prefill(), HOME_WHATSAPP_MESSAGE);
+  assert.equal(prefill("portada"), HOME_WHATSAPP_MESSAGE);
+  assert.equal(prefill("cierre"), HOME_WHATSAPP_MESSAGE);
+  // Una pieza sin nombre no inventa uno.
+  assert.equal(prefill("pieza"), HOME_WHATSAPP_MESSAGE);
+});
+
+test("cada trabajo y el agente se nombran en su frase", () => {
+  for (const c of CASOS) assert.ok(prefill("pieza", { nombre: c.client }).includes(`I saw ${c.client} on allok.fun`), c.slug);
+  assert.ok(prefill("agente").includes("the WhatsApp agent"));
+});
+
+test("el enlace de wa.me lleva el número y la frase entera, de ida y vuelta", () => {
+  for (const [origen, pieza] of TODOS) {
+    const m = prefill(origen, pieza);
+    const url = new URL(whatsappUrl(m));
+    assert.equal(url.origin + url.pathname, `https://wa.me/${WHATSAPP_NUMBER}`);
+    assert.equal(url.searchParams.get("text"), m);
+  }
+});

@@ -16,7 +16,7 @@ const FDE_EN = {
     { titulo: "I come in", cuerpo: "I sit with whoever does the work. I see the chats, the spreadsheets and the systems as they are." },
     { titulo: "I draw it", cuerpo: "I show you the screen, the timeline and a fixed price. You decide before you pay." },
     { titulo: "I build it", cuerpo: "My AI agents write much of the code. I review all of it by hand." },
-    { titulo: "It stays in use", cuerpo: "Nothing reaches your customers without your ok. I leave when your team no longer needs me." },
+    { titulo: "It stays in use", cuerpo: "Nothing reaches your customers without your ok. I stay to keep it running." },
   ],
   senales: [
     "Three people type the same thing in three places.",
@@ -24,10 +24,18 @@ const FDE_EN = {
     "Decisions wait for a report somebody puts together by hand.",
     "You want to use AI with your data and don't know where to start.",
   ],
+  contrato: {
+    titulo: "How we start.",
+    pasos: [
+      { titulo: "Diagnosis", precio: "Free, 45 minutes", cuerpo: "You tell me how your team works. You leave with the three processes where the most time or money is lost, and which one to tackle first." },
+      { titulo: "Sprint", precio: `From ${DESDE}, fixed price`, cuerpo: "Two weeks to take one process off your team with AI agents. We measure how it was before and how it ends up." },
+      { titulo: "Operation", precio: "Monthly fee agreed during the sprint", cuerpo: "The agents keep working. I look after them, review what they decide and improve them every month." },
+    ],
+  },
 };
 
 const PREGUNTAS_EN = [
-  { q: "How much does a custom project cost?", a: `From ${DESDE}. Before we start I give you a fixed price with what I deliver and when, so there are no surprises.` },
+  { q: "How much does a custom project cost?", a: `The diagnosis is free. The first sprint starts at ${DESDE}, with a fixed price for what I deliver and when. After that, a monthly fee so the agents keep running and improving.` },
   { q: "What is a forward deployed engineer?", a: "An engineer who works inside your operation instead of waiting for a list of requirements. They watch how the work gets done, build right there and stay until your team uses it. That is how I work on custom projects." },
   { q: "What kind of projects do you do?", a: "Web experiences that sell (sites, stores and landing pages), apps for the team's day to day (payments, inventory, orders, attendance) and AI agents that answer, book or read documents." },
   { q: "Can you guarantee that ChatGPT or Google will recommend me?", a: "No, and nobody can promise that. What I do is make your information clear, the same everywhere, and present on sites that AI and search engines read. Then we ask them the same questions and you see what changed." },

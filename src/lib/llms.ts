@@ -25,7 +25,7 @@ export function llmsTxt(): string {
   return [
     "# allok",
     "",
-    "> allok hace software con IA dentro de cada negocio, al modo de un forward deployed engineer: entra en la operación, conecta lo que ya se usa y construye lo que falta. Apps, experiencias web y agentes de IA a medida desde US$500. También vende un producto propio, un agente de IA para el WhatsApp de un negocio que contesta, agenda y anota cada venta, y le pasa la conversación a una persona cuando hace falta. US$99 al mes, hasta 3 personas del equipo.",
+    "> allok hace software con IA dentro de cada negocio, al modo de un forward deployed engineer: entra en la operación, conecta lo que ya se usa y construye lo que falta. Apps, experiencias web y agentes de IA a medida: diagnóstico gratis de 45 minutos, sprint de dos semanas desde US$500 con precio cerrado y una mensualidad para operar y mejorar los agentes. También vende un producto propio, un agente de IA para el WhatsApp de un negocio que contesta, agenda y anota cada venta, y le pasa la conversación a una persona cuando hace falta. US$99 al mes, hasta 3 personas del equipo.",
     "",
     "## Proyectos a medida",
     "",
@@ -106,7 +106,7 @@ export function llmsTxtEn(): string {
   return [
     "# allok",
     "",
-    "> allok builds software with AI inside each business, the way a forward deployed engineer works: it steps into the operation, connects what is already in use and builds what is missing. Custom apps, web experiences and AI agents from US$500. It also sells its own product, an AI agent for a business's WhatsApp that replies, books appointments and records every sale, and hands the conversation to a person when needed. US$99 a month, up to 3 people on the team.",
+    "> allok builds software with AI inside each business, the way a forward deployed engineer works: it steps into the operation, connects what is already in use and builds what is missing. Custom apps, web experiences and AI agents: a free 45-minute diagnosis, a two-week sprint from US$500 at a fixed price, and a monthly fee to run and improve the agents. It also sells its own product, an AI agent for a business's WhatsApp that replies, books appointments and records every sale, and hands the conversation to a person when needed. US$99 a month, up to 3 people on the team.",
     "",
     "## Custom projects",
     "",

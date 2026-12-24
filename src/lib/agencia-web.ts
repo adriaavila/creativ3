@@ -201,7 +201,7 @@ export const EMPRESA = [
 export const PREGUNTAS = [
   {
     q: "¿Cuánto cuesta un proyecto a medida?",
-    a: "Desde US$500. Antes de empezar te doy un precio cerrado con lo que entrego y cuándo, para que no haya sorpresas.",
+    a: "El diagnóstico es gratis. El primer sprint cuesta desde US$500, con un precio cerrado de lo que entrego y cuándo. Después, una mensualidad para que los agentes sigan funcionando y mejorando.",
   },
   {
     q: "¿Qué es un forward deployed engineer?",
@@ -242,7 +242,7 @@ export const FDE = {
     { titulo: "Entro", cuerpo: "Me siento con quien hace el trabajo. Veo los chats, las planillas y los sistemas como son." },
     { titulo: "Lo dibujo", cuerpo: "Te muestro la pantalla, el plazo y un precio cerrado. Decides antes de pagar." },
     { titulo: "Lo construyo", cuerpo: "Mis agentes de IA escriben buena parte del código. Yo reviso todo a mano." },
-    { titulo: "Queda en uso", cuerpo: "Nada llega a tus clientes sin tu ok. Me voy cuando tu equipo ya no me necesita." },
+    { titulo: "Queda en uso", cuerpo: "Nada llega a tus clientes sin tu ok. Me quedo cuidando que siga funcionando." },
   ],
   senales: [
     "Tres personas cargan el mismo dato en tres lugares.",
@@ -250,4 +250,13 @@ export const FDE = {
     "Las decisiones esperan un reporte que alguien arma a mano.",
     "Quieres usar IA con tus datos y no sabes por dónde empezar.",
   ],
+  /** Cómo se contrata (24 de diciembre de 2026): diagnóstico, sprint y mensualidad. La mensualidad no tiene precio público. */
+  contrato: {
+    titulo: "Cómo empezamos.",
+    pasos: [
+      { titulo: "Diagnóstico", precio: "Gratis, 45 minutos", cuerpo: "Me cuentas cómo trabaja tu equipo. Te llevas los tres procesos donde más tiempo o plata se pierde, y cuál conviene atacar primero." },
+      { titulo: "Sprint", precio: `Desde ${DESDE}, precio cerrado`, cuerpo: "Dos semanas para sacarle a tu equipo un proceso de encima con agentes de IA. Medimos cómo estaba antes y cómo queda." },
+      { titulo: "Operación", precio: "Mensualidad que acordamos en el sprint", cuerpo: "Los agentes siguen trabajando. Yo los cuido, reviso lo que deciden y los mejoro cada mes." },
+    ],
+  },
 } as const;

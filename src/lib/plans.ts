@@ -298,12 +298,12 @@ export const PLANS: Plan[] = [
 
 /**
  * Los planes que el registro del CRM ya cobra solo. Espejo de `SAAS_PLANS` en
- * vocero-crm (por defecto solo `pro`). Mientras Esencial y Equipo no estén
- * encendidos allá, su botón lleva a WhatsApp y Adrian los activa a mano.
- * Encender: `NEXT_PUBLIC_SOLD_PLANS=basic,pro,equipo` y redesplegar.
+ * allok-crm: los tres desde el lanzamiento de la escalera (Adrian, 2026-12-24).
+ * Si allá se apaga alguno, `NEXT_PUBLIC_SOLD_PLANS=pro` y redesplegar: el botón
+ * de los que falten vuelve a llevar a WhatsApp.
  */
 export function soldPlans(): AppPlan[] {
-  const raw = process.env.NEXT_PUBLIC_SOLD_PLANS ?? "pro";
+  const raw = process.env.NEXT_PUBLIC_SOLD_PLANS ?? "basic,pro,equipo";
   return raw.split(",").map((x) => x.trim()).filter((x): x is AppPlan => x === "basic" || x === "pro" || x === "equipo");
 }
 

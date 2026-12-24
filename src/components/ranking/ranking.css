@@ -1,0 +1,12 @@
+/* Las portadas de ranking son de noche: el formulario, las etiquetas y los avisos se pintan para ese fondo.
+   Los de `pen.css` son de papel (tinta sobre blanco) y aquí no se leerían. */
+.pen.is-site .pen-hero.rk .pen-label { color: var(--humo); }
+.pen.is-site .pen-hero.rk .pen-field { box-shadow: inset 0 -1px 0 #5b6167; }
+.pen.is-site .pen-hero.rk .pen-field input { color: var(--hueso); }
+.pen.is-site .pen-hero.rk .pen-field input::placeholder { color: #8a9097; }
+.pen.is-site .pen-hero.rk :is(input, button, a):focus-visible { outline: 2px solid #6f8bff; outline-offset: 4px; }
+.pen.is-site .pen-hero.rk .pen-fine { color: var(--humo); }
+.pen.is-site .pen-hero.rk .pen-fine[role="alert"] { color: var(--hueso); font-size: 15.5px; }
+.pen.is-site .pen-hero.rk .pen-btn:disabled { background: #2a2f33; color: var(--hueso); }
+/* Nombres largos de negocio no empujan la página. */
+.pen.is-site :is(.pen-hero.rk, .pen-ledger) :is(p, dt) { overflow-wrap: anywhere; }

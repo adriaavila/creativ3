@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { registroDesde } from "@/lib/ranking";
 
 type Estado = { kind: "idle" } | { kind: "enviando" } | { kind: "listo" } | { kind: "error"; msg: string };
 
@@ -18,10 +19,17 @@ export default function MideForm() {
 
   if (estado.kind === "listo") {
     return (
-      <p className="pen-answer-note" role="status">
-        Listo. En los próximos 7 días te escribimos una vez por WhatsApp, a una hora al azar. Contesta como siempre: después te
-        llega tu nota.
-      </p>
+      <div role="status">
+        <p className="pen-answer-note">
+          Listo. En los próximos 7 días te escribimos una vez por WhatsApp, a una hora al azar. Contesta como siempre: después te
+          llega tu nota.
+        </p>
+        <div className="pen-cta-row">
+          <a className="pen-btn is-big" href={registroDesde("mide")}>
+            Prueba allok 7 días gratis
+          </a>
+        </div>
+      </div>
     );
   }
 
@@ -88,6 +96,9 @@ export default function MideForm() {
           {estado.msg}
         </p>
       )}
+      <a className="pen-link" href={registroDesde("mide")}>
+        O prueba allok 7 días gratis
+      </a>
     </form>
   );
 }

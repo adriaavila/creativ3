@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/pen/site/SiteShell";
 import MideForm from "@/components/ranking/MideForm";
+import "@/components/ranking/ranking.css";
 
 // /mide-tu-negocio: el dueño pide que lo midamos. Con su permiso, allok le
 // escribe una vez desde su número oficial: es la parte del ranking que escala
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <SiteShell>
-      <section className="pen-hero is-product is-answer" data-pen-pad data-pen-column aria-labelledby="pen-title">
+      <section className="pen-hero is-product is-answer rk" data-pen-pad data-pen-column aria-labelledby="pen-title">
         <p className="pen-label">Gratis · una sola vez</p>
         <h1 id="pen-title" className="pen-display" data-pen="start">
           ¿Cuánto tarda tu negocio en <em>responder?</em>

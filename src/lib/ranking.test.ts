@@ -4,6 +4,7 @@ import { CIUDADES } from "./ranking-data";
 import {
   duracion,
   insignia,
+  medianaPublica,
   minutosDeRespuesta,
   notaIntento,
   notaNegocio,
@@ -61,6 +62,13 @@ test("en público solo salen los que aceptaron y con buena nota", () => {
   assert.equal(r.sinRespuesta, 1);
   assert.equal(r.menosDe5Min, 2);
   assert.equal(r.medianaMin, 1);
+});
+
+test("la mediana de la ciudad no sale sin publicar ni cuando la mayoría no contestó", () => {
+  const c: Ciudad = { slug: "x", zona: "America/La_Paz", nombre: "X", pais: "Y", negocios: [neg("a", [3])] };
+  assert.equal(medianaPublica(c), null);
+  assert.equal(medianaPublica({ ...c, publicado: "2026-12-21" }), 3);
+  assert.equal(medianaPublica({ ...c, publicado: "2026-12-21", negocios: [neg("a", [3, null, null])] }), null);
 });
 
 test("textos de duración e insignia", () => {

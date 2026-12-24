@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import SiteShell from "@/components/pen/site/SiteShell";
 import { duracion, podioPublico, registroDesde, resumen } from "@/lib/ranking";
 import { CIUDADES, ciudad } from "@/lib/ranking-data";
+import "@/components/ranking/ranking.css";
 
 // /ranking/<ciudad>: «¿Cuánto tarda tu negocio en responder?». Solo muestra lo
 // medido, con su fecha y su método. Con nombre salen solo los rápidos que
@@ -36,7 +37,7 @@ export default async function Page({ params }: PageProps<"/ranking/[ciudad]">) {
 
   return (
     <SiteShell>
-      <section className="pen-hero is-product is-answer" data-pen-pad data-pen-column aria-labelledby="pen-title">
+      <section className="pen-hero is-product is-answer rk" data-pen-pad data-pen-column aria-labelledby="pen-title">
         <p className="pen-label">Ranking de respuesta · {c.nombre}</p>
         <h1 id="pen-title" className="pen-display" data-pen="start">
           ¿Cuánto tarda tu negocio en <em>responder?</em>
@@ -48,8 +49,11 @@ export default async function Page({ params }: PageProps<"/ranking/[ciudad]">) {
                 <span data-pen="underline">{duracion(r.medianaMin)}</span>
               </p>
               <p className="pen-answer-note">
-                Es lo que tarda en contestar, en la mitad de los casos, un negocio de {c.nombre}. Escribimos {r.intentos} mensajes
-                a {r.negocios} negocios; {r.sinRespuesta} no tuvieron respuesta en 48 horas. Medido {c.periodo}.
+                {Number.isFinite(r.medianaMin)
+                  ? `Es lo que tarda en contestar, en la mitad de los casos, un negocio de ${c.nombre}.`
+                  : `Al menos la mitad de los mensajes a negocios de ${c.nombre} no tuvo respuesta.`}{" "}
+                Mensajes enviados: {r.intentos}. Negocios medidos: {r.negocios}. Sin respuesta en 48 horas: {r.sinRespuesta}. Medido{" "}
+                {c.periodo}.
               </p>
             </>
           ) : (

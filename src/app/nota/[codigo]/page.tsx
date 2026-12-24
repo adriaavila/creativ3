@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteShell from "@/components/pen/site/SiteShell";
 import ShareNota from "@/components/ranking/ShareNota";
-import { CODIGO_RE, duracion, insignia, minutosTipicos, notaNegocio, registroDesde, resumen, tabla } from "@/lib/ranking";
+import { CODIGO_RE, duracion, insignia, medianaPublica, minutosTipicos, notaNegocio, registroDesde, tabla } from "@/lib/ranking";
 import { buscarNota } from "@/lib/ranking-data";
+import "@/components/ranking/ranking.css";
 
 // /nota/<código>: la nota privada de un negocio. El código es largo y al azar,
 // solo lo tiene el negocio; la página nunca se indexa.
@@ -20,13 +21,14 @@ export default async function Page({ params }: PageProps<"/nota/[codigo]">) {
   const { ciudad, negocio } = hit;
   const nota = notaNegocio(negocio);
   const min = minutosTipicos(negocio);
-  const r = resumen(ciudad);
-  const puesto = tabla(ciudad).find((p) => p.negocio.codigo === negocio.codigo)?.puesto;
+  const mediana = medianaPublica(ciudad);
+  // El puesto y la comparación salen solo con la ciudad publicada: antes, la muestra está a medias.
+  const puesto = ciudad.publicado ? tabla(ciudad).find((p) => p.negocio.codigo === negocio.codigo)?.puesto : undefined;
   const badge = insignia(negocio);
 
   return (
     <SiteShell>
-      <section className="pen-hero is-product is-answer" data-pen-pad data-pen-column aria-labelledby="pen-title">
+      <section className="pen-hero is-product is-answer rk" data-pen-pad data-pen-column aria-labelledby="pen-title">
         <p className="pen-label">
           {negocio.nombre} · {ciudad.nombre}
         </p>
@@ -40,9 +42,11 @@ export default async function Page({ params }: PageProps<"/nota/[codigo]">) {
           <p className="pen-answer-note">
             {min === null
               ? "Ninguno de nuestros mensajes tuvo respuesta en 48 horas."
-              : "Es lo que tardaste en contestar, en la mitad de los mensajes."}{" "}
-            En {ciudad.nombre}, la mitad de los negocios contesta en {duracion(r.medianaMin)}
-            {puesto ? `. Quedaste en el puesto ${puesto} de ${r.negocios}.` : "."}
+              : Number.isFinite(min)
+                ? "Es lo que tardaste en contestar, en la mitad de los mensajes."
+                : "Al menos la mitad de nuestros mensajes no tuvo respuesta."}
+            {mediana !== null && ` En ${ciudad.nombre}, la mitad de los mensajes tiene respuesta en ${duracion(mediana)} o menos.`}
+            {puesto && ` Quedaste en el puesto ${puesto} de ${ciudad.negocios.length}.`}
           </p>
           {badge && <ShareNota insignia={badge} negocio={negocio.nombre} ciudad={ciudad.nombre} slug={ciudad.slug} />}
         </div>

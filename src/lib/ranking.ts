@@ -133,6 +133,12 @@ export function resumen(c: Ciudad): Resumen {
   };
 }
 
+/** La mediana de la ciudad para mostrar, o null si la ciudad no está publicada o más de la mitad no contestó. */
+export function medianaPublica(c: Ciudad): number | null {
+  const { intentos, medianaMin } = resumen(c);
+  return c.publicado && intentos > 0 && Number.isFinite(medianaMin) ? medianaMin : null;
+}
+
 export type Puesto = { puesto: number; negocio: Negocio; nota: number; minutos: number | null };
 
 /** Todos los negocios ordenados por nota (y, a igual nota, por rapidez). */

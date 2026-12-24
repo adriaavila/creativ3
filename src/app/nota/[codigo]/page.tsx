@@ -37,7 +37,7 @@ export default async function Page({ params }: PageProps<"/nota/[codigo]">) {
         </h1>
         <div className="pen-answer">
           <p className="pen-answer-price">
-            <span data-pen="underline">{duracion(min)}</span>
+            <span>{duracion(min)}</span>
           </p>
           <p className="pen-answer-note">
             {min === null

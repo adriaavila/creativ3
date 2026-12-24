@@ -2,7 +2,8 @@
  * «¿Cuánto tarda tu negocio en responder?»: el ranking por ciudad y la nota
  * privada de cada negocio. Las mediciones las hace una persona a mano desde un
  * número normal (WhatsApp no permite escribirle en frío a negocios con un bot),
- * se anotan aquí y las páginas solo muestran lo medido, con su fecha.
+ * y las páginas solo muestran lo medido, con su fecha. Las mediciones reales no
+ * se guardan en este repositorio, que es público (ver `ranking-data.ts`).
  *
  * Reglas que esta capa hace cumplir:
  * - Un mensaje automático («gracias por escribir») no cuenta como respuesta.
@@ -160,9 +161,10 @@ export function podioPublico(c: Ciudad, max = 10): Puesto[] {
 export function duracion(min: number | null): string {
   if (min === null || !Number.isFinite(min)) return "sin respuesta en 48 h";
   if (min < 1) return "menos de 1 min";
-  if (min < 60) return `${Math.round(min)} min`;
-  const h = Math.floor(min / 60);
-  const m = Math.round(min % 60);
+  const total = Math.round(min);
+  if (total < 60) return `${total} min`;
+  const h = Math.floor(total / 60);
+  const m = total % 60;
   return m ? `${h} h ${m} min` : `${h} h`;
 }
 

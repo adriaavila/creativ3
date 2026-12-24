@@ -1,9 +1,16 @@
 import type { Ciudad } from "./ranking";
 
 /**
- * Las mediciones. Vacías hasta que se mida de verdad: la página de cada ciudad
- * dice «medición en curso» mientras `publicado` no tenga fecha. Nunca se
- * cargan datos de ejemplo aquí: lo que está en este archivo sale en allok.fun.
+ * ¡OJO! ESTE REPOSITORIO ES PÚBLICO. NO HAGAS COMMIT DE MEDICIONES REALES AQUÍ.
+ *
+ * Todo lo escrito en este archivo lo puede leer cualquiera en GitHub, también en
+ * el historial aunque después se borre: el código de la nota privada, el nombre
+ * y los tiempos de cada negocio, incluidos los que no aceptaron salir. Las
+ * ciudades van con `negocios: []` (hay una prueba que lo exige) hasta que las
+ * mediciones vivan fuera del repositorio.
+ *
+ * La página de cada ciudad dice «medición en curso» mientras `publicado` no
+ * tenga fecha. Tampoco se cargan datos de ejemplo: sale en allok.fun.
  */
 export const CIUDADES: Ciudad[] = [
   { slug: "tarija", nombre: "Tarija", pais: "Bolivia", zona: "America/La_Paz", negocios: [] },

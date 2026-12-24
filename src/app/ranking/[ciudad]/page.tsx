@@ -46,7 +46,7 @@ export default async function Page({ params }: PageProps<"/ranking/[ciudad]">) {
           {publicado ? (
             <>
               <p className="pen-answer-price">
-                <span data-pen="underline">{duracion(r.medianaMin)}</span>
+                <span>{duracion(r.medianaMin)}</span>
               </p>
               <p className="pen-answer-note">
                 {Number.isFinite(r.medianaMin)
@@ -81,7 +81,7 @@ export default async function Page({ params }: PageProps<"/ranking/[ciudad]">) {
           {podio.length ? (
             <dl className="pen-ledger">
               {podio.map((p) => (
-                <div key={p.negocio.codigo}>
+                <div key={p.puesto}>
                   <dt>
                     {p.puesto}. {p.negocio.nombre}
                   </dt>

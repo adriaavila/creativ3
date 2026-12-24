@@ -4,8 +4,10 @@ import { normalizeMetaWebhook } from "@/lib/meta/cloud-whatsapp-provider";
 import {
   accountUpdateAlertText,
   classifyAccountUpdate,
+  collapseRepeated,
   deferUntil,
   hasPartnerAdded,
+  lacksReason,
   PARTNER_ADDED_GRACE_MS,
   type WabaOwner,
 } from "@/lib/meta/account-update-alerts";
@@ -62,7 +64,7 @@ test("PARTNER_APP_UNINSTALLED avisa aunque Meta no mande motivo", () => {
 test("PARTNER_ADDED avisa sólo si ningún CRM que allok.fun conoce guardó el número", () => {
   const text = alertFor(PARTNER_ADDED);
   assert.ok(text?.startsWith("Alguien terminó la coexistencia del WABA 100000000000002 pero ningún CRM recibió el código"));
-  assert.equal(alertFor(PARTNER_ADDED, { owner: "mistica" }), null);
+  assert.equal(alertFor(PARTNER_ADDED, { owner: "cliente-a" }), null);
   assert.equal(alertFor(PARTNER_ADDED, { owner: null }), null);
 });
 
@@ -100,6 +102,43 @@ test("PARTNER_REMOVED marca la conexión por el WABA real, no por el entry.id", 
   assert.equal(event.type, "connection.updated");
   assert.equal(event.wabaId, "100000000000001");
   assert.equal(event.type === "connection.updated" && event.state, "disconnected");
+});
+
+test("la misma desconexión en dos eventos avisa una vez, con el motivo", () => {
+  const [uninstalled] = normalizeMetaWebhook(PARTNER_APP_UNINSTALLED).map(classifyAccountUpdate);
+  assert.ok(uninstalled);
+  assert.equal(lacksReason(uninstalled), true);
+  const [removed] = normalizeMetaWebhook(PARTNER_REMOVED).map(classifyAccountUpdate);
+  assert.equal(removed && lacksReason(removed), false);
+  // El orden real: primero UNINSTALLED (sin motivo), después REMOVED (con motivo).
+  const queued = [{ id: 1 }, { id: 2, reason: "BUSINESS_DOWNGRADE", initiatedBy: "USER" }];
+  const first = collapseRepeated(uninstalled, 1, queued);
+  assert.equal(
+    first && accountUpdateAlertText(first, null),
+    "Meta desconectó el WABA 100000000000001 (BUSINESS_DOWNGRADE, lo inició USER). allok.fun no sabe qué CRM lo tiene.",
+  );
+  assert.equal(collapseRepeated(uninstalled, 2, queued), null);
+  assert.deepEqual(collapseRepeated(uninstalled, 3, []), uninstalled);
+});
+
+test("si la red falla, el error no lleva el token", async (t) => {
+  t.mock.method(globalThis, "fetch", async (url: string) => {
+    throw new TypeError(`fetch failed: ${url}`);
+  });
+  const env = { token: process.env.TELEGRAM_BOT_TOKEN, chat: process.env.TELEGRAM_HOME_CHANNEL };
+  t.after(() => {
+    process.env.TELEGRAM_BOT_TOKEN = env.token;
+    process.env.TELEGRAM_HOME_CHANNEL = env.chat;
+    if (env.token === undefined) delete process.env.TELEGRAM_BOT_TOKEN;
+    if (env.chat === undefined) delete process.env.TELEGRAM_HOME_CHANNEL;
+  });
+  process.env.TELEGRAM_BOT_TOKEN = "123:secreto";
+  process.env.TELEGRAM_HOME_CHANNEL = "42";
+  await assert.rejects(sendTelegramAlert("hola"), (error: Error) => {
+    assert.equal(error.message, "telegram_send_failed_network");
+    assert.equal(error.cause, undefined);
+    return true;
+  });
 });
 
 test("el aviso a Telegram no manda nada sin variables y lanza si Telegram falla", async (t) => {

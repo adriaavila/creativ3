@@ -92,6 +92,31 @@ export async function deferMetaWebhookEvent(id: number, until: Date) {
   `;
 }
 
+/** Las filas recibidas desde `since` con un account_update de ese WABA y de alguno de esos eventos. */
+export async function findQueuedAccountUpdates(wabaId: string, events: string[], since: Date) {
+  const sql = getSql();
+  const vars = JSON.stringify({ waba: wabaId, events });
+  const rows = await sql`
+    SELECT id, jsonb_path_query_first(
+      payload,
+      '$.entry[*].changes[*].value ? (@.waba_info.waba_id == $waba).disconnection_info',
+      ${vars}::jsonb
+    ) AS info
+    FROM meta_whatsapp_webhook_events
+    WHERE received_at >= ${since.toISOString()}::timestamptz
+      AND jsonb_path_exists(
+        payload,
+        '$.entry[*].changes[*] ? (@.field == "account_update" && @.value.waba_info.waba_id == $waba && @.value.event == $events[*])',
+        ${vars}::jsonb
+      )
+    ORDER BY id
+  `;
+  return rows.map((row) => {
+    const info = (row.info ?? {}) as { reason?: string; initiated_by?: string };
+    return { id: Number(row.id), reason: info.reason, initiatedBy: info.initiated_by };
+  });
+}
+
 export async function markMetaWebhookEventFailed(id: number, attempts: number, error: unknown) {
   const sql = getSql();
   const retryAt = new Date(

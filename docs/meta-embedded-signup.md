@@ -49,6 +49,11 @@ sent and the log shows `whatsapp_account_alert` with `sent: false`.
 
 - `PARTNER_REMOVED` / `PARTNER_APP_UNINSTALLED`: "Meta desconectó el WABA …"
   with Meta's reason and the CRM slug, when `whatsapp_connections` has it.
+- One fact, one alert: Meta reports a disconnection with two events
+  (`PARTNER_APP_UNINSTALLED` and `PARTNER_REMOVED`). For 10 minutes, events of
+  the same kind for the same WABA collapse into the first queued one, which
+  borrows the reason from the other. A disconnection without a reason waits 5 s
+  for that second event before alerting.
 - `PARTNER_ADDED`: the row waits 4 minutes in the queue, then alerts unless
   `whatsapp_connections` saved that WABA from 15 minutes before the event on
   (every signup rewrites `connected_at`, so an old row does not count). allok.fun cannot

@@ -11,14 +11,20 @@ import type { WhatsAppNormalizedEvent } from "@/lib/whatsapp-provider";
 import {
   claimMetaWebhookEvents,
   deferMetaWebhookEvent,
+  findQueuedAccountUpdates,
   markMetaWebhookEventFailed,
   markMetaWebhookEventProcessed,
 } from "@/lib/meta/webhook-events-db";
 import {
   accountUpdateAlertText,
   classifyAccountUpdate,
+  collapseRepeated,
   deferUntil,
+  lacksReason,
   PARTNER_ADDED_MATCH_MS,
+  REPEAT_WINDOW_MS,
+  sameAlertEvents,
+  SIBLING_WAIT_MS,
   type AccountUpdateAlert,
 } from "@/lib/meta/account-update-alerts";
 import { sendTelegramAlert } from "@/lib/telegram-alert";
@@ -39,7 +45,10 @@ export async function processMetaWebhookQueue(limit = 10) {
       }
       let persisted = 0;
       for (const item of normalized) persisted += await persistNormalizedEvent(item);
-      for (const alert of alerts) await alertAccountUpdate(alert, event.receivedAt);
+      // Un mismo payload puede repetir el hecho: uno por tipo y WABA.
+      for (const alert of new Map(alerts.map((a) => [`${a.kind}:${a.wabaId}`, a])).values()) {
+        await alertAccountUpdate(alert, event.id, event.receivedAt);
+      }
       await markMetaWebhookEventProcessed(event.id);
       processed += 1;
       console.info(JSON.stringify({
@@ -65,9 +74,13 @@ export async function processMetaWebhookQueue(limit = 10) {
   return { claimed: events.length, processed, failed };
 }
 
-async function alertAccountUpdate(alert: AccountUpdateAlert, receivedAt: Date) {
-  const since = alert.kind === "partner_added" ? new Date(receivedAt.getTime() - PARTNER_ADDED_MATCH_MS) : undefined;
-  const text = accountUpdateAlertText(alert, await findWabaOwner(alert.wabaId, since));
+async function alertAccountUpdate(raw: AccountUpdateAlert, eventId: number, receivedAt: Date) {
+  if (lacksReason(raw)) await new Promise((resolve) => setTimeout(resolve, SIBLING_WAIT_MS));
+  const since = new Date(receivedAt.getTime() - REPEAT_WINDOW_MS);
+  const alert = collapseRepeated(raw, eventId, await findQueuedAccountUpdates(raw.wabaId, sameAlertEvents(raw), since));
+  if (!alert) return;
+  const connectedSince = alert.kind === "partner_added" ? new Date(receivedAt.getTime() - PARTNER_ADDED_MATCH_MS) : undefined;
+  const text = accountUpdateAlertText(alert, await findWabaOwner(alert.wabaId, connectedSince));
   if (!text) return;
   const sent = await sendTelegramAlert(text);
   console.warn(JSON.stringify({ event: "whatsapp_account_alert", kind: alert.kind, waba_id: alert.wabaId, sent }));

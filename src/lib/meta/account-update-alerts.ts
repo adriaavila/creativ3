@@ -34,14 +34,50 @@ export function hasPartnerAdded(normalized: WhatsAppNormalizedEvent[]): boolean 
   return normalized.some((event) => classifyAccountUpdate(event)?.kind === "partner_added");
 }
 
+/**
+ * Meta avisa una sola desconexión con dos eventos (PARTNER_APP_UNINSTALLED y
+ * PARTNER_REMOVED, en el mismo segundo) y sólo uno trae el motivo. Dentro de
+ * este margen son el mismo hecho: se avisa una vez.
+ */
+export const REPEAT_WINDOW_MS = 10 * 60_000;
+
 const DISCONNECTS = new Set(["PARTNER_REMOVED", "PARTNER_APP_UNINSTALLED"]);
+
+/** Lo que se espera al evento hermano antes de avisar una desconexión sin motivo. */
+export const SIBLING_WAIT_MS = 5_000;
+
+/** True si el aviso no trae motivo de Meta: el evento hermano puede estar por llegar. */
+export function lacksReason(alert: AccountUpdateAlert): boolean {
+  return alert.kind === "disconnected" && DISCONNECTS.has(alert.reason);
+}
+
+/** Los eventos de Meta que cuentan como el mismo aviso. */
+export function sameAlertEvents(alert: AccountUpdateAlert): string[] {
+  return alert.kind === "disconnected" ? [...DISCONNECTS] : ["PARTNER_ADDED"];
+}
+
+/** Una fila de la cola que habla del mismo aviso, con el motivo si lo trae. */
+export type QueuedAlert = { id: number; reason?: string; initiatedBy?: string };
+
+function disconnectReason(reason: string, initiatedBy?: string) {
+  return [reason, initiatedBy && `lo inició ${initiatedBy}`].filter(Boolean).join(", ");
+}
+
+/**
+ * Null si una fila anterior de la cola ya avisa de esto. Si no, el aviso, con
+ * el motivo tomado de la fila hermana cuando la propia no lo trae.
+ */
+export function collapseRepeated(alert: AccountUpdateAlert, id: number, queued: QueuedAlert[]): AccountUpdateAlert | null {
+  if (queued.some((row) => row.id < id)) return null;
+  const detail = queued.find((row) => row.reason);
+  if (alert.kind !== "disconnected" || !detail?.reason) return alert;
+  return { ...alert, reason: disconnectReason(detail.reason, detail.initiatedBy) };
+}
 
 export function classifyAccountUpdate(event: WhatsAppNormalizedEvent): AccountUpdateAlert | null {
   if (event.type !== "connection.updated" || !event.wabaId) return null;
   if (DISCONNECTS.has(event.update)) {
-    const reason = event.reason
-      ? [event.reason, event.initiatedBy && `lo inició ${event.initiatedBy}`].filter(Boolean).join(", ")
-      : event.update;
+    const reason = event.reason ? disconnectReason(event.reason, event.initiatedBy) : event.update;
     return { kind: "disconnected", wabaId: event.wabaId, reason };
   }
   if (event.update === "PARTNER_ADDED") return { kind: "partner_added", wabaId: event.wabaId };

@@ -13,6 +13,9 @@ test("el repo es público: aquí no se guardan mediciones", () => {
   for (const c of CIUDADES) assert.equal(c.negocios.length, 0, `${c.slug} tiene negocios en el código`);
 });
 
+/** El árbol como texto, con sus `key`. El `type` de un componente no viaja (y puede ser circular). */
+const arbol = (nodo: unknown) => JSON.stringify(nodo, (k, v) => (k === "type" && typeof v !== "string" ? undefined : v));
+
 test("el código privado de un negocio no viaja en la página pública del ranking", async (t) => {
   const Page = (await import("@/app/ranking/[ciudad]/page")).default;
   const negocio: Negocio = {
@@ -28,14 +31,14 @@ test("el código privado de un negocio no viaja en la página pública del ranki
   Object.assign(tarija, { publicado: "2026-01-02", periodo: "de prueba", negocios: [negocio] });
 
   // Las `key` de React viajan en el payload de la página: se mira el árbol entero.
-  const payload = JSON.stringify(await Page({ params: Promise.resolve({ ciudad: "tarija" }), searchParams: Promise.resolve({}) }));
+  const payload = arbol(await Page({ params: Promise.resolve({ ciudad: "tarija" }), searchParams: Promise.resolve({}) }));
   assert.ok(payload.includes("Negocio de prueba"), "el podio no salió");
   assert.ok(!payload.includes(negocio.codigo), "el código privado está en el payload");
   // En el celular, el camino de la pluma hasta la cifra tachaba el titular: la cifra va sin ese trazo.
   assert.ok(!payload.includes('"data-pen":"underline"'));
 
   const Nota = (await import("@/app/nota/[codigo]/page")).default;
-  const nota = JSON.stringify(await Nota({ params: Promise.resolve({ codigo: negocio.codigo }), searchParams: Promise.resolve({}) }));
+  const nota = arbol(await Nota({ params: Promise.resolve({ codigo: negocio.codigo }), searchParams: Promise.resolve({}) }));
   assert.ok(nota.includes("Negocio de prueba"), "la nota no salió");
   assert.ok(!nota.includes('"data-pen":"underline"'));
 });

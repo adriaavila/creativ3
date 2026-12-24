@@ -44,10 +44,19 @@ export async function processMetaWebhookQueue(limit = 10) {
         continue;
       }
       let persisted = 0;
-      for (const item of normalized) persisted += await persistNormalizedEvent(item);
-      // Un mismo payload puede repetir el hecho: uno por tipo y WABA.
+      for (const item of normalized) persisted += await persistNormalizedEvent(item, event.receivedAt);
+      // Un mismo payload puede repetir el hecho: uno por tipo y WABA. Primero se
+      // decide todo: si algo hay que esperar, la fila vuelve a la cola sin mandar nada.
+      const decided = [];
       for (const alert of new Map(alerts.map((a) => [`${a.kind}:${a.wabaId}`, a])).values()) {
-        await alertAccountUpdate(alert, event.id, event.receivedAt);
+        decided.push(await decideAccountAlert(alert, event.id, event.receivedAt));
+      }
+      if (decided.includes("wait")) {
+        await deferMetaWebhookEvent(event.id, new Date(Date.now() + SIBLING_WAIT_MS));
+        continue;
+      }
+      for (const alert of decided) {
+        if (alert && alert !== "wait") await sendAccountAlert(alert, event.receivedAt);
       }
       await markMetaWebhookEventProcessed(event.id);
       processed += 1;
@@ -74,11 +83,14 @@ export async function processMetaWebhookQueue(limit = 10) {
   return { claimed: events.length, processed, failed };
 }
 
-async function alertAccountUpdate(raw: AccountUpdateAlert, eventId: number, receivedAt: Date) {
+async function decideAccountAlert(raw: AccountUpdateAlert, eventId: number, receivedAt: Date) {
   if (lacksReason(raw)) await new Promise((resolve) => setTimeout(resolve, SIBLING_WAIT_MS));
   const since = new Date(receivedAt.getTime() - REPEAT_WINDOW_MS);
-  const alert = collapseRepeated(raw, eventId, await findQueuedAccountUpdates(raw.wabaId, sameAlertEvents(raw), since));
-  if (!alert) return;
+  const until = new Date(receivedAt.getTime() + REPEAT_WINDOW_MS);
+  return collapseRepeated(raw, eventId, await findQueuedAccountUpdates(raw.wabaId, sameAlertEvents(raw), since, until));
+}
+
+async function sendAccountAlert(alert: AccountUpdateAlert, receivedAt: Date) {
   const connectedSince = alert.kind === "partner_added" ? new Date(receivedAt.getTime() - PARTNER_ADDED_MATCH_MS) : undefined;
   const text = accountUpdateAlertText(alert, await findWabaOwner(alert.wabaId, connectedSince));
   if (!text) return;
@@ -86,7 +98,7 @@ async function alertAccountUpdate(raw: AccountUpdateAlert, eventId: number, rece
   console.warn(JSON.stringify({ event: "whatsapp_account_alert", kind: alert.kind, waba_id: alert.wabaId, sent }));
 }
 
-async function persistNormalizedEvent(event: WhatsAppNormalizedEvent): Promise<number> {
+async function persistNormalizedEvent(event: WhatsAppNormalizedEvent, receivedAt: Date): Promise<number> {
   if (event.type === "error.received") {
     // The customer may decline history sharing during Embedded Signup. Meta
     // reports that valid choice as 2593109; it must not poison the durable queue.
@@ -111,7 +123,9 @@ async function persistNormalizedEvent(event: WhatsAppNormalizedEvent): Promise<n
 
   if (event.type === "connection.updated") {
     if (event.wabaId && event.state === "disconnected") {
-      await markWhatsAppConnectionStatusByWaba(event.wabaId, "disconnected");
+      // Un reintento no pisa una reconexión posterior al hecho.
+      const asOf = new Date(Math.min(Date.parse(event.occurredAt) || Infinity, receivedAt.getTime()));
+      await markWhatsAppConnectionStatusByWaba(event.wabaId, "disconnected", asOf);
       return 1;
     }
     return 0;

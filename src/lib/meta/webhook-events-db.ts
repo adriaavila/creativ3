@@ -92,8 +92,11 @@ export async function deferMetaWebhookEvent(id: number, until: Date) {
   `;
 }
 
-/** Las filas recibidas desde `since` con un account_update de ese WABA y de alguno de esos eventos. */
-export async function findQueuedAccountUpdates(wabaId: string, events: string[], since: Date) {
+/**
+ * Las filas recibidas entre `since` y `until` con un account_update de ese WABA y de alguno de esos
+ * eventos. `sent`: ya terminó bien. `open`: todavía le quedan intentos.
+ */
+export async function findQueuedAccountUpdates(wabaId: string, events: string[], since: Date, until: Date) {
   const sql = getSql();
   const vars = JSON.stringify({ waba: wabaId, events });
   const rows = await sql`
@@ -101,9 +104,15 @@ export async function findQueuedAccountUpdates(wabaId: string, events: string[],
       payload,
       '$.entry[*].changes[*].value ? (@.waba_info.waba_id == $waba).disconnection_info',
       ${vars}::jsonb
-    ) AS info
+    ) AS info,
+    status = 'processed' AS sent,
+    status <> 'processed' AND (
+      attempts < 10
+      OR (status = 'processing' AND processing_started_at > now() - interval '5 minutes')
+    ) AS open
     FROM meta_whatsapp_webhook_events
     WHERE received_at >= ${since.toISOString()}::timestamptz
+      AND received_at <= ${until.toISOString()}::timestamptz
       AND jsonb_path_exists(
         payload,
         '$.entry[*].changes[*] ? (@.field == "account_update" && @.value.waba_info.waba_id == $waba && @.value.event == $events[*])',
@@ -113,7 +122,13 @@ export async function findQueuedAccountUpdates(wabaId: string, events: string[],
   `;
   return rows.map((row) => {
     const info = (row.info ?? {}) as { reason?: string; initiated_by?: string };
-    return { id: Number(row.id), reason: info.reason, initiatedBy: info.initiated_by };
+    return {
+      id: Number(row.id),
+      reason: info.reason,
+      initiatedBy: info.initiated_by,
+      sent: row.sent === true,
+      open: row.open === true,
+    };
   });
 }
 

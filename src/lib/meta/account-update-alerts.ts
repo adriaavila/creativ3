@@ -57,18 +57,26 @@ export function sameAlertEvents(alert: AccountUpdateAlert): string[] {
 }
 
 /** Una fila de la cola que habla del mismo aviso, con el motivo si lo trae. */
-export type QueuedAlert = { id: number; reason?: string; initiatedBy?: string };
+export type QueuedAlert = { id: number; reason?: string; initiatedBy?: string; sent: boolean; open: boolean };
 
 function disconnectReason(reason: string, initiatedBy?: string) {
   return [reason, initiatedBy && `lo inició ${initiatedBy}`].filter(Boolean).join(", ");
 }
 
 /**
- * Null si una fila anterior de la cola ya avisa de esto. Si no, el aviso, con
- * el motivo tomado de la fila hermana cuando la propia no lo trae.
+ * Null si otra fila de la cola ya avisó de esto. "wait" si una anterior todavía
+ * puede avisar: esta fila vuelve a la cola, y si la otra agota sus intentos,
+ * avisa esta. Si no, el aviso, con el motivo tomado de la fila hermana cuando la
+ * propia no lo trae.
  */
-export function collapseRepeated(alert: AccountUpdateAlert, id: number, queued: QueuedAlert[]): AccountUpdateAlert | null {
-  if (queued.some((row) => row.id < id)) return null;
+export function collapseRepeated(
+  alert: AccountUpdateAlert,
+  id: number,
+  queued: QueuedAlert[],
+): AccountUpdateAlert | "wait" | null {
+  const others = queued.filter((row) => row.id !== id);
+  if (others.some((row) => row.sent)) return null;
+  if (others.some((row) => row.id < id && row.open)) return "wait";
   const detail = queued.find((row) => row.reason);
   if (alert.kind !== "disconnected" || !detail?.reason) return alert;
   return { ...alert, reason: disconnectReason(detail.reason, detail.initiatedBy) };

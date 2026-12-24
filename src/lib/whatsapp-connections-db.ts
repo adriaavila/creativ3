@@ -428,12 +428,14 @@ export async function findWabaOwner(
   return rows[0] ? { owner: rows[0].owner ? String(rows[0].owner) : null } : null;
 }
 
-export async function markWhatsAppConnectionStatusByWaba(wabaId: string, status: string) {
+/** `asOf`: cuándo pasó el hecho. Una conexión guardada después es otra alta y no se toca. */
+export async function markWhatsAppConnectionStatusByWaba(wabaId: string, status: string, asOf: Date) {
   const sql = getSql();
   await sql`
     UPDATE whatsapp_connections
     SET status = ${status}, updated_at = now()
     WHERE waba_id = ${wabaId} AND status != 'deauthorized'
+      AND connected_at <= ${asOf.toISOString()}::timestamptz
   `;
 }
 

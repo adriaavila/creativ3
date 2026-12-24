@@ -111,13 +111,17 @@ test("la misma desconexión en dos eventos avisa una vez, con el motivo", () => 
   const [removed] = normalizeMetaWebhook(PARTNER_REMOVED).map(classifyAccountUpdate);
   assert.equal(removed && lacksReason(removed), false);
   // El orden real: primero UNINSTALLED (sin motivo), después REMOVED (con motivo).
-  const queued = [{ id: 1 }, { id: 2, reason: "BUSINESS_DOWNGRADE", initiatedBy: "USER" }];
+  const row = { sent: false, open: true };
+  const queued = [{ ...row, id: 1 }, { ...row, id: 2, reason: "BUSINESS_DOWNGRADE", initiatedBy: "USER" }];
   const first = collapseRepeated(uninstalled, 1, queued);
   assert.equal(
-    first && accountUpdateAlertText(first, null),
+    first && first !== "wait" && accountUpdateAlertText(first, null),
     "Meta desconectó el WABA 100000000000001 (BUSINESS_DOWNGRADE, lo inició USER). allok.fun no sabe qué CRM lo tiene.",
   );
-  assert.equal(collapseRepeated(uninstalled, 2, queued), null);
+  // La anterior aún puede avisar: se espera. Cuando avisó, no se repite. Si se rindió, avisa esta.
+  assert.equal(collapseRepeated(uninstalled, 2, queued), "wait");
+  assert.equal(collapseRepeated(uninstalled, 2, [{ ...queued[0]!, sent: true, open: false }, queued[1]!]), null);
+  assert.notEqual(collapseRepeated(uninstalled, 2, [{ ...queued[0]!, open: false }, queued[1]!]), null);
   assert.deepEqual(collapseRepeated(uninstalled, 3, []), uninstalled);
 });
 

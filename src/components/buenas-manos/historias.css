@@ -119,3 +119,12 @@ a.bm-hilo-fila:is(:hover, :focus-visible) h2 { color: var(--acento); }
 .bm-nada > * { width: 100%; }
 .bm-nada p + p { margin-top: 4px !important; color: var(--humo); }
 .bm-nada nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 40px !important; }
+/* «Cómo empezamos» en /a-medida: diagnóstico, sprint y operación (24 de diciembre de 2026). */
+.bm-contrato { max-width: 1560px; margin-inline: auto; padding: clamp(72px, 9vw, 140px) var(--pen-gutter); }
+.bm-contrato ol { list-style: none; margin: clamp(32px, 4vw, 60px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(24px, 3vw, 48px); }
+.bm-contrato li { padding-top: clamp(16px, 1.7vw, 26px); border-top: 1.5px solid var(--noche); }
+.bm-contrato h3 { font-size: clamp(24px, 2.2vw, 34px); font-weight: 500; letter-spacing: -0.04em; }
+.bm-contrato li p { margin-top: 10px; font-size: 18px; line-height: 1.42; color: var(--pen-ink-60); }
+.bm-contrato li p strong { color: var(--noche); font-weight: 600; }
+.bm-contrato > div { margin-top: clamp(32px, 4vw, 56px); }
+@media (max-width: 760px) { .bm-contrato ol { grid-template-columns: minmax(0, 1fr); } }

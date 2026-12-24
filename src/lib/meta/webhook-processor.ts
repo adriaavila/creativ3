@@ -47,7 +47,7 @@ export async function processMetaWebhookQueue(limit = 10) {
       for (const item of normalized) persisted += await persistNormalizedEvent(item, event.receivedAt);
       // Un mismo payload puede repetir el hecho: uno por tipo y WABA. Primero se
       // decide todo: si algo hay que esperar, la fila vuelve a la cola sin mandar nada.
-      const decided = [];
+      const decided: ReturnType<typeof collapseRepeated>[] = [];
       for (const alert of new Map(alerts.map((a) => [`${a.kind}:${a.wabaId}`, a])).values()) {
         decided.push(await decideAccountAlert(alert, event.id, event.receivedAt));
       }
@@ -83,7 +83,11 @@ export async function processMetaWebhookQueue(limit = 10) {
   return { claimed: events.length, processed, failed };
 }
 
-async function decideAccountAlert(raw: AccountUpdateAlert, eventId: number, receivedAt: Date) {
+async function decideAccountAlert(
+  raw: AccountUpdateAlert,
+  eventId: number,
+  receivedAt: Date,
+): Promise<ReturnType<typeof collapseRepeated>> {
   if (lacksReason(raw)) await new Promise((resolve) => setTimeout(resolve, SIBLING_WAIT_MS));
   const since = new Date(receivedAt.getTime() - REPEAT_WINDOW_MS);
   const until = new Date(receivedAt.getTime() + REPEAT_WINDOW_MS);
@@ -124,7 +128,7 @@ async function persistNormalizedEvent(event: WhatsAppNormalizedEvent, receivedAt
   if (event.type === "connection.updated") {
     if (event.wabaId && event.state === "disconnected") {
       // Un reintento no pisa una reconexión posterior al hecho.
-      const asOf = new Date(Math.min(Date.parse(event.occurredAt) || Infinity, receivedAt.getTime()));
+      const asOf = new Date(Math.min(Date.parse(event.occurredAt ?? "") || Infinity, receivedAt.getTime()));
       await markWhatsAppConnectionStatusByWaba(event.wabaId, "disconnected", asOf);
       return 1;
     }

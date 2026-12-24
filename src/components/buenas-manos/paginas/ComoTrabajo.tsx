@@ -67,6 +67,28 @@ export default function ComoTrabajo({ idioma }: { idioma: Idioma }) {
         </ol>
       </section>
 
+      <section className="bm-contrato" data-claro aria-labelledby="bm-contrato-t">
+        <h2 id="bm-contrato-t" className="bm-h2">
+          {f.contrato.titulo}
+        </h2>
+        <ol>
+          {f.contrato.pasos.map((p) => (
+            <li key={p.titulo}>
+              <h3>{p.titulo}</h3>
+              <p>
+                <strong>{p.precio}</strong>
+              </p>
+              <p>{p.cuerpo}</p>
+            </li>
+          ))}
+        </ol>
+        <div>
+          <a className="bm-btn" href={waMedida(idioma)} target="_blank" rel="noopener noreferrer">
+            {t.boton}
+          </a>
+        </div>
+      </section>
+
       <section className="bm-quedo" data-azul aria-labelledby="bm-origen-t">
         <h2 id="bm-origen-t">{t.empezo}</h2>
         <p>{t.origen}</p>

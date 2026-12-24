@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { FEATURES, FOOT, HUB, MENUS, MOMENTS_SITE, NAV, PRICE, SITE_AGENT_CONTACT, SITE_LOGIN, SITE_REGISTER, siteCopy, siteHref } from "./pen-site";
+import { FEATURES, HUB, MOMENTS_SITE, PRICE, SITE_AGENT_CONTACT, SITE_REGISTER, siteCopy } from "./pen-site";
 import { SEO_PAGES, seoPath } from "./seo-pages";
 
 const ALL = siteCopy();
@@ -31,10 +31,11 @@ function routeExists(path: string): boolean {
   return existsSync(join(dir, "page.tsx")) || existsSync(join(dir, "route.ts"));
 }
 
-// Las secciones de la portada a las que apuntan el menú y el pie (los `id` de la página).
+// Las secciones de /agente-whatsapp (los `id` de la página).
 const SECTIONS = new Set([
   "factura",
   "momentos",
+  "tu-demo",
   "producto",
   ...FEATURES.map((f) => f.id),
   "conecta",
@@ -53,7 +54,8 @@ test("el sitio no promete cifras", () => {
 test("el único precio es el que decidió Adrián, y los cuadros de ejemplo no llevan plata", () => {
   const prices = [...ALL.matchAll(/US\$\s?([\d,.]+)/g)].map((m) => Number(m[1]!.replace(/[,.]$/, "").replace(/,/g, "")));
   assert.ok(prices.length > 0);
-  for (const p of prices) assert.equal(p, 99, `precio inesperado: US$${p}`);
+  // US$500 es el piso de los proyectos a medida (Adrián, 2026-12-19: «desde $500 proyectos a medida»).
+  for (const p of prices) assert.ok(p === 99 || p === 500, `precio inesperado: US$${p}`);
   assert.equal(PRICE.amount, 99);
   assert.ok(!/(?<!US)\$\s?\d/.test(ALL), "un monto sin US$ en el texto");
 });
@@ -69,15 +71,8 @@ test("habla de agentes para negocios, no de un solo sector", () => {
   assert.ok(!/recepcionista|paciente|cl[ií]nica|cuadra|f[áa]brica|cobranza/i.test(copy));
 });
 
-test("cada enlace del menú, del pie y de las secciones lleva a una página o a una sección que existe", () => {
-  const hrefs = [
-    NAV.priceHref,
-    FOOT.agents.href,
-    ...MENUS.flatMap((m) => [...m.groups.flatMap((g) => g.links.map((l) => l.href)), m.feature.href]),
-    ...FOOT.columns.flatMap((c) => c.links.map((l) => l.href)),
-    ...FEATURES.map((f) => f.link.href),
-  ];
-  assert.ok(hrefs.length > 20);
+test("cada enlace de las secciones lleva a una página o a una sección que existe", () => {
+  const hrefs = FEATURES.map((f) => f.link.href);
   for (const href of hrefs) {
     if (href.startsWith("#")) assert.ok(SECTIONS.has(href.slice(1)), `sección inexistente: ${href}`);
     else {
@@ -87,17 +82,10 @@ test("cada enlace del menú, del pie y de las secciones lleva a una página o a 
   }
 });
 
-test("fuera de la portada, las secciones se buscan en la portada", () => {
-  assert.equal(siteHref("#precio", true), "#precio");
-  assert.equal(siteHref("#precio", false), "/#precio");
-  assert.equal(siteHref("/precio", false), "/precio");
-});
-
 test("quien se registra desde el sitio llega marcado y quien quiere hablar va a WhatsApp", () => {
   const url = new URL(SITE_REGISTER);
   assert.equal(url.pathname, "/register");
   assert.equal(url.searchParams.get("utm_campaign"), "portada");
-  assert.equal(new URL(SITE_LOGIN).pathname, "/login");
   assert.ok(SITE_AGENT_CONTACT.startsWith("https://wa.me/"));
 });
 

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const correo = (
-  <a className="text-[var(--text-primary)] underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>
+  <a href={`mailto:${CONTACT_EMAIL}`}>
     {CONTACT_EMAIL}
   </a>
 );
@@ -29,7 +29,7 @@ const SECCIONES = [
     "Cómo pedirlo",
     <>
       <p>Para solicitar formalmente la eliminación de tus datos:</p>
-      <ul className="mt-3 list-disc space-y-2 pl-5">
+      <ul>
         <li>Envía un correo electrónico a {correo}.</li>
         <li>Asunto sugerido: Solicitud de eliminación de datos.</li>
         <li>
@@ -50,5 +50,5 @@ const SECCIONES = [
 ] as const;
 
 export default function LegalDataDeletion() {
-  return <LegalShell title="Eliminación de datos de usuario" sections={SECCIONES} />;
+  return <LegalShell cambia="/en/privacy" title="Eliminación de datos de usuario" sections={SECCIONES} />;
 }

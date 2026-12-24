@@ -1,53 +1,65 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import Cabecera from "@/components/buenas-manos/Cabecera";
+import Pie from "@/components/buenas-manos/Pie";
+import { penFonts } from "@/components/pen/fonts";
+import type { Idioma } from "@/lib/idioma";
 import type { Locale, Messages } from "@/lib/i18n";
+import "@/components/pen/pen.css";
+import "@/components/buenas-manos/buenas-manos.css";
+import "@/components/buenas-manos/historias.css";
+import "./legal.css";
 
-export default function LegalPage({
-  messages,
-  type,
-}: {
-  locale: Locale;
-  messages: Messages;
-  type: "privacy" | "terms";
-}) {
+const OTRO = {
+  privacy: { es: "/en/privacy", en: "/es/privacidad" },
+  terms: { es: "/en/terms", en: "/es/terminos" },
+} as const;
+
+export default function LegalPage({ locale, messages, type }: { locale: Locale; messages: Messages; type: "privacy" | "terms" }) {
   const title = type === "privacy" ? messages.legal.privacyTitle : messages.legal.termsTitle;
   const sections = type === "privacy" ? messages.legal.privacy : messages.legal.terms;
-  return <LegalShell title={title} updated={messages.legal.updated} sections={sections} />;
+  return (
+    <LegalShell idioma={locale} cambia={OTRO[type][locale]} title={title} updated={messages.legal.updated} sections={sections}>
+      {type === "privacy" && locale === "es" ? <Link href="/eliminacion-de-datos">Cómo pedir que borremos tus datos</Link> : null}
+    </LegalShell>
+  );
 }
 
-/** El molde de toda página legal: privacidad, términos y eliminación de datos. */
+/** El molde de toda página legal: privacidad, términos y eliminación de datos. `cambia`: la misma página en el otro idioma. */
 export function LegalShell({
+  idioma = "es",
+  cambia,
   title,
   updated,
   sections,
+  children,
 }: {
+  idioma?: Idioma;
+  cambia: string;
   title: string;
   updated?: string;
   sections: ReadonlyArray<readonly [string, ReactNode] | readonly string[]>;
+  children?: ReactNode;
 }) {
   return (
-    <main className="min-h-screen pt-28 sm:pt-36">
-      <article className="mx-auto max-w-3xl px-5 pb-24 sm:px-8">
-        {/* La salida de vuelta a casa: antes las páginas legales no tenían ninguna. */}
-        <Link
-          href="/"
-          className="inline-flex min-h-11 items-center text-xs font-semibold uppercase tracking-[.18em] text-[var(--text-tertiary)] transition-colors hover:text-[var(--text-primary)]"
-        >
-          ← allok
-        </Link>
-        <h1 className="mt-4 text-[clamp(2.2rem,6vw,3.75rem)] font-medium tracking-[-.03em] text-[var(--text-primary)]">
-          {title}
-        </h1>
-        {updated ? <p className="mt-4 text-sm text-[var(--text-tertiary)]">{updated}</p> : null}
-        <div className="mt-12 divide-y divide-[var(--line)] border-y border-[var(--line)]">
-          {sections.map(([heading, body]) => (
-            <section key={heading} className="grid gap-3 py-7 sm:grid-cols-[1fr_2fr] sm:gap-10">
-              <h2 className="text-base font-medium text-[var(--text-primary)]">{heading}</h2>
-              <div className="leading-relaxed text-[var(--text-secondary)]">{body}</div>
+    <div className={`pen bm ${penFonts}`} lang={idioma}>
+      <Cabecera idioma={idioma} cambia={cambia} />
+      <main>
+        <header className="bm-abre lg-abre">
+          <h1 className="bm-h1">{title}</h1>
+          {updated ? <p>{updated}</p> : null}
+        </header>
+        <div className="bm-relato lg-texto" data-claro>
+          {sections.map(([titulo, cuerpo]) => (
+            <section key={titulo}>
+              <h2>{titulo}</h2>
+              <div>{cuerpo}</div>
             </section>
           ))}
+          {children}
         </div>
-      </article>
-    </main>
+      </main>
+      <Pie idioma={idioma} cambia={cambia} manos={false} />
+    </div>
   );
 }

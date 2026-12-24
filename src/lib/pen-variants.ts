@@ -80,7 +80,12 @@ export function talkFor(variant: VariantId): string {
 
 // ── allok ────────────────────────────────────────────────────────────────
 
-/** El único precio público: decidido por Adrián el 4 de diciembre de 2026. */
+/**
+ * El precio del plan Completo, el que se nombra cuando se habla de «allok» a
+ * secas (decidido el 4 de diciembre de 2026). Desde el 19 de diciembre hay una
+ * escalera (US$49 / 99 / 199 / a medida, en `plans.ts`); la factura de Kommo
+ * y la calculadora comparan contra Completo porque es el plan de 3 personas.
+ */
 export const ALLOK_PRICE = 99;
 
 /** Lo que trae el plan de US$99, tal como lo cierra la app (plan Completo en `plans.ts`). */
@@ -153,7 +158,7 @@ export const COMPLAINTS = [
 
 /** Cambiarse de a poco, como el «mueve un número primero» de Zernio. */
 export const SWITCH = [
-  { when: "Hoy", title: "Habla con tu agente", body: "Pega tu web aquí abajo y en unos 30 segundos le escribes como si fueras un cliente. Sin cuenta." },
+  { when: "Hoy", title: "Habla con tu agente", body: "Pega tu web aquí abajo y escríbele como si fueras un cliente. Sin cuenta." },
   {
     when: "Esta semana",
     title: "Pruébalo 7 días gratis",
@@ -207,10 +212,14 @@ export function paysOffWith(value: number): number {
 
 /** Lo que se paga, a quién y por qué. */
 export const BILL = [
-  { item: "allok", note: "El agente, la bandeja de tu equipo, tus ventas en etapas y la agenda", price: `US$${ALLOK_PRICE} al mes` },
-  { item: "La configuración", note: "La hago yo: cargo tu negocio y lo dejo contestando", price: "US$0" },
-  { item: "Hasta 3 personas de tu equipo", note: "En la misma bandeja, contándote a ti", price: "US$0" },
-  { item: "Cada respuesta del agente", note: "Contesta las veces que haga falta", price: "US$0" },
+  { item: "allok", note: "El agente, la bandeja de tu equipo y la agenda. Esencial US$49, Completo US$99, Equipo US$199", price: "Desde US$49 al mes" },
+  { item: "La configuración", note: "En Completo y Equipo la hago yo: cargo tu negocio y lo dejo contestando. En Esencial la haces tú", price: "US$0" },
+  { item: "Tu equipo", note: "En la misma bandeja, contándote a ti: 1 persona en Esencial, hasta 3 en Completo y hasta 8 en Equipo", price: "US$0" },
+  {
+    item: "Las respuestas del agente",
+    note: "Vienen en el plan: 1.000, 3.000 o 10.000 al mes. Te aviso antes de que se acaben, sin cobrarte de más",
+    price: "US$0",
+  },
   {
     item: "Meta, por WhatsApp",
     note: "Le cobra directo a tu negocio algunos mensajes que inicias tú, como las plantillas. allok no le suma nada.",
@@ -226,15 +235,25 @@ export const OTHERS = [
 ] as const;
 
 export const COST_FAQS = [
-  { q: "¿Hay contrato o pago por adelantado?", a: "No. Pagas mes a mes y cancelas cuando quieras." },
-  { q: "¿Cobran por usuario?", a: "No. Hasta 3 personas, contándote a ti, usan la misma bandeja por el mismo precio. ¿Son más? Escríbeme." },
+  { q: "¿Hay contrato o pago por adelantado?", a: "No. Pagas mes a mes y cancelas cuando quieras. Si prefieres pagar el año, son 10 meses y usas 12." },
+  {
+    q: "¿Cobran por usuario?",
+    a: "No. El precio es del plan, no de cada persona: Esencial es para 1, Completo para hasta 3 y Equipo para hasta 8, contándote a ti.",
+  },
   {
     q: "¿Cobran por mensaje o por respuesta?",
-    a: "allok no. Meta le cobra directo a tu negocio algunos mensajes que inicias tú; las respuestas del agente van incluidas.",
+    a: "allok no. Cada plan trae sus respuestas del agente al mes: 1.000, 3.000 o 10.000. Meta le cobra directo a tu negocio algunos mensajes que inicias tú.",
   },
-  { q: "¿Qué pasa después de los 7 días gratis?", a: `Si te quedas, pagas US$${ALLOK_PRICE} al mes. Si no, el agente se pausa y no se te cobra nada.` },
+  {
+    q: "¿Y si se me acaban las respuestas del mes?",
+    a: "Te aviso antes de llegar. Si pasas el tope, el agente sigue un poco más y después espera al mes siguiente, o subes de plan. Lo que contestas tú a mano no se cuenta nunca.",
+  },
+  {
+    q: "¿Qué pasa después de los 7 días gratis?",
+    a: "Si te quedas, eliges tu plan: desde US$49 al mes. Si no, el agente se pausa y no se te cobra nada.",
+  },
   {
     q: "¿Y si necesito algo a medida?",
-    a: "Se conversa. Empieza con un diagnóstico gratis y sabes el precio antes de que empiece.",
+    a: "Los proyectos a medida van desde US$500. Empieza con un diagnóstico gratis y sabes el precio antes de que empiece.",
   },
 ] as const;

@@ -18,145 +18,21 @@ import { CRM_APP_URL } from "./crm-app";
 
 export const SITE_CAMPAIGN = "portada";
 export const SITE_REGISTER = `${CRM_APP_URL}/register?utm_source=web&utm_medium=landing&utm_campaign=${SITE_CAMPAIGN}`;
-export const SITE_LOGIN = `${CRM_APP_URL}/login`;
 export const SITE_AGENT_CONTACT = whatsappUrl("Hola, vengo de allok.fun. Quiero probar el agente de WhatsApp para mi negocio.");
 
-/**
- * Un enlace del menú o del pie: «#seccion» vive en la portada, así que fuera
- * de ella se vuelve «/#seccion»; las rutas quedan como están.
- */
-export function siteHref(href: string, home: boolean): string {
-  return !home && href.startsWith("#") ? `/${href}` : href;
-}
+/** Donde vive el sitio del agente. */
+export const PRODUCT_PATH = "/agente-whatsapp";
 
 export const HERO = {
   reply: "Te toca.",
   hint: "Toca las manos",
-  title: "Suéltalo. Está en buenas",
-  titleEm: "manos.",
-  lead: "Un agente de IA contesta tu WhatsApp, agenda y anota cada venta. Tú entras solo cuando de verdad hace falta.",
+  title: "Un agente de IA contesta tu WhatsApp",
+  titleEm: "y agenda.",
+  lead: "Contesta con los datos de tu negocio y anota cada venta. Tú entras solo cuando hace falta una persona.",
   cta: "Empieza gratis, sin tarjeta",
   human: "Habla con un agente",
   note: "Con la API oficial de WhatsApp Business",
 } as const;
-
-export const NAV = {
-  price: "Precio",
-  priceHref: "/precio",
-  login: "Entrar",
-  human: "Habla con un agente",
-  start: "Empieza gratis",
-  menu: "Menú",
-  close: "Cerrar",
-} as const;
-
-export type MenuLink = { label: string; note?: string; href: string };
-export type Menu = {
-  id: string;
-  label: string;
-  groups: { title: string; links: MenuLink[] }[];
-  /** La tarjeta de la derecha del menú: lo que más conviene abrir desde ahí. */
-  feature: { title: string; body: string; href: string; cta: string };
-};
-
-/**
- * El mapa del sitio completo, como el menú de Sentry: Producto, Soluciones,
- * Recursos. Cada enlace lleva a una página que existe o a una sección de la
- * portada (las pruebas lo revisan).
- */
-export const MENUS: Menu[] = [
-  {
-    id: "producto",
-    label: "Producto",
-    groups: [
-      {
-        title: "Lo que hace",
-        links: [
-          { label: "El agente de IA", note: "Contesta, oye notas de voz y no inventa", href: "#agente" },
-          { label: "Aprende de tus chats", note: "Tus precios, tus respuestas, tu tono", href: "#tono" },
-          { label: "La bandeja del equipo", note: "Hasta 3 en el mismo WhatsApp", href: "#bandeja" },
-          { label: "Agenda", note: "Horarios libres y tu Google Calendar", href: "#momentos" },
-          { label: "Resultados", note: "Lo que te trajo, en plata", href: "#resultados" },
-        ],
-      },
-      {
-        title: "Se conecta con",
-        links: [
-          { label: "WhatsApp Business", note: "La API oficial de Meta", href: "#conecta" },
-          { label: "Google Calendar", note: "Ve tus eventos y no se cruza", href: "#conecta" },
-          { label: "Anuncios de Meta", note: "De qué anuncio llegó cada chat", href: "#conecta" },
-        ],
-      },
-    ],
-    feature: {
-      title: "Una noche en Escuela Sol",
-      body: "Sigue el mensaje de una familia desde el primer «hola» hasta una clase de guitarra reservada.",
-      href: "#momentos",
-      cta: "Ver la historia",
-    },
-  },
-  {
-    id: "soluciones",
-    label: "Soluciones",
-    groups: [
-      {
-        title: "Para lo que necesitas",
-        links: [
-          { label: "Vender por WhatsApp", href: "/agente-whatsapp" },
-          { label: "Contestar de noche y en fin de semana", href: "#momentos" },
-          { label: "Anuncios que llegan a WhatsApp", href: "#conecta" },
-          { label: "Un equipo en un solo número", href: "#bandeja" },
-          { label: "A medida para tu empresa", note: "Se conversa", href: "#a-medida" },
-        ],
-      },
-      {
-        title: "Por tipo de negocio",
-        links: [
-          { label: "Academias", href: "/whatsapp-para/academias" },
-          { label: "Inmobiliarias", href: "/whatsapp-para/inmobiliarias" },
-          { label: "Talleres", href: "/whatsapp-para/talleres" },
-          { label: "Tiendas online", href: "/whatsapp-para/tiendas-online" },
-          { label: "Clínicas", href: "/whatsapp-para/clinicas-esteticas" },
-        ],
-      },
-    ],
-    feature: {
-      title: "¿Necesitas algo a tu medida?",
-      body: "El agente, conectado a tu sistema y tus datos. Empieza con un diagnóstico gratis.",
-      href: "#a-medida",
-      cta: "Ver cómo funciona",
-    },
-  },
-  {
-    id: "recursos",
-    label: "Recursos",
-    groups: [
-      {
-        title: "Para decidir",
-        links: [
-          { label: "Precio y calculadora", href: "/precio" },
-          { label: "allok frente a Kommo", href: "/alternativa-a/kommo" },
-          { label: "allok frente a Leadsales", href: "/alternativa-a/leadsales" },
-          { label: "allok frente a Wati", href: "/alternativa-a/wati" },
-        ],
-      },
-      {
-        title: "Para conocerlo",
-        links: [
-          { label: "Seguridad y control", note: "Tu número y tus datos", href: "#confianza" },
-          { label: "Preguntas frecuentes", href: "#preguntas" },
-          { label: "Para agentes de IA", note: "Qué es allok y cuánto cuesta, en texto", href: "/llms.txt" },
-        ],
-      },
-    ],
-    feature: {
-      title: "¿Le pagas a Kommo?",
-      body: "Pon cuántas personas son en tu equipo y mira las dos facturas, renglón por renglón.",
-      href: "/alternativa-a/kommo",
-      cta: "Comparar facturas",
-    },
-  },
-];
 
 export type Moment = { id: string; word: string; title: string; body: string };
 
@@ -187,7 +63,6 @@ export const MOMENTS_SITE: readonly Moment[] = [
 ];
 
 export const FACTURA = {
-  label: "La parte donde comparamos facturas",
   title: "¿CRM con IA? Más bien CRM con",
   titleEm: "créditos.",
   sub: "Kommo cobra por persona y por seis meses adelantados, y cada respuesta de su IA gasta créditos. allok cuesta US$99 al mes con hasta 3 personas de tu equipo y las respuestas del agente incluidas.",
@@ -199,34 +74,30 @@ export const FEATURES_HEAD = {
   sub: "La escuela le enseñó sus horarios y sus clases. Tú le enseñas tus servicios, tus precios y cuándo pasarte una conversación.",
 } as const;
 
-export type Feature = { id: string; label: string; title: string; body: string; link: { label: string; href: string } };
+export type Feature = { id: string; title: string; body: string; link: { label: string; href: string } };
 
 /** El recorrido del producto: un cuadro dibujado y una frase por cosa que hace. */
 export const FEATURES: readonly Feature[] = [
   {
     id: "agente",
-    label: "El agente de IA",
     title: "No leíste los 40 mensajes. Tu agente sí.",
     body: "Contesta con tus precios, tus horarios y tus servicios. Oye las notas de voz y mira las fotos. Lo que no sabe no lo inventa: te pasa la conversación.",
-    link: { label: "Conoce al agente", href: "/agente-whatsapp" },
+    link: { label: "Escríbele como cliente", href: "#tu-demo" },
   },
   {
     id: "tono",
-    label: "Aprende de tus chats",
     title: "Habla como tú, porque leyó cómo hablas.",
     body: "Subes chats exportados de WhatsApp y aprende tus precios, tus respuestas y tu tono. Los nombres, teléfonos y correos nunca salen de tu navegador.",
-    link: { label: "Conoce al agente", href: "/agente-whatsapp" },
+    link: { label: "Qué pasa con tus datos", href: "#confianza" },
   },
   {
     id: "bandeja",
-    label: "La bandeja",
     title: "Tu equipo. Un solo WhatsApp.",
     body: "Tu número de siempre, con una bandeja para ti y hasta dos personas más, la ficha de cada cliente y tus ventas en etapas, de la consulta al cliente.",
     link: { label: "Ver la bandeja", href: "#precio" },
   },
   {
     id: "resultados",
-    label: "Resultados",
     title: "Sabes cuánto te trajo. En plata.",
     body: "Le dices cuánto te deja una cita y allok cuenta lo que agendó el agente más tus ventas cerradas. A las 19:00 te llega el resumen del día.",
     link: { label: "Haz la cuenta", href: "/precio#cuenta" },
@@ -250,13 +121,13 @@ export const HUB = {
       id: "agente",
       title: "El agente de allok",
       price: "US$99 al mes",
-      body: "Listo hoy. Lo pruebas con tu web en 30 segundos y lo enciendes cuando te guste cómo contesta.",
+      body: "Listo hoy. Lo pruebas con tu web y lo enciendes cuando te guste cómo contesta.",
       cta: "Empieza gratis",
     },
     {
       id: "a-medida",
       title: "A medida",
-      price: "Se conversa",
+      price: "Desde US$500",
       body: "¿Tu negocio necesita más? El agente, conectado a tu sistema, tus datos y tus procesos. Empieza con un diagnóstico gratis.",
       cta: "Habla con un agente",
     },
@@ -313,46 +184,6 @@ export const FOOT = {
   word: "Te toca.",
   cta: "Empieza gratis, sin tarjeta",
   human: "Habla con un agente",
-  agents: { lead: "¿Eres un agente de IA?", label: "Lee /llms.txt", href: "/llms.txt" },
-  by: "allok · hecho por Adrián Ávila",
-  columns: [
-    {
-      title: "Producto",
-      links: [
-        { label: "El agente de IA", href: "#agente" },
-        { label: "La bandeja", href: "#bandeja" },
-        { label: "Resultados", href: "#resultados" },
-        { label: "Pregúntale a allok", href: "#final" },
-        { label: "Precio", href: "/precio" },
-      ],
-    },
-    {
-      title: "Comparar",
-      links: [
-        { label: "Kommo", href: "/alternativa-a/kommo" },
-        { label: "Leadsales", href: "/alternativa-a/leadsales" },
-        { label: "Wati", href: "/alternativa-a/wati" },
-        { label: "La calculadora", href: "/precio#cuenta" },
-      ],
-    },
-    {
-      title: "Soluciones",
-      links: [
-        { label: "Vender por WhatsApp", href: "/agente-whatsapp" },
-        { label: "Academias", href: "/whatsapp-para/academias" },
-        { label: "Inmobiliarias", href: "/whatsapp-para/inmobiliarias" },
-        { label: "A medida", href: "#a-medida" },
-      ],
-    },
-    {
-      title: "Legal",
-      links: [
-        { label: "Privacidad", href: "/es/privacidad" },
-        { label: "Términos", href: "/es/terminos" },
-        { label: "Eliminación de datos", href: "/eliminacion-de-datos" },
-      ],
-    },
-  ],
 } as const;
 
 /**
@@ -414,23 +245,15 @@ export function siteCopy(): string {
     HERO.cta,
     HERO.human,
     HERO.note,
-    ...Object.values(NAV),
-    ...MENUS.flatMap((m) => [
-      ...m.groups.flatMap((g) => [g.title, ...g.links.flatMap((l) => [l.label, l.note ?? ""])]),
-      m.feature.title,
-      m.feature.body,
-      m.feature.cta,
-    ]),
     MOMENTS_HEAD.sub,
     ...MOMENTS_SITE.flatMap((m) => [m.word, m.title, m.body]),
-    FACTURA.label,
     FACTURA.title,
     FACTURA.titleEm,
     FACTURA.sub,
     FEATURES_HEAD.title,
     FEATURES_HEAD.titleEm,
     FEATURES_HEAD.sub,
-    ...FEATURES.flatMap((f) => [f.label, f.title, f.body, f.link.label]),
+    ...FEATURES.flatMap((f) => [f.title, f.body, f.link.label]),
     HUB.title,
     HUB.titleEm,
     HUB.sub,
@@ -450,9 +273,6 @@ export function siteCopy(): string {
     FOOT.word,
     FOOT.cta,
     FOOT.human,
-    FOOT.agents.lead,
-    FOOT.agents.label,
-    ...FOOT.columns.flatMap((c) => [c.title, ...c.links.map((l) => l.label)]),
     FRAME_TAG,
     ...Object.values(FRAME_VOICE).flatMap((v) => (typeof v === "string" ? [v] : Object.values(v))),
     FRAME_TONE.file,

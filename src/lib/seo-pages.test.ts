@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { COMPARISONS, SEO_PAGES, VERTICALS, fullTitle, seoCta, seoPath } from "./seo-pages";
+import { COMPARISONS, SEO_PAGES, VERTICALS, fullTitle, priceLine, seoCta, seoPath } from "./seo-pages";
 import { faqJsonLd, jsonLdHtml } from "./seo";
 import { registerUrl } from "./plans";
 
@@ -33,11 +33,6 @@ for (const page of SEO_PAGES) {
     for (const f of page.faqs) assert.ok(f.q.trim() && f.a.trim());
   });
 
-  test(`${path}: tiene un botón`, () => {
-    const cta = seoCta(page);
-    assert.ok(cta.href && cta.label);
-  });
-
   test(`${path}: sin promesas de tiempo fijo ni palabras de humo`, () => {
     const text = JSON.stringify(page).toLowerCase();
     for (const banned of ["revolucion", "en segundos", "24/7", "al instante", "garantizado", "prueba gratis", "días gratis"]) {
@@ -62,23 +57,14 @@ test("cada dato de la competencia cita su fuente en el código", () => {
   }
 });
 
-test("inmobiliarias manda a REI; el resto al botón de los planes", () => {
-  for (const page of VERTICALS) {
-    const cta = seoCta(page);
-    if (page.slug === "inmobiliarias") assert.equal(cta.href, "/rei");
-    else assert.notEqual(cta.href, "/rei");
-  }
+test("el botón es la prueba del plan Completo, igual en todas", () => {
+  assert.equal(seoCta().href, registerUrl("pro"));
 });
 
-test("con autoservicio, el botón es el registro del plan Completo", () => {
-  const before = process.env.NEXT_PUBLIC_SELF_SERVE;
-  process.env.NEXT_PUBLIC_SELF_SERVE = "true";
-  try {
-    assert.equal(seoCta(COMPARISONS[0]!).href, registerUrl("pro"));
-  } finally {
-    if (before === undefined) delete process.env.NEXT_PUBLIC_SELF_SERVE;
-    else process.env.NEXT_PUBLIC_SELF_SERVE = before;
-  }
+test("no contradicen a /precio: 3 personas, configuración incluida, y Rei es otro producto", () => {
+  const text = JSON.stringify(SEO_PAGES);
+  assert.doesNotMatch(text, /todo (tu|el) equipo|sin importar cuántas personas|US\$199, una|\bREI\b/i);
+  assert.match(priceLine(), /US\$99 al mes, con hasta 3 personas/);
 });
 
 test("el FAQPage lleva cada pregunta y escapa «<»", () => {

@@ -494,16 +494,6 @@
   color: var(--pen-ink-60);
 }
 
-.pen-head-glyph {
-  display: flex;
-  align-items: flex-end;
-  gap: clamp(20px, 3vw, 40px);
-  max-width: none;
-}
-.pen-head-glyph .pen-glyph {
-  flex: none;
-}
-
 .pen-ledger {
   margin: clamp(40px, 5vw, 72px) 0 0;
   border-top: 1px solid var(--pen-ink-15);
@@ -692,5 +682,154 @@
   .pen-proto a {
     min-width: 26px;
     padding: 6px 8px;
+  }
+}
+
+/* ── La escalera de planes (/precio) ──────────────────────── */
+.pen-ladder-box {
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.pen-ladder-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--pen-ink-15);
+  border-radius: 999px;
+}
+.pen-ladder-switch button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--pen-ink-60);
+  font-family: var(--pen-sans);
+  font-size: 15px;
+  cursor: pointer;
+}
+.pen-ladder-switch button[aria-pressed="true"] {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+.pen-ladder-switch button span {
+  margin-left: 6px;
+  font-family: var(--pen-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--pen-blue);
+}
+.pen-ladder-switch button[aria-pressed="true"] span {
+  color: var(--pen-blue-soft);
+}
+.pen-ladder {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: clamp(28px, 3vw, 40px) 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--pen-ink-15);
+  border: 1px solid var(--pen-ink-15);
+}
+.pen-ladder > li {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.4vw, 36px);
+  background: var(--pen-paper);
+}
+.pen-ladder > li.is-featured {
+  background: var(--pen-ink);
+  color: var(--pen-paper);
+}
+.pen-ladder > li.is-featured .pen-label,
+.pen-ladder > li.is-featured .pen-ladder-unit,
+.pen-ladder > li.is-featured .pen-ladder-line,
+.pen-ladder > li.is-featured .pen-ladder-note {
+  color: rgb(255 255 255 / 0.66);
+}
+.pen-ladder > li.is-featured .pen-btn {
+  background: var(--pen-blue);
+}
+.pen-ladder > li.is-featured .pen-ladder-features {
+  border-color: rgb(255 255 255 / 0.16);
+}
+.pen-ladder-name {
+  margin: 10px 0 0;
+  font-family: var(--pen-serif);
+  font-size: clamp(26px, 2.3vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.pen-ladder-price {
+  margin: 22px 0 0;
+  font-family: var(--pen-serif);
+  font-size: clamp(40px, 3.6vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pen-ladder-price small {
+  font-family: var(--pen-mono);
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.pen-ladder-unit {
+  margin: 10px 0 0 !important;
+  font-family: var(--pen-mono);
+  font-size: 13px;
+  color: var(--pen-ink-60);
+}
+.pen-ladder-line {
+  margin: 18px 0 22px !important;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--pen-ink-60);
+}
+.pen-ladder-cta {
+  margin-top: auto;
+  padding-top: 28px;
+}
+.pen-ladder .pen-btn {
+  width: 100%;
+}
+.pen-ladder-note {
+  margin: 10px 0 0;
+  font-family: var(--pen-mono);
+  font-size: 12.5px;
+  text-align: center;
+  color: var(--pen-ink-60);
+}
+.pen-ladder-features {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 20px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--pen-ink-15);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.pen-ladder-features li {
+  position: relative;
+  padding-left: 16px;
+}
+.pen-ladder-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pen-blue);
+}
+@media (max-width: 1080px) {
+  .pen-ladder {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .pen-ladder {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

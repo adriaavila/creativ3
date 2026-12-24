@@ -1,0 +1,45 @@
+/* /agente-whatsapp, /precio y /alternativa-a/kommo, vestidas como el resto del sitio (22 de diciembre de 2026):
+   una sola letra, el azul para lo que se toca, la portada de noche y el mismo margen. Va después de las otras hojas. */
+.pen.is-site {
+  --noche: #0b0d0e; --hueso: #f1f2ee; --humo: #a5abb1; --acento: #1f4bff; --arriba: 72px;
+  --site-bar: 72px;
+  --pen-measure: 1416px;
+  --pen-serif: var(--pen-sans);
+  --pen-mono: var(--pen-sans);
+}
+.pen.is-site em { font-style: normal; font-weight: inherit; letter-spacing: inherit; padding: 0; }
+.pen.is-site :is(.pen-h2, .site-display, .pen-display, .site-feature-title, .site-end-word) { font-weight: 500; letter-spacing: -0.048em; text-wrap: balance; }
+.pen.is-site .pen-head > .pen-h2 { margin-top: 0 !important; }
+.pen.is-site .pen-h2 { font-size: clamp(34px, 4.6vw, 68px); line-height: 1.02; }
+.pen.is-site .pen-h2.is-big { font-size: clamp(44px, 7vw, 124px); line-height: 0.96; }
+.pen.is-site .pen-label, .pen.is-site .site-hero-note { font-size: 17px; letter-spacing: -0.005em; text-transform: none; }
+.pen.is-site .pen-ink { stroke: var(--acento); stroke-width: 3px; }
+.pen.is-site .pen-btn { background: var(--acento); color: #fff; font-weight: 600; font-size: 17px; }
+.pen.is-site .pen-btn.is-big { min-height: 58px; padding: 0 30px; font-size: 17px; }
+.pen.is-site .pen-btn:hover { background: var(--acento); transform: translateY(-2px); }
+.pen.is-site .pen-btn:disabled { background: var(--pen-ink-15); color: var(--pen-ink-60); transform: none; }
+.pen.is-site :is(.pen-link, .site-ghost) { font-size: 16.5px; text-decoration-color: currentColor; text-decoration-thickness: 1.5px; }
+.pen.is-site .pen-link::after { content: none; }
+/* La portada de noche, de lado a lado aunque el contenido tenga tope. */
+.pen.is-site .pen-hero { min-height: 0; padding-block: calc(var(--arriba) + clamp(56px, 8vw, 120px)) clamp(64px, 8vw, 120px); color: var(--hueso); }
+.pen.is-site .pen-hero::before { content: ""; position: absolute; inset: 0 -100vmax; z-index: -1; background: var(--noche); }
+.pen.is-site > main { isolation: isolate; }
+.pen.is-site .pen-hero .pen-display { margin-top: 0 !important; }
+.pen.is-site .pen-hero :is(.pen-lead, .pen-answer-note) { color: var(--humo); }
+.pen.is-site .pen-hero > :is(.pen-answer, .pen-hero-rest, .pen-hero-top) .pen-link { color: var(--hueso); }
+/* La factura es de papel también sobre la noche. */
+.pen.is-site .pen-bill { color: var(--pen-ink); }
+.pen.is-site .pen-sources { margin-top: 28px; }
+/* Una sola voz: nada en mayúsculas ni en cursiva. */
+.pen.is-site :is(p, span, small, b, strong, figcaption, dt, dd, li, label, h3) { text-transform: none; font-style: normal; }
+.pen.is-site :is(input, textarea)::placeholder, .pen.is-site :is(input, textarea) { font-style: normal; }
+.pen.is-site :is(.site-tag, .site-bubble-who, .site-learned dt, .site-way-price) { letter-spacing: 0; font-size: 13.5px; }
+.pen.is-site .pen-answer-price { font-weight: 500; }
+.pen.is-site .mateo-intro h2 { font-weight: 500; }
+.pen.is-site .site-feature-title { margin-top: 0 !important; }
+@media (max-width: 760px) {
+  /* En el celular la línea da la vuelta antes del título siguiente, sin cruzarlo. */
+  .pen.is-site .site-feature { margin-top: 128px; }
+}
+.pen.is-site .pen-ladder-note { margin-top: 10px; }
+.pen.is-site .bm-otras { padding-block: clamp(96px, 12vw, 180px) 0; }

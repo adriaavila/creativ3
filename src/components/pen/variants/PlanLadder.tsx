@@ -44,7 +44,7 @@ function cta(plan: Plan, billing: Billing, variant: VariantId): { href: string; 
   url.searchParams.set("plan", plan.appPlan);
   if (plan.trialDays) return { href: url.toString(), label: "Empieza gratis", note: `${plan.trialDays} días gratis, sin tarjeta.` };
   url.searchParams.set("pagar", "1");
-  return { href: url.toString(), label: `Elegir ${plan.name}`, note: "Dejas tu tarjeta y se cobra al terminar los 7 días gratis." };
+  return { href: url.toString(), label: `Elegir ${plan.name}`, note: "7 días gratis, con tarjeta." };
 }
 
 export default function PlanLadder({ variant }: { variant: VariantId }) {

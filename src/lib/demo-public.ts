@@ -21,6 +21,6 @@ export function allokDemoProfile() {
       notes: PRICE.includes.join(". "),
     }],
     faqs: [{ q: "¿Cómo lo pruebo?", a: "Tienes 7 días gratis, sin tarjeta. La configuración está incluida y puedes usar tu número de siempre." }],
-    sourceUrls: ["https://allok.fun/", "https://allok.fun/precio"],
+    sourceUrls: ["https://allok.fun/", "https://allok.fun/crm"],
   });
 }

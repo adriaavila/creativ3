@@ -1,6 +1,7 @@
 import AllokLogo from "@/components/brand/AllokLogo";
 import { WordmarkSvg } from "@/components/ak/Brand";
 import { penFonts } from "@/components/pen/fonts";
+import CostoMeta from "@/components/producto/CostoMeta";
 import HeroManos from "@/components/producto/HeroManos";
 import ProductNav from "@/components/producto/ProductNav";
 import ProductTabs from "@/components/producto/ProductTabs";
@@ -579,6 +580,7 @@ export default function ProductPage({ locale }: { locale: ProductLocale }) {
               })}
             </div>
             <p className="pd-plans-foot">{t.plans.foot}</p>
+            <CostoMeta locale={locale} t={t.plans.meta} />
           </div>
         </section>
 

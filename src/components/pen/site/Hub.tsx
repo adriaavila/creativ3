@@ -52,7 +52,7 @@ export default function Hub() {
         {HUB.ways.map((w) => (
           <article key={w.id} id={w.id === "a-medida" ? "a-medida" : undefined} className="site-way">
             <h3>{w.title}</h3>
-            <p className={w.id === "a-medida" ? "site-way-price is-words" : "site-way-price"}>{w.price}</p>
+            <p className="site-way-price is-words">{w.price}</p>
             <p className="site-way-body">{w.body}</p>
             {w.id === "a-medida" ? (
               <a className="pen-link" href={SITE_AGENT_CONTACT} target="_blank" rel="noopener noreferrer">

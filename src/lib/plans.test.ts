@@ -147,7 +147,7 @@ test("ninguna tarjeta de plan cobra por Payment Link: el pago pasa por el regist
       for (const plan of PLANS) assert.ok(!planCta(plan).href.includes("buy.stripe.com"), plan.key);
     });
   }
-  for (const file of ["src/app/precio/page.tsx", "src/app/agente-whatsapp/page.tsx"]) {
+  for (const file of ["src/components/producto/ProductPage.tsx", "src/app/agente-whatsapp/page.tsx"]) {
     const source = readFileSync(file, "utf8");
     assert.ok(!source.includes("buy.stripe.com") && !source.includes("ESENCIAL_LINK"), file);
   }

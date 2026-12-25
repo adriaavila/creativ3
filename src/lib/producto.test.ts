@@ -169,3 +169,23 @@ test("entrar y registrarse pasan por allok.fun/login y /signup, listas para un d
   const page = readFileSync(join(process.cwd(), "src", "components", "producto", "ProductPage.tsx"), "utf8");
   assert.ok(!page.includes("CRM_APP_URL"), "la página no enlaza directo a la app");
 });
+
+test("los planes y los cobros viven solo en /crm (Adrián, 2026-12-25: «allok.fun es aparte»)", () => {
+  const read = (...p: string[]) => readFileSync(join(process.cwd(), ...p), "utf8");
+  assert.ok(read("next.config.ts").includes('{ source: "/precio", destination: "/crm#planes"'));
+  assert.ok(!existsSync(join(process.cwd(), "src", "app", "precio")));
+  // El portafolio nombra el producto y enlaza a su página, sin sus precios. US$500 es el piso de los proyectos a medida.
+  for (const f of ["buenas-manos.ts", "buenas-manos.en.ts", "agencia-web.ts", "agencia-web.en.ts", "seo.ts"]) assert.doesNotMatch(read("src", "lib", f), /US\$(49|99|199)\b/, f);
+  for (const f of ["Portada.tsx", "Productos.tsx", "meta.ts"]) assert.doesNotMatch(read("src", "components", "buenas-manos", "paginas", f), /US\$(49|99|199)\b/, f);
+  assert.doesNotMatch(read("src", "app", "agente-whatsapp", "page.tsx"), /US\$/);
+});
+
+test("la página dice lo que Meta cobra aparte y qué pasa con la tarjeta a los 7 días", () => {
+  for (const l of PRODUCT_LOCALES) {
+    const t = PRODUCT_COPY[l];
+    assert.match(t.plans.foot, /1[.,]000/);
+    assert.match(t.plans.meta.body, /1[.,]001/);
+    assert.ok(t.plans.meta.result.includes("{n}") && t.plans.meta.result.includes("{usd}"));
+    assert.ok(t.faq.items.some((f) => /tarjeta al elegir el plan|card when choosing the plan/.test(f.a)));
+  }
+});

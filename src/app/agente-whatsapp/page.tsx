@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Otras } from "@/components/buenas-manos/paginas/Agente";
 import PenDemo from "@/components/pen/PenDemo";
 import { FEATURE_FRAMES } from "@/components/pen/site/Frames";
@@ -7,15 +8,13 @@ import ClosingQuestion from "@/components/pen/site/ClosingQuestion";
 import HeroHands from "@/components/pen/site/HeroHands";
 import Hub, { HubTitle } from "@/components/pen/site/Hub";
 import SiteShell from "@/components/pen/site/SiteShell";
-import KommoReceipt from "@/components/pen/variants/KommoReceipt";
 import {
-  FACTURA,
   FAQ_HEAD,
   FEATURES,
   FEATURES_HEAD,
   FOOT,
   HUB,
-  PRICE,
+  PLANES_HEAD,
   SITE_CAMPAIGN,
   SITE_FAQS,
   SITE_AGENT_CONTACT,
@@ -23,7 +22,6 @@ import {
   TRUST,
   TRUST_HEAD,
 } from "@/lib/pen-site";
-import { KOMMO } from "@/lib/pen-variants";
 import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
 
 // El sitio de producto del agente de WhatsApp. Fue la portada del 9 al 20 de diciembre de 2026; desde
@@ -31,7 +29,7 @@ import { faqJsonLd, jsonLdHtml } from "@/lib/seo";
 
 const TITLE = "allok · Un agente de IA para tu WhatsApp";
 const DESCRIPTION =
-  "Un agente de IA contesta tu WhatsApp, agenda y anota cada venta. US$99 al mes, hasta 3 personas de tu equipo. Pruébalo 7 días gratis, sin tarjeta.";
+  "Un agente de IA contesta tu WhatsApp, agenda y anota cada venta. Pruébalo 7 días gratis, sin tarjeta.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -123,85 +121,19 @@ export default function AgenteWhatsApp() {
         </ul>
       </section>
 
+      {/* Los planes y los cobros viven solo en /crm (Adrián, 2026-12-25). */}
       <section className="pen-section" id="precio" aria-labelledby="precio-title">
         <header className="pen-head">
           <h2 id="precio-title" className="pen-h2">
-            {PRICE.title}{" "}
-            <em>
-              {PRICE.titleEm}
-            </em>
+            {PLANES_HEAD.title} <em>{PLANES_HEAD.titleEm}</em>
           </h2>
-          <p className="pen-sub">{PRICE.sub}</p>
+          <p className="pen-sub">{PLANES_HEAD.sub}</p>
         </header>
-        <div className="site-price">
-          <article className="site-price-main" aria-labelledby="precio-agente">
-            <h3 id="precio-agente" className="site-price-name">
-              El agente de allok
-            </h3>
-            <p className="site-price-amount">
-              <span>US${PRICE.amount}</span>
-              <small>al mes, hasta 3 personas</small>
-            </p>
-            <ul className="site-price-list">
-              {PRICE.includes.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <div className="site-price-ctas">
-              <a className="pen-btn is-big" href={SITE_REGISTER}>
-                Empieza gratis, sin tarjeta
-              </a>
-              <p className="pen-fine">7 días gratis. Mes a mes. 30 días de garantía.</p>
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
-              <a className="pen-link" href="/precio#cuenta">
-                Haz la cuenta con tu negocio
-              </a>
-            </div>
-          </article>
-          <article className="site-price-custom" aria-labelledby="precio-medida">
-            <h3 id="precio-medida" className="site-price-name">
-              A medida
-            </h3>
-            <p className="site-price-amount is-words">Se conversa</p>
-            <ul className="site-price-list">
-              {PRICE.custom.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-            <a className="pen-link" href={SITE_AGENT_CONTACT} target="_blank" rel="noopener noreferrer">
-              Habla con un agente
-            </a>
-          </article>
+        <div className="pen-cta-row">
+          <Link className="pen-btn is-big" href="/crm#planes">
+            {PLANES_HEAD.cta}
+          </Link>
         </div>
-      </section>
-
-      <section className="pen-section site-bill" id="factura" aria-labelledby="factura-title">
-        <div className="site-bill-text">
-          <h2 id="factura-title" className="pen-h2">
-            {FACTURA.title}{" "}
-            <em>
-              {FACTURA.titleEm}
-            </em>
-          </h2>
-          <p className="pen-sub">{FACTURA.sub}</p>
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- <a> simple, sin JS de next/link */}
-          <a className="pen-link" href="/alternativa-a/kommo">
-            La comparación completa
-          </a>
-          <p className="pen-sources is-inline site-bill-sources">
-            Planes que Kommo publica en español, consultados el 8 de diciembre de 2026:{" "}
-            {KOMMO.sources.map((s, i) => (
-              <span key={s.href}>
-                {i > 0 ? " · " : ""}
-                <a href={s.href} target="_blank" rel="noopener noreferrer">
-                  {s.label}
-                </a>
-              </span>
-            ))}
-            .
-          </p>
-        </div>
-        <KommoReceipt />
       </section>
 
       <section className="pen-section" id="preguntas" aria-labelledby="preguntas-title">

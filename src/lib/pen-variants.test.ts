@@ -1,18 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  BILL,
   COMPLAINTS,
-  COST_FAQS,
   INCLUDED,
-  OTHERS,
   STAY,
   SWITCH,
   TIMELINE,
   VARIANTS,
   MAX_SEATS,
   kommoReceipt,
-  paysOffWith,
   registerFor,
   talkFor,
   usd,
@@ -25,9 +21,6 @@ const ALL = [
   ...SWITCH.flatMap((s) => [s.when, s.title, s.body]),
   ...STAY,
   ...TIMELINE.flatMap((t) => [t.when, t.price, t.title, t.body]),
-  ...BILL.flatMap((b) => [b.item, b.note, b.price]),
-  ...OTHERS.flatMap((o) => [o.how, o.cost]),
-  ...COST_FAQS.flatMap((f) => [f.q, f.a]),
 ].join(" ");
 
 test("Kommo Avanzado: seis meses por adelantado y cerca de 83 respuestas del agente por persona", () => {
@@ -48,16 +41,6 @@ test("la cuenta de Kommo no se rompe con lo que escriba quien visita", () => {
   assert.equal(kommoReceipt(Number.NaN).seats, 1);
   assert.equal(kommoReceipt(999).seats, 3);
   assert.equal(kommoReceipt(2.6).seats, 3);
-});
-
-test("los US$99 se pagan con los clientes que hagan falta, nunca con cero", () => {
-  assert.equal(paysOffWith(50), 2);
-  assert.equal(paysOffWith(99), 1);
-  assert.equal(paysOffWith(100), 1);
-  assert.equal(paysOffWith(10), 10);
-  assert.equal(paysOffWith(0), 99);
-  assert.equal(paysOffWith(Number.NaN), 99);
-  assert.equal(paysOffWith(1_000_000), 1);
 });
 
 test("los montos se escriben como US$1,080", () => {

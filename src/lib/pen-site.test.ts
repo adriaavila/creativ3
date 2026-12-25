@@ -33,7 +33,6 @@ function routeExists(path: string): boolean {
 
 // Las secciones de /agente-whatsapp (los `id` de la página).
 const SECTIONS = new Set([
-  "factura",
   "momentos",
   "tu-demo",
   "producto",

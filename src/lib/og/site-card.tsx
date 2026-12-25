@@ -18,7 +18,7 @@ const fonts = Promise.all(
   ["Geist-Medium.ttf", "InstrumentSerif-Italic.ttf"].map((f) => readFile(join(process.cwd(), "src/lib/og", f))),
 );
 
-export const SITE_CARD_ALT = "allok. Suéltalo. Está en buenas manos. Un agente de IA para tu WhatsApp, US$99 al mes, hasta 3 personas de tu equipo.";
+export const SITE_CARD_ALT = "allok. Suéltalo. Está en buenas manos. Un agente de IA para tu WhatsApp que contesta y agenda.";
 
 export type CardText = { l1: string; l2: string; em: string; sub: string; foot: string };
 
@@ -26,7 +26,7 @@ const PRODUCTO: CardText = {
   l1: "Suéltalo. Está en",
   l2: "buenas",
   em: "manos.",
-  sub: "Un agente de IA para tu WhatsApp. US$99 al mes, hasta 3 personas.",
+  sub: "Un agente de IA para tu WhatsApp. Contesta y agenda.",
   foot: "7 días gratis, sin tarjeta",
 };
 

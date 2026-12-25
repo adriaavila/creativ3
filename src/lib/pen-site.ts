@@ -62,12 +62,6 @@ export const MOMENTS_SITE: readonly Moment[] = [
   },
 ];
 
-export const FACTURA = {
-  title: "¿CRM con IA? Más bien CRM con",
-  titleEm: "créditos.",
-  sub: "Kommo cobra por persona y por seis meses adelantados, y cada respuesta de su IA gasta créditos. allok cuesta US$99 al mes con hasta 3 personas de tu equipo y las respuestas del agente incluidas.",
-} as const;
-
 export const FEATURES_HEAD = {
   title: "¿Cómo supo qué",
   titleEm: "contestar?",
@@ -94,13 +88,13 @@ export const FEATURES: readonly Feature[] = [
     id: "bandeja",
     title: "Tu equipo. Un solo WhatsApp.",
     body: "Tu número de siempre, con una bandeja para ti y hasta dos personas más, la ficha de cada cliente y tus ventas en etapas, de la consulta al cliente.",
-    link: { label: "Ver la bandeja", href: "#precio" },
+    link: { label: "Ver la bandeja", href: "/crm" },
   },
   {
     id: "resultados",
     title: "Sabes cuánto te trajo. En plata.",
     body: "Le dices cuánto te deja una cita y allok cuenta lo que agendó el agente más tus ventas cerradas. A las 19:00 te llega el resumen del día.",
-    link: { label: "Haz la cuenta", href: "/precio#cuenta" },
+    link: { label: "Ver los planes", href: "/crm#planes" },
   },
 ];
 
@@ -120,8 +114,8 @@ export const HUB = {
     {
       id: "agente",
       title: "El agente de allok",
-      price: "US$99 al mes",
-      body: "Listo hoy. Lo pruebas con tu web y lo enciendes cuando te guste cómo contesta.",
+      price: "Listo hoy",
+      body: "Lo pruebas con tu web y lo enciendes cuando te guste cómo contesta.",
       cta: "Empieza gratis",
     },
     {
@@ -134,10 +128,15 @@ export const HUB = {
   ],
 } as const;
 
+export const PLANES_HEAD = {
+  title: "Los planes están en",
+  titleEm: "allok CRM.",
+  sub: "Cuánto cuesta cada uno, qué trae y qué cobra Meta aparte, en una sola página.",
+  cta: "Ver los planes",
+} as const;
+
+/** El plan Completo, para llms.txt y la demo de allok. En pantalla, los precios están solo en /crm. */
 export const PRICE = {
-  title: "Un precio para tu",
-  titleEm: "equipo.",
-  sub: "Hasta 3 personas incluidas, sin seis meses adelantados y sin créditos de IA.",
   amount: 99,
   includes: [
     "El agente de IA, contestando todo el día",
@@ -146,11 +145,6 @@ export const PRICE = {
     "Agenda, confirmaciones y tu Google Calendar",
     "Tus ventas en etapas y el resumen de las 19:00",
     "La configuración, gratis",
-  ],
-  custom: [
-    "Tu sistema y tus datos, conectados",
-    "Empieza con un diagnóstico gratis",
-    "Sabes el precio antes de que empiece",
   ],
 } as const;
 
@@ -175,7 +169,7 @@ export const FAQ_HEAD = {
 export const SITE_FAQS = [
   { q: "¿Tengo que cambiar de número?", a: "No. Usas tu número de WhatsApp de siempre, conectado por la API oficial de Meta." },
   { q: "¿Y si el agente no sabe algo?", a: "No lo inventa. Le dice al cliente que lo confirma con tu equipo, te pasa la conversación y te avisa al celular." },
-  { q: "¿Cuánto cuesta?", a: "US$99 al mes con hasta 3 personas de tu equipo, y la configuración gratis. Los primeros 7 días son gratis y sin tarjeta." },
+  { q: "¿Cuánto cuesta?", a: "Depende del plan. Los precios y lo que Meta cobra aparte están en la página de allok CRM. Los primeros 7 días son gratis y sin tarjeta." },
   { q: "¿Hay contrato?", a: "No. Pagas mes a mes, cancelas cuando quieras y tienes 30 días de garantía." },
   { q: "¿Mi equipo también puede contestar?", a: "Sí. Hasta 3 personas, contándote a ti, entran a la misma bandeja, con la ficha de cada cliente, y el agente se hace a un lado cuando una persona toma la conversación." },
 ] as const;
@@ -247,9 +241,6 @@ export function siteCopy(): string {
     HERO.note,
     MOMENTS_HEAD.sub,
     ...MOMENTS_SITE.flatMap((m) => [m.word, m.title, m.body]),
-    FACTURA.title,
-    FACTURA.titleEm,
-    FACTURA.sub,
     FEATURES_HEAD.title,
     FEATURES_HEAD.titleEm,
     FEATURES_HEAD.sub,
@@ -259,11 +250,11 @@ export function siteCopy(): string {
     HUB.sub,
     ...HUB.nodes.flatMap((n) => [n.label, n.note]),
     ...HUB.ways.flatMap((w) => [w.title, w.price, w.body, w.cta]),
-    PRICE.title,
-    PRICE.titleEm,
-    PRICE.sub,
+    PLANES_HEAD.title,
+    PLANES_HEAD.titleEm,
+    PLANES_HEAD.sub,
+    PLANES_HEAD.cta,
     ...PRICE.includes,
-    ...PRICE.custom,
     TRUST_HEAD.title,
     TRUST_HEAD.titleEm,
     ...TRUST.flatMap((t) => [t.title, t.body]),

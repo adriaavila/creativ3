@@ -9,8 +9,8 @@ const META: Record<Pagina, EnDos<{ titulo: string; descripcion: string; imagen?:
     en: { titulo: "allok · Apps, experiences and AI agents for your business", descripcion: `An engineer who steps into your operation and builds the apps, experiences and AI agents that get you results. From ${DESDE}, at a fixed price.` },
   },
   productos: {
-    es: { titulo: "Productos · allok", descripcion: "Software listo para usar: un agente de IA para WhatsApp desde US$49 al mes, Rei para administrar edificios y Nodria para docentes." },
-    en: { titulo: "Products · allok", descripcion: "Software that is ready to use: an AI agent for WhatsApp from US$49 a month, Rei for building management and Nodria for teachers." },
+    es: { titulo: "Productos · allok", descripcion: "Software listo para usar: allok CRM, un agente de IA para WhatsApp; Rei para administrar edificios y Nodria para docentes." },
+    en: { titulo: "Products · allok", descripcion: "Software that is ready to use: allok CRM, an AI agent for WhatsApp; Rei for building management and Nodria for teachers." },
   },
   historias: {
     es: { titulo: "Historias: qué se trababa y qué construí · allok", descripcion: "Una constructora, un edificio, una lavandería, una escuela de natación: qué se trababa en cada negocio, qué software construí adentro y cómo quedó, con capturas reales." },

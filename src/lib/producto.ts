@@ -149,6 +149,8 @@ export type ProductCopy = {
     askCta: string;
     copy: Record<string, PlanCopy>;
     foot: string;
+    /** La cuenta de lo que Meta cobra aparte. {n} y {usd} los llena la calculadora. */
+    meta: { summary: string; body: string; inquiries: string; ads: string; unit: string; result: string; note: string };
   };
   faq: { title: string; items: { q: string; a: string }[] };
   ai: { title: string; short: string; body: string; prompt: string };
@@ -244,7 +246,7 @@ const ES: ProductCopy = {
           {
             title: "Para decidir",
             links: [
-              { label: "Precio y calculadora", note: "Cuántos clientes lo pagan", href: "/precio" },
+              { label: "Planes y precios", note: "Y lo que Meta cobra aparte", href: "#planes" },
               { label: "allok frente a Kommo", href: "/alternativa-a/kommo" },
               { label: "allok frente a Leadsales", href: "/alternativa-a/leadsales" },
               { label: "allok frente a Wati", href: "/alternativa-a/wati" },
@@ -500,6 +502,15 @@ const ES: ProductCopy = {
       },
     },
     foot: "Lo que contestas tú a mano no cuenta para el tope de tu plan. Aparte, Meta le cobra directo a tu negocio las plantillas y las respuestas que pasan de 1.000 al mes, y para entregarlas te pide un método de pago. allok no le suma nada.",
+    meta: {
+      summary: "Haz la cuenta de lo que Meta te cobraría aparte",
+      body: "Las primeras 1.000 respuestas de cada mes son gratis por número. Desde la 1.001 Meta las cobra, y si tu cuenta de Meta no tiene un método de pago, deja de entregarlas. Lo que llega desde un anuncio de clic a WhatsApp no paga mensajes mientras dura su ventana gratis, que puede llegar a 7 días.",
+      inquiries: "Consultas al mes",
+      ads: "Llegan desde anuncios",
+      unit: "al mes, facturado por Meta",
+      result: "{n} respuestas se cobran y los anuncios te ahorran {usd}.",
+      note: "Supone 5 respuestas por consulta y la tarifa de Meta para Bolivia, Venezuela, Ecuador y otros países de la región. México, Colombia, Perú, Chile, Argentina y Brasil tienen cada uno la suya.",
+    },
   },
   faq: {
     title: "Preguntas frecuentes.",
@@ -508,7 +519,9 @@ const ES: ProductCopy = {
       { q: "¿Mi número corre riesgo de bloqueo?", a: "allok usa solo la API oficial de Meta, como Tech Provider con el negocio verificado. No usamos aplicaciones no oficiales ni mandamos mensajes masivos en frío." },
       { q: "¿Y si el agente no sabe algo?", a: "No lo inventa. Te pasa la conversación, te avisa al celular y queda marcada en la bandeja como «te necesita»." },
       { q: "¿Puedo probarlo antes de pagar?", a: "Sí. Tienes 7 días gratis sin tarjeta, y puedes escribirle a tu agente como cliente antes de conectarlo a tus clientes reales." },
-      { q: "¿Cobran por usuario o por mensaje?", a: "No. El precio es del plan: 1 persona en Esencial, hasta 3 en Completo y hasta 8 en Equipo, contándote a ti. Las respuestas del agente vienen en el plan." },
+      { q: "¿Qué pasa después de los 7 días gratis?", a: "Si entraste sin tarjeta, eliges tu plan, desde US$49 al mes; si no, el agente se pausa y no se te cobra nada. Si dejaste tu tarjeta al elegir el plan, ahí llega el primer cobro, y puedes cancelar antes." },
+      { q: "¿Cobran por usuario o por mensaje?", a: "allok no. El precio es del plan: 1 persona en Esencial, hasta 3 en Completo y hasta 8 en Equipo, contándote a ti. Las respuestas del agente vienen en el plan. Meta sí le cobra directo a tu negocio las plantillas y las respuestas que pasan de 1.000 al mes." },
+      { q: "¿Y si se me acaban las respuestas del mes?", a: "Te aviso antes de llegar. Si pasas el tope, el agente sigue un poco más y después espera al mes siguiente, o subes de plan. Tú puedes seguir contestando a mano." },
       { q: "¿Puedo cancelar cuando quiera?", a: "Sí. Sin contrato ni permanencia: cancelas tú mismo desde Facturación y no se te cobra el mes siguiente." },
       { q: "¿Funciona para mi tipo de negocio?", a: "Funciona mejor en negocios que atienden por WhatsApp y agendan: salud, belleza, academias, servicios profesionales, inmobiliarias. Si no es para ti, te lo digo antes de cobrarte." },
       { q: "¿Qué hacen con mis datos?", a: "Tus conversaciones son de tu negocio. Las credenciales se guardan cifradas, y tus chats se usan solo para que tu agente te conteste a ti." },
@@ -539,7 +552,6 @@ const ES: ProductCopy = {
           { label: "Cómo funciona", href: "#como-funciona" },
           { label: "Pregúntale a tu CRM", href: "#pregunta" },
           { label: "Planes", href: "#planes" },
-          { label: "Precio y calculadora", href: "/precio" },
           { label: "Agente de WhatsApp con IA", href: "/agente-whatsapp" },
         ],
       },
@@ -664,7 +676,7 @@ const EN: ProductCopy = {
           {
             title: "To decide",
             links: [
-              { label: "Pricing and calculator", note: "How many customers pay for it", href: "/precio" },
+              { label: "Plans and pricing", note: "And what Meta charges separately", href: "#planes" },
               { label: "allok vs Kommo", href: "/alternativa-a/kommo" },
               { label: "allok vs Leadsales", href: "/alternativa-a/leadsales" },
               { label: "allok vs Wati", href: "/alternativa-a/wati" },
@@ -920,6 +932,15 @@ const EN: ProductCopy = {
       },
     },
     foot: "What you answer by hand doesn't count toward your plan's limit. Separately, Meta bills your business directly for templates and for replies past 1,000 a month, and it needs a payment method on file to deliver those. allok adds nothing on top.",
+    meta: {
+      summary: "Work out what Meta would charge you separately",
+      body: "The first 1,000 replies each month are free per number. From the 1,001st Meta charges for them, and if your Meta account has no payment method, it stops delivering them. Conversations that start from a click-to-WhatsApp ad don't pay for messages while their free window lasts, which can be up to 7 days.",
+      inquiries: "Inquiries a month",
+      ads: "Coming from ads",
+      unit: "a month, billed by Meta",
+      result: "{n} replies are charged and your ads save you {usd}.",
+      note: "Assumes 5 replies per inquiry and Meta's rate for Bolivia, Venezuela, Ecuador and other countries in the region. Mexico, Colombia, Peru, Chile, Argentina and Brazil each have their own.",
+    },
   },
   faq: {
     title: "Frequently asked questions.",
@@ -928,7 +949,9 @@ const EN: ProductCopy = {
       { q: "Is my number at risk of being blocked?", a: "allok only uses Meta's official API, as a Tech Provider with a verified business. No unofficial apps, no cold mass messaging." },
       { q: "What if the agent doesn't know something?", a: "It doesn't make it up. It hands you the conversation, pings your phone and marks it as “needs you” in the inbox." },
       { q: "Can I try it before paying?", a: "Yes. You get 7 days free with no card, and you can text your agent as a customer before connecting it to real customers." },
-      { q: "Do you charge per user or per message?", a: "No. The price is per plan: 1 person on Essential, up to 3 on Complete and up to 8 on Team, counting you. The agent's replies come with the plan." },
+      { q: "What happens after the 7 free days?", a: "If you started without a card, you pick your plan, from US$49 a month; if you don't, the agent pauses and you're not charged. If you left your card when choosing the plan, that's when the first charge comes, and you can cancel before it." },
+      { q: "Do you charge per user or per message?", a: "allok doesn't. The price is per plan: 1 person on Essential, up to 3 on Complete and up to 8 on Team, counting you. The agent's replies come with the plan. Meta does bill your business directly for templates and for replies past 1,000 a month." },
+      { q: "What if I run out of replies for the month?", a: "I let you know before you get there. If you go over the limit, the agent keeps going a little longer and then waits for the next month, or you move up a plan. You can keep answering by hand." },
       { q: "Can I cancel anytime?", a: "Yes. No contract, no lock-in: you cancel yourself from Billing and next month isn't charged." },
       { q: "Does it work for my kind of business?", a: "It works best for businesses that serve customers on WhatsApp and book appointments: health, beauty, schools, professional services, real estate. If it's not for you, I'll tell you before charging you." },
       { q: "What do you do with my data?", a: "Your conversations belong to your business. Credentials are stored encrypted, and your chats are used only so your agent can answer for you." },
@@ -959,7 +982,6 @@ const EN: ProductCopy = {
           { label: "How it works", href: "#como-funciona" },
           { label: "Ask your CRM", href: "#pregunta" },
           { label: "Plans", href: "#planes" },
-          { label: "Pricing and calculator", href: "/precio" },
           { label: "AI WhatsApp agent", href: "/agente-whatsapp" },
         ],
       },

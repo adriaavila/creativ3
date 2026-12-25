@@ -57,15 +57,14 @@ function trialHref(locale: ProductLocale, appPlan?: string, payNow = false): str
 }
 
 /**
- * A dónde lleva el botón de cada plan. El que la app ya vende (hoy Completo,
- * `NEXT_PUBLIC_SOLD_PLANS`) abre el registro con su plan: el hilo del CRM
- * comprobó en producción que /register?plan=pro carga y el registro está
- * abierto. Los demás se piden por WhatsApp, y el botón lo dice.
+ * A dónde lleva el botón de cada plan. El que la app ya vende (`soldPlans`)
+ * abre el registro con su plan. Los demás se piden por WhatsApp, y el botón lo
+ * dice.
  */
 function planCta(plan: Plan, copy: { cta: string }, t: ProductCopy, locale: ProductLocale): { href: string; label: string } {
   if (plan.appPlan && soldPlans().includes(plan.appPlan))
-    // Completo abre la prueba sin tarjeta; un plan vendido sin prueba (Esencial, Equipo, cuando
-    // NEXT_PUBLIC_SOLD_PLANS los incluya) va directo al pago.
+    // Completo abre la prueba sin tarjeta; un plan vendido sin prueba (Esencial, Equipo)
+    // va directo al pago.
     return plan.trialDays
       ? { href: trialHref(locale, plan.appPlan), label: t.plans.trialCta }
       : { href: trialHref(locale, plan.appPlan, true), label: copy.cta };

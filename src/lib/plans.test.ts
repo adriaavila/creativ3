@@ -206,13 +206,13 @@ test("la escalera aprobada el 2026-12-19: precio, año, personas y respuestas co
   assert.ok(!equipo.features.some((f) => /cobro|anuncio|calendar/i.test(f)), equipo.features.join(" | "));
 });
 
-test("sin NEXT_PUBLIC_SOLD_PLANS el registro solo cobra Completo, como SAAS_PLANS del CRM", () => {
+test("sin NEXT_PUBLIC_SOLD_PLANS el registro cobra los tres planes, como SAAS_PLANS del CRM", () => {
   const before = process.env.NEXT_PUBLIC_SOLD_PLANS;
   try {
     delete process.env.NEXT_PUBLIC_SOLD_PLANS;
-    assert.deepEqual(soldPlans(), ["pro"]);
-    process.env.NEXT_PUBLIC_SOLD_PLANS = "basic, pro,equipo,otro";
     assert.deepEqual(soldPlans(), ["basic", "pro", "equipo"]);
+    process.env.NEXT_PUBLIC_SOLD_PLANS = "pro, otro";
+    assert.deepEqual(soldPlans(), ["pro"]);
   } finally {
     if (before === undefined) delete process.env.NEXT_PUBLIC_SOLD_PLANS;
     else process.env.NEXT_PUBLIC_SOLD_PLANS = before;

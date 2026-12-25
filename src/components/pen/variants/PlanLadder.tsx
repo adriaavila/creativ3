@@ -10,8 +10,9 @@ import { registerFor, type VariantId } from "@/lib/pen-variants";
 // medida, proyectos desde US$500; el año son 10 meses (2 gratis). Los números salen de
 // `plans.ts`, que una prueba ata a lo que cierra el CRM.
 //
-// Mes a mes, el botón abre el registro del CRM con el plan elegido (la prueba de
-// 7 días es la misma para todos). El pago anual todavía no está en el registro,
+// Mes a mes, el botón abre el registro del CRM con el plan elegido. Completo entra
+// por la prueba sin tarjeta; Esencial y Equipo van directo al pago (Adrián, 2026-12-22),
+// y Stripe cobra al terminar los mismos 7 días gratis. El pago anual todavía no está en el registro,
 // así que ese botón lleva a WhatsApp, donde se cobra con su link de Stripe.
 
 type Billing = "mes" | "año";
@@ -41,7 +42,9 @@ function cta(plan: Plan, billing: Billing, variant: VariantId): { href: string; 
   }
   const url = new URL(registerFor(variant));
   url.searchParams.set("plan", plan.appPlan);
-  return { href: url.toString(), label: "Empieza gratis", note: "7 días gratis, sin tarjeta." };
+  if (plan.trialDays) return { href: url.toString(), label: "Empieza gratis", note: `${plan.trialDays} días gratis, sin tarjeta.` };
+  url.searchParams.set("pagar", "1");
+  return { href: url.toString(), label: `Elegir ${plan.name}`, note: "7 días gratis, con tarjeta." };
 }
 
 export default function PlanLadder({ variant }: { variant: VariantId }) {

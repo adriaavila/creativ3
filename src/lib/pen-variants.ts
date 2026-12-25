@@ -250,7 +250,7 @@ export const COST_FAQS = [
   },
   {
     q: "¿Qué pasa después de los 7 días gratis?",
-    a: "Si te quedas, eliges tu plan: desde US$49 al mes. Si no, el agente se pausa y no se te cobra nada.",
+    a: "Si entraste sin tarjeta, eliges tu plan, desde US$49 al mes; si no, el agente se pausa y no se te cobra nada. Si dejaste tu tarjeta al elegir el plan, ahí llega el primer cobro, y puedes cancelar antes.",
   },
   {
     q: "¿Y si necesito algo a medida?",

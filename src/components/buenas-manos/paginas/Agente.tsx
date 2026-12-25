@@ -28,7 +28,7 @@ function Cta() {
       <a className="bm-btn" href={cta.href}>
         {cta.label}
       </a>
-      <Link className="bm-enlace" href="/precio">
+      <Link className="bm-enlace" href="/crm#planes">
         Ver los precios
       </Link>
     </p>
@@ -73,7 +73,7 @@ function Final({ page }: { page: SeoPage }) {
           <a className="bm-enlace" href={cta.href}>
             {cta.label}
           </a>
-          <Link className="bm-enlace" href="/precio">
+          <Link className="bm-enlace" href="/crm#planes">
             Los cuatro planes
           </Link>
         </div>

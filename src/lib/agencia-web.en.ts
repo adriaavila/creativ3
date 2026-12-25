@@ -40,7 +40,7 @@ const PREGUNTAS_EN = [
   { q: "What kind of projects do you do?", a: "Web experiences that sell (sites, stores and landing pages), apps for the team's day to day (payments, inventory, orders, attendance) and AI agents that answer, book or read documents." },
   { q: "Can you guarantee that ChatGPT or Google will recommend me?", a: "No, and nobody can promise that. What I do is make your information clear, the same everywhere, and present on sites that AI and search engines read. Then we ask them the same questions and you see what changed." },
   { q: "Who do I talk to during the project?", a: "Whoever designs and builds it, from the first conversation to delivery. You don't go through a salesperson or an account manager." },
-  { q: "What if I only want the WhatsApp agent?", a: "It's a separate product, ready to use, from US$49 a month. You try it free for 7 days, no card. It speaks Spanish." },
+  { q: "What if I only want the WhatsApp agent?", a: "It's a separate product, ready to use: allok CRM. It has its own page, with its plans and prices. It speaks Spanish." },
 ];
 
 export const fde = (idioma: Idioma) => (idioma === "en" ? FDE_EN : FDE);

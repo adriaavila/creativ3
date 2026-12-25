@@ -2,10 +2,8 @@
 
 import { useRef, useState } from "react";
 
-import { PRICE } from "@/lib/pen-site";
-
 const questions = [
-  { label: "¿Cuánto cuesta?", fact: `El plan cuesta US$${PRICE.amount} al mes para hasta 3 personas del equipo. La configuración está incluida.` },
+  { label: "¿Qué hace si no sabe algo?", fact: "No lo inventa. Te pasa la conversación y te avisa al celular." },
   { label: "¿Puedo usar mi número?", fact: "Sí. El agente se conecta a tu número de siempre con la API oficial de WhatsApp Business." },
   { label: "¿Cómo lo pruebo?", fact: "Crea tu cuenta desde «Empieza gratis». Tienes 7 días sin tarjeta para probar el agente con tu negocio." },
 ];

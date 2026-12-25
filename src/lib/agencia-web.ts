@@ -149,7 +149,7 @@ export const OFERTAS = [
     etiqueta: "Producto",
     nombre: "Agente de IA para WhatsApp",
     linea: "Contesta tu WhatsApp, agenda y anota cada venta. Tú entras cuando hace falta.",
-    precio: "desde US$49 al mes",
+    precio: "producto aparte, con sus planes en /crm",
   },
   {
     id: "a-medida",
@@ -221,7 +221,7 @@ export const PREGUNTAS = [
   },
   {
     q: "¿Y si solo quiero el agente de WhatsApp?",
-    a: "Es un producto aparte, listo para usar, desde US$49 al mes. Lo pruebas 7 días gratis, sin tarjeta.",
+    a: "Es un producto aparte, listo para usar: allok CRM. Tiene su propia página, con sus planes y sus precios.",
   },
 ] as const;
 

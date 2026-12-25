@@ -66,7 +66,7 @@ const EXPERIENCIAS = es.EXPERIENCIAS.map((e) => ({ ...e, tipo: obra(e.id).tipo, 
 const SERVICIOS = [
   { id: "app", nombre: "An app for your operation", detalle: "I join as one more engineer on your team, connect the systems you already use and build the missing one.", precio: `From ${DESDE}`, href: pide("I want an app for my operation. Today we do it like this: ", "en") },
   { id: "experiencia", nombre: "An experience that sells", detalle: "A site or a store people understand, enjoy and leave with a message or a purchase.", precio: `From ${DESDE}`, href: pide("I want an experience that sells. My business is: ", "en") },
-  { id: "agente", nombre: "An agent for your WhatsApp", detalle: "It answers, books and tells you when you are needed.", precio: "US$99 a month", href: "/agente-whatsapp" },
+  { id: "agente", nombre: "An agent for your WhatsApp", detalle: "It answers, books and tells you when you are needed.", precio: "Separate product", href: "/en/crm" },
   { id: "ia", nombre: "Get found by AI and search engines", detalle: "So ChatGPT, Claude, Perplexity and Google know what you sell, where and for how much.", precio: "Ask for a quote", href: pide("I want AI and search engines to find me. My site is: ", "en") },
 ];
 

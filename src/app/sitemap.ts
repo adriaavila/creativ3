@@ -27,7 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const core: MetadataRoute.Sitemap = [
-    { url: `${SITE_URL}/precio`, lastModified: now, changeFrequency: "monthly", priority: 0.95 },
     { url: `${SITE_URL}/agente-whatsapp`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     // allok CRM, en sus dos idiomas (lib/producto.ts).
     ...PRODUCT_LOCALES.map((l) => ({

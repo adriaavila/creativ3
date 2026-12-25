@@ -27,6 +27,6 @@ test("llms.txt no repite puntos", () => {
 
 test("llms.txt lleva al registro, al precio y a la comparación con Kommo", () => {
   assert.ok(TXT.includes("/register?"));
-  assert.ok(TXT.includes("https://allok.fun/precio"));
+  assert.ok(TXT.includes("https://allok.fun/crm"));
   assert.ok(TXT.includes("https://allok.fun/alternativa-a/kommo"));
 });

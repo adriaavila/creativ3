@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
       // pidió que la página de producto sea allok CRM: /crm vuelve a ser una
       // página (src/app/crm) y la dirección de prueba, /producto, lleva a ella.
       { source: "/producto", destination: "/crm", permanent: false },
+      // 2026-12-25: los planes y los cobros viven solo en /crm (Adrián: «allok.fun es aparte»).
+      { source: "/precio", destination: "/crm#planes", permanent: false },
       // Entrar y registrarse con direcciones propias de allok.fun (Adrián, 2026-12-22: «con mente en
       // tener todo ordenado cuando tenga dominio propio»). Los botones del sitio apuntan aquí; si la app
       // cambia de dominio, solo cambia CRM_APP_URL. La consulta (?plan=, utm…) pasa tal cual.
@@ -84,7 +86,7 @@ const nextConfig: NextConfig = {
       { source: "/prototipos/agencia/ofertas", destination: "/productos", permanent: false },
       { source: "/prototipos/agencia/ofertas/agente", destination: "/agente-whatsapp", permanent: false },
       { source: "/prototipos/agencia/ofertas/a-medida", destination: "/a-medida", permanent: false },
-      { source: "/prototipos/cuanto-cuesta", destination: "/precio", permanent: false },
+      { source: "/prototipos/cuanto-cuesta", destination: "/crm#planes", permanent: false },
       { source: "/prototipos/alternativa-a-kommo", destination: "/alternativa-a/kommo", permanent: false },
     ];
   },

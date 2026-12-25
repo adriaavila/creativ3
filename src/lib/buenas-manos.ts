@@ -109,7 +109,7 @@ export const EXPERIENCIAS = VIVE.map(([id, vive, deja]) => {
 export const SERVICIOS = [
   { id: "app", nombre: "Una app para tu operación", detalle: "Entro como un ingeniero más de tu equipo, conecto los sistemas que ya usas y construyo el que falta.", precio: `Desde ${DESDE}`, href: pide("Quiero una app para mi operación. Hoy lo hacemos así: ") },
   { id: "experiencia", nombre: "Una experiencia que venda", detalle: "Un sitio o una tienda que se entiende, se disfruta y termina en un mensaje o una compra.", precio: `Desde ${DESDE}`, href: pide("Quiero una experiencia que venda. Mi negocio es: ") },
-  { id: "agente", nombre: "Un agente para tu WhatsApp", detalle: "Contesta, agenda y te avisa cuando haces falta tú.", precio: "US$99 al mes", href: "/agente-whatsapp" },
+  { id: "agente", nombre: "Un agente para tu WhatsApp", detalle: "Contesta, agenda y te avisa cuando haces falta tú.", precio: "Producto aparte", href: "/crm" },
   { id: "ia", nombre: "Que te encuentren las IA y los buscadores", detalle: "Que ChatGPT, Claude, Perplexity y Google sepan qué vendes, dónde y por cuánto.", precio: "Te lo cotizo", href: pide("Quiero que me encuentren las IA y los buscadores. Mi web es: ") },
 ] as const;
 

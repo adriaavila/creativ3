@@ -1139,7 +1139,7 @@ body:has(.pd) {
 .pd-faq details:first-child {
   border-top: 1px solid var(--pd-line-2);
 }
-.pd-faq summary {
+.pd :is(.pd-faq, .pd-cost) summary {
   list-style: none;
   display: flex;
   justify-content: space-between;
@@ -1150,10 +1150,10 @@ body:has(.pd) {
   font-weight: 600;
   cursor: pointer;
 }
-.pd-faq summary::-webkit-details-marker {
+.pd :is(.pd-faq, .pd-cost) summary::-webkit-details-marker {
   display: none;
 }
-.pd-faq summary span {
+.pd :is(.pd-faq, .pd-cost) summary span {
   position: relative;
   width: 28px;
   height: 28px;
@@ -1162,8 +1162,8 @@ body:has(.pd) {
   background: #fff;
   border: 1px solid var(--pd-line-2);
 }
-.pd-faq summary span::before,
-.pd-faq summary span::after {
+.pd :is(.pd-faq, .pd-cost) summary span::before,
+.pd :is(.pd-faq, .pd-cost) summary span::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -1174,16 +1174,76 @@ body:has(.pd) {
   transform: translate(-50%, -50%);
   transition: transform 0.2s ease;
 }
-.pd-faq summary span::after {
+.pd :is(.pd-faq, .pd-cost) summary span::after {
   transform: translate(-50%, -50%) rotate(90deg);
 }
-.pd-faq details[open] summary span::after {
+.pd :is(.pd-faq details, .pd-cost)[open] summary span::after {
   transform: translate(-50%, -50%) rotate(0deg);
 }
 .pd-faq details p {
   padding: 0 44px 22px 0;
   color: var(--pd-ink-55);
   font-size: 16.5px;
+}
+
+/* Lo que Meta cobra aparte, bajo los planes */
+.pd-cost {
+  max-width: 1040px;
+  margin: 28px auto 0;
+  padding: 0 28px;
+  border: 1px solid var(--pd-line);
+  border-radius: var(--pd-radius);
+  background: #fff;
+}
+.pd-cost-body,
+.pd-cost-note {
+  max-width: 68ch;
+  color: var(--pd-ink-55);
+  font-size: 15.5px;
+}
+.pd .pd-cost-note {
+  padding-bottom: 26px;
+  font-size: 14px;
+}
+.pd-cost-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px clamp(32px, 6vw, 88px);
+  align-items: center;
+  margin: 26px 0;
+}
+.pd-cost label {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 16px;
+}
+.pd-cost input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0 0 8px;
+  accent-color: var(--pd-blue);
+  cursor: pointer;
+}
+.pd-cost output strong {
+  display: block;
+  font-size: clamp(44px, 6vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.pd-cost output small {
+  display: block;
+  color: var(--pd-ink-55);
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .pd-cost {
+    padding: 0 20px;
+  }
+  .pd-cost-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ── Cierre y pie ──────────────────────────────────────── */

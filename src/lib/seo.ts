@@ -30,7 +30,7 @@ export function siteJsonLd() {
       knowsLanguage: ["es", "en"],
       makesOffer: [
         { "@type": "Offer", name: "Experiencias web y apps a medida", url: `${SITE_URL}/a-medida` },
-        { "@type": "Offer", name: "Agente de IA para WhatsApp", url: `${SITE_URL}/agente-whatsapp` },
+        { "@type": "Offer", name: "allok CRM, agente de IA para WhatsApp", url: `${SITE_URL}/crm` },
         { "@type": "Offer", name: "Rei, administración de edificios", url: "https://reiprop.tech" },
       ],
     },

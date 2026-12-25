@@ -24,10 +24,10 @@ test("la pregunta para la IA lleva a llms.txt", () => {
   assert.match(PREGUNTA_POR_MI, /allok\.fun\/llms\.txt/);
 });
 
-test("el agente cuesta lo mismo que en /precio y tiene su página", () => {
+test("el agente es un producto aparte: sin precio en la portada, con enlace a /crm", () => {
   const agente = SERVICIOS.find((s) => s.id === "agente");
-  assert.equal(agente?.precio, "US$99 al mes");
-  assert.equal(agente?.href, "/agente-whatsapp");
+  assert.doesNotMatch(agente!.precio, /US\$/);
+  assert.equal(agente?.href, "/crm");
 });
 
 test("todo enlace es interno o https", () => {

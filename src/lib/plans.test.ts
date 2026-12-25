@@ -17,7 +17,7 @@ test("sólo se cobra lo que pasa de los 1.000 gratis", () => {
   assert.ok(Math.abs(r.cost - 16.95) < 0.001, `cost=${r.cost}`);
 });
 
-test("lo que entra por anuncios no paga mensajería en su ventana de 72 h", () => {
+test("lo que entra por anuncios no paga mensajería en su ventana gratis", () => {
   const r = metaMonthlyCost({ consultas: 500, repliesPerConsulta: 5, adsShare: 0.3 });
   // Orgánico: 350 × 5 = 1.750 − 1.000 = 750 cobrables.
   assert.equal(r.organicReplies, 1750);
@@ -147,7 +147,7 @@ test("ninguna tarjeta de plan cobra por Payment Link: el pago pasa por el regist
       for (const plan of PLANS) assert.ok(!planCta(plan).href.includes("buy.stripe.com"), plan.key);
     });
   }
-  for (const file of ["src/app/precio/page.tsx", "src/app/agente-whatsapp/page.tsx"]) {
+  for (const file of ["src/components/producto/ProductPage.tsx", "src/app/agente-whatsapp/page.tsx"]) {
     const source = readFileSync(file, "utf8");
     assert.ok(!source.includes("buy.stripe.com") && !source.includes("ESENCIAL_LINK"), file);
   }

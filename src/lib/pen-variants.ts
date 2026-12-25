@@ -222,7 +222,7 @@ export const BILL = [
   },
   {
     item: "Meta, por WhatsApp",
-    note: "Le cobra directo a tu negocio algunos mensajes que inicias tú, como las plantillas. allok no le suma nada.",
+    note: "Le cobra directo a tu negocio las plantillas y las respuestas que pasan de 1.000 al mes. allok no le suma nada.",
     price: "Según tus mensajes",
   },
 ] as const;
@@ -242,7 +242,7 @@ export const COST_FAQS = [
   },
   {
     q: "¿Cobran por mensaje o por respuesta?",
-    a: "allok no. Cada plan trae sus respuestas del agente al mes: 1.000, 3.000 o 10.000. Meta le cobra directo a tu negocio algunos mensajes que inicias tú.",
+    a: "allok no. Cada plan trae sus respuestas del agente al mes: 1.000, 3.000 o 10.000. Meta sí: le cobra directo a tu negocio las plantillas y las respuestas que pasan de 1.000 al mes.",
   },
   {
     q: "¿Y si se me acaban las respuestas del mes?",

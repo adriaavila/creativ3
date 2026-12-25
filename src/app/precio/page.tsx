@@ -89,8 +89,9 @@ export default function Page() {
             Lo que Meta te cobraría aparte.
           </h2>
           <p className="pen-sub">
-            Los primeros 1.000 mensajes de servicio de cada mes son gratis por número. Lo que llega desde un anuncio de clic a WhatsApp no paga
-            mensajes durante 72 horas.
+            Las primeras 1.000 respuestas de cada mes son gratis por número. Desde la 1.001 Meta las cobra, y si tu cuenta de Meta no tiene un
+            método de pago, deja de entregarlas. Lo que llega desde un anuncio de clic a WhatsApp no paga mensajes mientras dura su ventana
+            gratis, que puede llegar a 7 días.
           </p>
         </header>
         <CostoMeta />

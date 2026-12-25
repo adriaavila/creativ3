@@ -499,7 +499,7 @@ const ES: ProductCopy = {
         ],
       },
     },
-    foot: "Lo que contestas tú a mano no cuenta nunca. Meta le cobra directo a tu negocio algunos mensajes que inicias tú, como las plantillas; allok no le suma nada.",
+    foot: "Lo que contestas tú a mano no cuenta para el tope de tu plan. Aparte, Meta le cobra directo a tu negocio las plantillas y las respuestas que pasan de 1.000 al mes, y para entregarlas te pide un método de pago. allok no le suma nada.",
   },
   faq: {
     title: "Preguntas frecuentes.",
@@ -919,7 +919,7 @@ const EN: ProductCopy = {
         ],
       },
     },
-    foot: "What you answer by hand never counts. Meta bills your business directly for some messages you start, like templates; allok adds nothing on top.",
+    foot: "What you answer by hand doesn't count toward your plan's limit. Separately, Meta bills your business directly for templates and for replies past 1,000 a month, and it needs a payment method on file to deliver those. allok adds nothing on top.",
   },
   faq: {
     title: "Frequently asked questions.",

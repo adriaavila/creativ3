@@ -403,7 +403,7 @@ export type MetaCostBreakdown = {
  * Costo mensual de mensajería, en dólares.
  *
  * Una conversación que entra por un anuncio Click-to-WhatsApp abre la ventana
- * de entrada gratuita de 72 h: durante esa ventana Meta no cobra la
+ * de entrada gratuita (hasta 7 días según Meta, revisado el 2026-12-25): durante esa ventana no cobra la
  * mensajería, así que esos mensajes no cuentan ni contra el tramo gratis ni
  * contra lo facturable. Requiere contestar dentro de las primeras 24 h.
  */
